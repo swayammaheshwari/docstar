@@ -18,3 +18,4 @@ Hierarchy: `provider > service (module) > date > task`. The log file sits in the
 - Repo-wide work that belongs to no service (hub, registry, memory, schedules) goes to `work-updates/` as usual.
 - Same redaction rules as everywhere: no tokens, phone numbers, emails or internal ids.
 - Keep the module's `ABOUT.md` "In this folder" list correct (it should mention `TASKS.md`).
+- The daily work update (`work-updates/<name>/YYYY-MM-DD.md`) includes a "Done in the docstar repo (task logs)" section built from today's `TASKS.md` entries, so keep them accurate.
