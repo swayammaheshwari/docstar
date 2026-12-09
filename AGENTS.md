@@ -86,6 +86,8 @@ MSG91 is the parent and each service has its own folder (`hello`, `sms`, `voice`
 
 A new service gets a new folder with an `ABOUT.md`, a row in `mcp-updates/msg91/ABOUT.md`, and a `service` value in `data/mcps.json`.
 
+Owners: `data/owners.json` says who owns each service (Rashi: Reports, Segmento, Campaign, RCS. Yogesh: Email, WhatsApp, OTP widget, Push notification, Short URL. Swayam: Voice, User, SMS dashboard, Numbers, Subscription). Hello, One API, Nameplate and General have no owner yet. Keep `owners.json`, each `ABOUT.md` Owner line and the owners table in `mcp-updates/msg91/ABOUT.md` in step, and name the owner when a bug report is filed for a service.
+
 ## Slack sync and daily schedule (IST)
 
 Scheduled Claude tasks keep this repo in step with Slack:

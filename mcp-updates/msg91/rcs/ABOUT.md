@@ -3,6 +3,7 @@
 **MSG91 service.** RCS Business Messaging: branded, rich-media and interactive messages delivered in the user's SMS inbox.
 
 ## About
+- **Owner:** Rashi.
 - **MCP servers:** `msg91_rcs` (prod), `msg91_rcs_dev` (dev) at `https://mcp.docstar.io/connector/<slug>`.
 - **Product page:** https://msg91.com/rcs
 - **Help center:** https://msg91.com/help

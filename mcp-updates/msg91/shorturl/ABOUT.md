@@ -3,6 +3,7 @@
 **MSG91 service.** URL shortener: turn long links into short, trackable, branded links and follow clicks.
 
 ## About
+- **Owner:** Yogesh.
 - **MCP servers:** `msg91_shorturl` (prod), `msg91_shorturl_dev` (dev) at `https://mcp.docstar.io/connector/<slug>`.
 - **Product page:** https://msg91.com/shorturl
 - **Help center:** https://msg91.com/help

@@ -3,6 +3,7 @@
 **MSG91 service.** Dynamic multi-channel messaging: switch channels, update templates and set fallback logic from the dashboard in real time, without code changes or redeploying. Also covers OTP routing and alerts.
 
 ## About
+- **Owner:** unassigned.
 - **MCP servers:** none listed in `data/mcps.json`.
 - **Product page:** https://msg91.com/one-api
 - **Help center:** https://msg91.com/help

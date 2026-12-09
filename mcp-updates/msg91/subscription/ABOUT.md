@@ -3,6 +3,7 @@
 **MSG91 service.** The account's plans, credits and payments: plan purchase, auto-renewal, auto-recharge and payment logs, as exercised in the 7 Dec MCP test.
 
 ## About
+- **Owner:** Swayam Maheshwari.
 - **MCP servers:** `msg91_subscription_dev` (dev) at `https://mcp.docstar.io/connector/<slug>`.
 - **Help center:** https://msg91.com/help
 - No product page on msg91.com. This folder follows the MCP module of the same name.

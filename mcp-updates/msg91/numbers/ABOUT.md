@@ -3,6 +3,7 @@
 **MSG91 service.** Virtual numbers and long codes: receive and reply to SMS, missed-call services, keyword messaging, surveys and auto-responses.
 
 ## About
+- **Owner:** Swayam Maheshwari.
 - **MCP servers:** `msg91_numbers` (prod), `msg91_numbers_dev` (dev) at `https://mcp.docstar.io/connector/<slug>`.
 - **Product page:** https://msg91.com/numbers
 - **Help center:** https://msg91.com/help

@@ -1,0 +1,46 @@
+{
+  "_note": "Who owns MCP testing and fixes per MSG91 service. Folder names match mcp-updates/msg91/<service>. Update here, then in the ABOUT.md files and the parent table.",
+  "owners": {
+    "Rashi": {
+      "slack": "U056H4MPFN2",
+      "services": [
+        "reports",
+        "segmento",
+        "campaign",
+        "rcs"
+      ]
+    },
+    "Yogesh": {
+      "slack": "U08RNKUL8FL",
+      "services": [
+        "email",
+        "whatsapp",
+        "otp",
+        "push-notification",
+        "shorturl"
+      ]
+    },
+    "Swayam Maheshwari": {
+      "slack": "U08794ZMV7E",
+      "services": [
+        "voice",
+        "user",
+        "sms",
+        "numbers",
+        "subscription"
+      ]
+    }
+  },
+  "unassigned": [
+    "hello",
+    "one-api",
+    "nameplate",
+    "general"
+  ],
+  "unassigned_notes": {
+    "one-api": "Rashi tested One API on 7 Dec but it is not in her list.",
+    "hello": "No owner or MCP test yet.",
+    "nameplate": "No owner; dev MCP only.",
+    "general": "Core msg91_dev and msg91_internal servers; no owner. File Hosting has no MCP tool or folder yet (batch 3 of the 9 Dec bug canvas)."
+  }
+}

@@ -3,6 +3,7 @@
 **MSG91 service.** Bulk transactional and promotional SMS through APIs and the dashboard. Includes India DLT registration, sender IDs, delivery reports and webhooks.
 
 ## About
+- **Owner:** Swayam Maheshwari (SMS dashboard).
 - **MCP servers:** `msg91_sms_dashboard` (prod) at `https://mcp.docstar.io/connector/<slug>`.
 - **Product page:** https://msg91.com/sms
 - **Help center:** https://msg91.com/help

@@ -3,6 +3,7 @@
 **MSG91 service.** Customer segmentation: filter the phonebook by demographics, behaviour and events to target campaigns. Works with integrations such as Shopify.
 
 ## About
+- **Owner:** Rashi.
 - **MCP servers:** `msg91_segmento` (prod), `msg91_segmento_testing` (testing) at `https://mcp.docstar.io/connector/<slug>`.
 - **Product page:** https://msg91.com/segmento
 - **Help center:** https://msg91.com/help

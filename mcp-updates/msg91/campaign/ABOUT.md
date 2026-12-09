@@ -3,6 +3,7 @@
 **MSG91 service.** Event-based marketing automation: build campaign flows, launch them and read campaign reports.
 
 ## About
+- **Owner:** Rashi.
 - **MCP servers:** `msg91_campaign` (prod), `msg91_campaign_testing` (testing) at `https://mcp.docstar.io/connector/<slug>`.
 - **Product page:** https://msg91.com/campaign
 - **Help center:** https://msg91.com/help

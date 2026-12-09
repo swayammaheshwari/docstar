@@ -3,6 +3,7 @@
 **MSG91 service.** Web and mobile push notifications: send alerts, automate campaigns, recover carts and track performance.
 
 ## About
+- **Owner:** Yogesh.
 - **MCP servers:** `msg91_push_notification` (prod), `msg91_push_notification_dev` (dev) at `https://mcp.docstar.io/connector/<slug>`.
 - **Product page:** https://msg91.com/push-notification
 - **Help center:** https://msg91.com/help

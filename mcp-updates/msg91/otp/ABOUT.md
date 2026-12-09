@@ -3,6 +3,7 @@
 **MSG91 service.** Simplified OTP verification: verify users over SMS, WhatsApp, email and more through an OTP widget, with OTP templates and invisible OTP. The help center calls it SendOTP.
 
 ## About
+- **Owner:** Yogesh (OTP widget).
 - **MCP servers:** `msg91_otp_widget` (prod), `msg91_otp_widget_dev` (dev) at `https://mcp.docstar.io/connector/<slug>`.
 - **Product page:** https://msg91.com/otp
 - **Help center:** https://msg91.com/help

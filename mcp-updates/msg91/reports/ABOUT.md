@@ -3,6 +3,7 @@
 **MSG91 service.** Unified analytics for SMS, WhatsApp, email, voice, OTP, RCS, push and short URL performance in one dashboard.
 
 ## About
+- **Owner:** Rashi.
 - **MCP servers:** `msg91_reports` (prod), `msg91_reports_dev` (dev) at `https://mcp.docstar.io/connector/<slug>`.
 - **Product page:** https://msg91.com/reports
 - **Help center:** https://msg91.com/help
