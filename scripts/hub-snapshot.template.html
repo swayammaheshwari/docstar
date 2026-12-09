@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocStar for Developers</title>
+<meta name="claude:search" content="Internal DocStar developer hub snapshot: the team's daily work updates, the MCP servers DocStar hosts with a product-by-environment coverage grid, open requirements, docs and reports. Laid out like a Swiss railway timetable in black, white and signal red, with tabs for each area and a search over MCP servers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<style>
+/* VOICE: a calm engineering desk board, clinical and exact.
+   IDEA: a Swiss station timetable: each MCP server is a departure, products are lines, prod/dev are platforms.
+   PICTURE: the coverage board, a big grid of products against prod and dev, gaps marked in red.
+   COLOUR and TYPE: white, black, signal red, one grey; Archivo wide 800 for numerals and titles.
+   LAYOUT: strict left edge, huge numerals hanging in a left column, thick top rule, tabs as a rail. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#0b0b0b,#f2f2f2);--grey:light-dark(#6d6d6d,#9a9a9a);
+  --line:light-dark(#d9d9d9,#2a2a2a);--soft:light-dark(#f4f4f4,#171717);--red:#e4002b;--redsoft:light-dark(#fde6ea,#3a0c15);
+  --ok:light-dark(#0b0b0b,#f2f2f2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+code{font:13px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{border-top:10px solid var(--ink);padding-bottom:20px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0;font-weight:800;font-stretch:112%;text-wrap:balance}
+h1 b{color:var(--red)}
+.sub{color:var(--grey);margin:8px 0 0;max-width:62ch}
+.stamp{text-align:right;color:var(--grey);font-size:13px;white-space:nowrap}
+.stamp strong{display:block;color:var(--ink);font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-block:2px solid var(--ink)}
+nav .wrap{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 max(5vw,16px)}
+nav a{flex:none;padding:12px 14px;font-weight:600;text-decoration:none;color:var(--grey);border-bottom:4px solid transparent;min-height:44px}
+nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--red)}
+nav a span{font-weight:400;margin-left:4px}
+section[hidden]{display:none}
+h2{font-size:32px;line-height:1.05;margin:0 0 6px;font-weight:800;font-stretch:112%}
+h3{font-size:17px;margin:0 0 10px}
+.lede{color:var(--grey);margin:0 0 22px;max-width:70ch}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));border-top:2px solid var(--ink);margin-bottom:34px}
+.num{padding:14px 16px 16px 0;border-bottom:1px solid var(--line)}
+.num .v{font-size:clamp(40px,6vw,64px);font-weight:800;font-stretch:118%;line-height:1}
+.num .v.red{color:var(--red)}
+.num .k{font-weight:600;margin-top:6px}.num .s{color:var(--grey);font-size:13px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 36px}
+.rows{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rows .m{color:var(--grey);font-size:13px;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border:1.5px solid var(--ink);white-space:nowrap}
+.tag.red{border-color:var(--red);background:var(--red);color:#fff}
+.tag.grey{border-color:var(--line);color:var(--grey)}
+.tag.dev{border-style:dashed}
+.board{border-top:6px solid var(--ink);margin-bottom:36px}
+.board table{width:100%;border-collapse:collapse}
+.board th{font-size:13px;text-align:left;color:var(--grey);font-weight:600;padding:8px 10px 8px 0;border-bottom:2px solid var(--ink)}
+.board td{padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.board td.p{font-size:clamp(20px,2.6vw,28px);font-weight:800;font-stretch:112%;line-height:1.1;width:28%}
+.board tr.gap td.p{color:var(--red)}
+.board .miss{color:var(--red);font-weight:700}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.tools input,.tools select{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);min-height:44px;border-radius:0}
+.tools input{flex:1 1 260px}
+.tools :focus-visible,nav a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.scroll{overflow-x:auto}
+table.list{width:100%;border-collapse:collapse;font-size:15px;border-top:2px solid var(--ink)}
+table.list th{text-align:left;font-size:13px;color:var(--grey);font-weight:600;padding:8px 10px 8px 0;border-bottom:1px solid var(--ink)}
+table.list td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.url{font:12px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.dim{color:var(--grey);font-size:13px}
+button.copy{font:inherit;font-size:12px;font-weight:700;border:1.5px solid var(--ink);background:none;color:var(--ink);padding:4px 10px;margin-top:4px;cursor:pointer;min-height:32px}
+.day{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 28px;border-top:2px solid var(--ink);padding:14px 0 22px}
+.day .d{font-size:34px;font-weight:800;font-stretch:118%;line-height:1}
+.day .d small{display:block;font-size:13px;font-weight:400;color:var(--grey);font-stretch:100%;margin-top:4px}
+.md h1{font-size:17px;margin:0 0 8px;font-stretch:100%}.md h2{font-size:16px;margin:14px 0 6px;font-stretch:100%}.md h3{font-size:15px}
+.md p,.md ul{margin:0 0 10px}.md ul{padding-left:20px}
+.md pre{background:var(--soft);padding:12px;overflow-x:auto}
+.md table{border-collapse:collapse;font-size:14px}.md td,.md th{border:1px solid var(--line);padding:5px 8px}
+.entry+.entry{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+details.req{border-top:2px solid var(--ink);padding:14px 0}
+details.req summary{cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;font-weight:700;font-size:17px;list-style:none;min-height:44px}
+details.req summary::-webkit-details-marker{display:none}
+details.req .md{margin-top:12px}
+footer{border-top:10px solid var(--ink);color:var(--grey);font-size:13px}
+@media(max-width:600px){.head{grid-template-columns:1fr}.stamp{text-align:left}.day{grid-template-columns:1fr}
+  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}
+  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}
+  .stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--grey);font:400 13px/1.6 Archivo,system-ui,sans-serif}
+  .stack td:empty{display:none}.board td.p{width:auto}}
+@media(prefers-reduced-motion:no-preference){section{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap head">
+  <div>
+    <h1>DocStar for <b>Developers</b></h1>
+    <p class="sub">What the team is building, every MCP server we host, and what needs updating. Internal.</p>
+  </div>
+  <div class="stamp">Snapshot<strong id="stamp">—</strong><a id="live" href="#">Live hub on GitHub Pages</a></div>
+</div></header>
+
+<nav aria-label="Sections"><div class="wrap" id="tabs">
+  <a href="#overview">Overview</a>
+  <a href="#mcps">MCP servers <span data-c="mcps"></span></a>
+  <a href="#work">Work updates <span data-c="work"></span></a>
+  <a href="#requirements">Requirements <span data-c="req"></span></a>
+  <a href="#docs">Docs &amp; API <span data-c="docs"></span></a>
+  <a href="#marketing">Marketing <span data-c="mkt"></span></a>
+  <a href="#reports">Reports <span data-c="rep"></span></a>
+</div></nav>
+
+<main class="band"><div class="wrap">
+  <section id="s-overview">
+    <h2 id="ov-title">Overview</h2>
+    <p class="lede" id="ov-lede"></p>
+    <div class="nums" id="nums"></div>
+    <div class="cols">
+      <div><h3>MCP servers needing attention</h3><ul class="rows" id="ov-mcp"></ul></div>
+      <div><h3>Open requirements</h3><ul class="rows" id="ov-req"></ul></div>
+      <div><h3>Latest work updates</h3><ul class="rows" id="ov-work"></ul></div>
+      <div><h3>Recent commits to this repo</h3><ul class="rows" id="ov-commits"></ul></div>
+    </div>
+  </section>
+
+  <section id="s-mcps" hidden>
+    <h2>MCP servers</h2>
+    <p class="lede" id="mcp-lede"></p>
+    <div class="board scroll"><table class="stack">
+      <thead><tr><th>Product</th><th>Prod</th><th>Dev / testing</th><th>Coverage</th></tr></thead>
+      <tbody id="board"></tbody></table></div>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Search name, product, slug or URL" aria-label="Search MCP servers">
+      <select id="env" aria-label="Environment"><option value="">All environments</option><option value="prod">Prod</option><option value="dev">Dev</option><option value="testing">Testing</option></select>
+      <select id="sort" aria-label="Sort"><option value="updated">Recently updated</option><option value="oldest">Least recently updated</option><option value="product">Product</option></select>
+    </div>
+    <div class="scroll"><table class="list stack">
+      <thead><tr><th>Server</th><th>Product</th><th>Env</th><th>Updated</th><th>MCP URL</th></tr></thead>
+      <tbody id="mcp-rows"></tbody></table></div>
+    <p class="dim" id="mcp-note"></p>
+  </section>
+
+  <section id="s-work" hidden>
+    <h2>Work updates</h2>
+    <p class="lede">Daily updates per person from <code>work-updates/</code>, newest first.</p>
+    <div class="tools"><select id="who" aria-label="Person"><option value="">Everyone</option></select></div>
+    <div id="work-list"></div>
+  </section>
+
+  <section id="s-requirements" hidden>
+    <h2>Requirements</h2>
+    <p class="lede">Bugs and gaps written up in <code>requirements/</code>. Open items are the bullets under “Still open”.</p>
+    <div id="req-list"></div>
+  </section>
+
+  <section id="s-docs" hidden>
+    <h2>Docs &amp; API</h2>
+    <p class="lede"><code>docs/</code> and <code>api-docs/</code> sync to DocStar on every push to <code>main</code>.</p>
+    <div class="cols" id="docs-cols"></div>
+  </section>
+
+  <section id="s-marketing" hidden>
+    <h2>Marketing</h2>
+    <p class="lede">LinkedIn posts, launch kits and community posts.</p>
+    <div class="cols" id="mkt-cols"></div>
+  </section>
+
+  <section id="s-reports" hidden>
+    <h2>Reports</h2>
+    <p class="lede">Monthly work reports (PDF, on GitHub).</p>
+    <ul class="rows" id="rep-list"></ul>
+  </section>
+</div></main>
+
+<footer class="band"><div class="wrap">Snapshot built from the <code>docstar</code> repo by <code>scripts/build_hub_snapshot.py</code>. Re-run it and republish to refresh.</div></footer>
+
+<script id="data" type="application/json">/*__DATA__*/</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+{
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const DAY = 864e5, now = new Date(D.builtAt).getTime();
+  const fmt = d => d ? new Date(d.length === 10 ? d + 'T12:00:00' : d).toLocaleDateString(undefined, {day:'numeric', month:'short', year:'numeric'}) : '—';
+  const ago = d => { if (!d) return '—'; const n = Math.floor((now - new Date(d.length === 10 ? d + 'T12:00:00' : d)) / DAY);
+    return n <= 0 ? 'today' : n === 1 ? '1 day ago' : n < 30 ? n + ' days ago' : n < 365 ? Math.floor(n / 30) + ' mo ago' : Math.floor(n / 365) + ' y ago'; };
+  const md = t => { try { return DOMPurify.sanitize(marked.parse(t.replace(/^---\n[\s\S]*?\n---\n/, ''))); } catch { return '<pre>' + esc(t) + '</pre>'; } };
+  const gh = p => `${D.repoUrl}/blob/main/${p}`;
+  const title = p => p.split('/').pop().replace(/\.\w+$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/[-_]/g, ' ');
+  const li = (a, m = '') => `<li><span>${a}</span><span class="m">${m}</span></li>`;
+  const ghLink = (p, label) => `<a href="${esc(gh(p))}">${esc(label ?? title(p))}</a>`;
+  const setC = (k, n) => { const e = document.querySelector(`[data-c="${k}"]`); if (e) e.textContent = n; };
+
+  $('#stamp').textContent = fmt(D.builtAt);
+  $('#live').href = D.liveUrl;
+
+  // ----- MCP -----
+  const M = D.mcps.mcps || [];
+  const envOf = m => m.env || (/_dev$/.test(m.slug) ? 'dev' : /_testing$/.test(m.slug) ? 'testing' : 'prod');
+  const prodOf = m => m.product || m.slug;
+  const envTag = e => `<span class="tag ${e === 'prod' ? '' : 'dev'}">${e === 'prod' ? 'Prod' : e === 'dev' ? 'Dev' : 'Testing'}</span>`;
+  const cov = (() => { const by = {}; M.forEach(m => (by[prodOf(m)] ||= []).push(m));
+    return Object.entries(by).map(([p, ms]) => { const pr = ms.filter(m => envOf(m) === 'prod'), dv = ms.filter(m => envOf(m) !== 'prod');
+      return { p, pr, dv, gap: !pr.length ? 'No prod MCP' : !dv.length ? 'No dev MCP' : '' }; })
+      .sort((a, b) => (b.gap ? 1 : 0) - (a.gap ? 1 : 0) || a.p.localeCompare(b.p)); })();
+  const gaps = cov.filter(c => c.gap);
+  const slugCell = ms => ms.length ? ms.map(m => `<code>${esc(m.slug)}</code>`).join('<br>') : '<span class="miss">Missing</span>';
+  $('#board').innerHTML = cov.map(c => `<tr class="${c.gap ? 'gap' : ''}"><td class="p">${esc(c.p)}</td><td>${slugCell(c.pr)}</td><td>${slugCell(c.dv)}</td>
+    <td>${c.gap ? `<span class="tag red">${c.gap}</span>` : '<span class="tag">Both</span>'}</td></tr>`).join('');
+  $('#mcp-lede').innerHTML = `Each non-embed DocStar collection gets an MCP server at <code>mcp.docstar.io/connector/&lt;slug&gt;</code>. ${D.mcps.scope ? 'Scope: <strong>' + esc(D.mcps.scope) + '</strong>. ' : ''}${gaps.length} of ${cov.length} products are missing a prod or a dev server.`;
+  $('#mcp-note').textContent = D.mcps.generatedAt ? `Registry generated ${fmt(D.mcps.generatedAt)}. "Updated" is the collection's last change.` : '';
+  const f = { q: '', env: '', sort: 'updated' };
+  const rows = () => {
+    let r = M.filter(m => (!f.env || envOf(m) === f.env) && (!f.q || [m.name, m.slug, m.url, prodOf(m)].join(' ').toLowerCase().includes(f.q)));
+    r.sort({ updated: (a, b) => b.updatedAt.localeCompare(a.updatedAt), oldest: (a, b) => a.updatedAt.localeCompare(b.updatedAt),
+      product: (a, b) => prodOf(a).localeCompare(prodOf(b)) || envOf(a).localeCompare(envOf(b)) }[f.sort]);
+    $('#mcp-rows').innerHTML = r.length ? r.map(m => `<tr>
+      <td><strong>${esc(m.name)}</strong><div class="dim">${esc(m.orgName)}</div>${m.url.endsWith('/' + m.slug) ? '' : '<span class="tag red">URL doesn’t match slug</span>'}</td>
+      <td>${esc(prodOf(m))}</td><td>${envTag(envOf(m))}</td><td title="${esc(fmt(m.updatedAt))}">${ago(m.updatedAt)}</td>
+      <td><span class="url">${esc(m.url)}</span><br><button class="copy" data-copy="${esc(m.url)}">Copy URL</button></td></tr>`).join('')
+      : '<tr><td colspan="5" class="dim">No MCP servers match.</td></tr>';
+  };
+  $('#q').addEventListener('input', e => { f.q = e.target.value.trim().toLowerCase(); rows(); });
+  $('#env').addEventListener('change', e => { f.env = e.target.value; rows(); });
+  $('#sort').addEventListener('change', e => { f.sort = e.target.value; rows(); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (!b) return;
+    navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy URL', 1200); }, () => { b.textContent = 'Select the URL to copy'; }); });
+  rows(); setC('mcps', M.length);
+
+  // ----- Work -----
+  const W = D.work;
+  const names = [...new Set(W.map(w => w.person))];
+  $('#who').insertAdjacentHTML('beforeend', names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join(''));
+  const work = () => { const who = $('#who').value, by = {};
+    W.filter(w => !who || w.person === who).forEach(w => (by[w.date] ||= []).push(w));
+    $('#work-list').innerHTML = Object.entries(by).map(([d, ws]) => `<div class="day">
+      <div class="d">${esc(fmt(d).replace(/ \d{4}$/, ''))}<small>${esc(ago(d))}</small></div>
+      <div>${ws.map(w => `<div class="entry md">${md(w.text)}</div>`).join('')}</div></div>`).join('') || '<p class="dim">No work updates.</p>'; };
+  $('#who').addEventListener('change', work); work(); setC('work', W.length);
+
+  // ----- Requirements -----
+  const R = D.requirements.slice().sort((a, b) => b.open - a.open);
+  $('#req-list').innerHTML = R.map(r => `<details class="req"><summary><span>${esc(r.title)}</span>
+    ${r.open ? `<span class="tag red">${r.open} open</span>` : '<span class="tag">Nothing open</span>'}</summary>
+    <div class="md">${md(r.text)}</div><p class="dim">${ghLink(r.path, 'Open on GitHub')}</p></details>`).join('') || '<p class="dim">None yet.</p>';
+  setC('req', R.length);
+
+  // ----- Docs / marketing / reports -----
+  const F = D.files;
+  const mods = {}; F.apiDocs.forEach(p => { const s = p.split('/'); (mods[s.length > 2 ? s[1] : '(root)'] ||= []).push(p); });
+  $('#docs-cols').innerHTML = `
+    <div><h3>Guides &amp; agent notes</h3><ul class="rows">${F.guides.map(p => li(ghLink(p, p))).join('')}</ul></div>
+    <div><h3>docs/ pages</h3><ul class="rows">${F.docs.map(p => li(ghLink(p), `<code>${esc(p)}</code>`)).join('') || li('None')}</ul></div>
+    <div><h3>api-docs/ modules</h3><ul class="rows">${Object.entries(mods).map(([m, ps]) => li(`<strong>${esc(m)}</strong><br>${ps.map(p => ghLink(p, p.split('/').slice(2).join('/'))).join(' · ')}`, ps.length + ' specs')).join('')}</ul></div>`;
+  setC('docs', F.docs.length + F.apiDocs.length);
+  const date = p => (p.match(/\d{4}-\d{2}-\d{2}/) || [''])[0];
+  $('#mkt-cols').innerHTML = `
+    <div><h3>LinkedIn posts</h3><ul class="rows">${F.linkedin.map(p => li(ghLink(p), esc(fmt(date(p))))).join('')}</ul></div>
+    <div><h3>Launches &amp; community</h3><ul class="rows">${F.otherMkt.map(p => li(ghLink(p), `<code>${esc(p.split('/')[0])}</code>`)).join('')}</ul></div>`;
+  setC('mkt', F.linkedin.length + F.otherMkt.length);
+  $('#rep-list').innerHTML = F.reports.map(p => li(ghLink(p), 'PDF')).join('') || li('None yet');
+  setC('rep', F.reports.length);
+
+  // ----- Overview -----
+  const openTotal = R.reduce((n, r) => n + r.open, 0);
+  const num = (v, k, s, red) => `<div class="num"><div class="v${red ? ' red' : ''}">${v}</div><div class="k">${k}</div><div class="s">${s}</div></div>`;
+  $('#ov-lede').textContent = `${gaps.length} MCP coverage gaps and ${openTotal} open requirement items as of ${fmt(D.builtAt)}.`;
+  $('#nums').innerHTML = num(M.length, 'MCP servers', `${cov.length} products`) + num(gaps.length, 'Coverage gaps', 'missing prod or dev', gaps.length > 0) +
+    num(openTotal, 'Open requirement items', `across ${R.length} requirements`, openTotal > 0) + num(W.length, 'Work updates', W[0] ? 'latest ' + fmt(W[0].date) : '—') +
+    num(F.apiDocs.length, 'API specs', `${Object.keys(mods).length} modules`);
+  $('#ov-mcp').innerHTML = gaps.map(c => li(`<a href="#mcps">${esc(c.p)}</a>`, `<span class="tag red">${c.gap}</span>`)).join('') || li('Every product has prod and dev.');
+  $('#ov-req').innerHTML = R.filter(r => r.open).map(r => li(`<a href="#requirements">${esc(r.title)}</a>`, r.open + ' open')).join('') || li('Nothing open.');
+  $('#ov-work').innerHTML = W.slice(0, 6).map(w => li(`<a href="#work">${esc(w.person)}</a>`, esc(fmt(w.date)))).join('');
+  $('#ov-commits').innerHTML = D.commits.map(c => li(`<a href="${esc(D.repoUrl + '/commit/' + c.sha)}">${esc(c.subject)}</a>`, esc(ago(c.date)))).join('');
+
+  // ----- Routing -----
+  const ids = ['overview', 'mcps', 'work', 'requirements', 'docs', 'marketing', 'reports'];
+  const route = () => { const h = location.hash.slice(1), t = ids.includes(h) ? h : 'overview';
+    ids.forEach(i => $('#s-' + i).hidden = i !== t);
+    document.querySelectorAll('#tabs a').forEach(a => a.getAttribute('href') === '#' + t ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); };
+  addEventListener('hashchange', route); route();
+}
+</script>
+</body>
+</html>

@@ -60,3 +60,11 @@ To refresh it:
 4. Write `{ generatedAt, source, scope, skippedOrgs, mcps: [...] }`, sorted by `updatedAt` newest first, and push to `main`.
 
 The hub's status column uses the collection's `updatedAt`: Active (30 days or less), Idle (31 to 90 days), Stale (over 90 days).
+
+## Hub snapshot and Claude artifact (`snapshot/`)
+
+Claude artifacts can't make network calls, so the artifact version of the hub is a snapshot with all data embedded.
+
+- `scripts/build_hub_snapshot.py` reads the repo (work updates, requirements, `data/mcps.json`, file lists, recent commits) and fills `scripts/hub-snapshot.template.html` into `snapshot/index.html`. Run it from the repo root: `python3 scripts/build_hub_snapshot.py`.
+- `snapshot/index.html` is served on GitHub Pages at `/docstar/snapshot/` and is published as the Claude artifact "DocStar for Developers" (https://claude.ai/artifact/UyphAPzmSeyeLb3C7XB895).
+- To refresh: re-run the script, commit and push, then republish `snapshot/index.html` to that artifact.
