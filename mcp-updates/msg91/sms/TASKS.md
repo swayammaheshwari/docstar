@@ -1,0 +1,14 @@
+# SMS: task log
+
+Provider: MSG91. Module: SMS dashboard MCP (`msg91_sms_dashboard`). Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
+
+## 2026-12-09
+
+- **Update the SMS collection docs** (Done, Claude for Swayam): 8 endpoints in collection `-eQnIaZJiRoC` (org 83451) got known-issue notes, a body and sample responses, and were republished. Files: [collection updates](2026-12-09-sms-collection-updates.md)
+  - Open: fix the code-level bugs (routes, 500s, auth gate); the other ~59 endpoints are not documented from tests yet.
+- **Find the SMS bug channel** (Partly done, Claude for Swayam): no dedicated SMS bug channel exists; asked Lalit Patidar by DM; #msg91-sms-workupdate is the fallback. Not saved in `data/service-channels.json` yet.
+  - Open: save the channel and post the bugs once Lalit answers.
+- **Write bug index and fix plans** (Done, Claude for Swayam): 19 bugs split into API changes and backend changes, plus 3 that are neither. Files: [bug index](2026-12-09-sms-bugs-index.md), [API fixes](2026-12-09-sms-fixes-api-changes.md), [backend fixes](2026-12-09-sms-fixes-backend.md)
+- **Test the SMS dashboard MCP, read and safe calls** (Done, Claude for Swayam): 22 calls on test.msg91.com; 4 new P2 bugs; 4 endpoints still fail from 7 Dec. Files: [test report](2026-12-09-sms-dashboard-mcp-test.md), [API calls](2026-12-09-sms-dashboard-api-calls.md)
+  - Open: write-path tests (add template, template versions, real send) need Swayam's yes.
+- **Sync QA canvas findings for SMS** (Done, hourly sync): Suhani's QA bugs for SMS. File: [2026-12-09.md](2026-12-09.md)

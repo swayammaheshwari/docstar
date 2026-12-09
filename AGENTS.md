@@ -84,8 +84,11 @@ Claude artifacts can't make network calls, so the artifact version of the hub is
 MSG91 is the parent and each service has its own folder (`hello`, `sms`, `voice`, `whatsapp`, `email`, `rcs`, `otp`, `campaign`, `segmento`, `numbers`, `push-notification`, `shorturl`, `reports`, `subscription`, `user`, `nameplate`, `one-api`, `general`). Every folder has an `ABOUT.md` (what the service is, in a few lines, from https://msg91.com/ and https://msg91.com/help). Inside a folder:
 - `YYYY-MM-DD.md`: the day's test updates from Slack #msg91-mcp-update, written by the hourly sync.
 - `YYYY-MM-DD-<name>.html` or `.md`: hand-written update pages.
+- `TASKS.md`: the module's task log (what was done, by date, with links). Update it whenever a task is done.
 
 A new service gets a new folder with an `ABOUT.md`, a row in `mcp-updates/msg91/ABOUT.md`, and a `service` value in `data/mcps.json`.
+
+Task log (compulsory): this repo is memory and logs. **Whenever any task is done, add it to `mcp-updates/<provider>/<service>/TASKS.md` for the module it belongs to**, before reporting it done. Hierarchy: provider > service > date > task, newest date first, one bullet per task with its status, who did it and links to the detail files (test report, API calls, bug index, fix plans). Example: `mcp-updates/msg91/sms/TASKS.md`. Rules: `memory/log-every-task-under-its-module.md`.
 
 Bug channels: `data/service-channels.json` maps a service to the Slack channel its bugs go to (voice: #voice-dev, `C0BGKLKKA8H`). When asked to send a bug for a service, post to that channel, and save a new channel there when the user gives one.
 

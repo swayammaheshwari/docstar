@@ -10,6 +10,7 @@ Agents: read this folder at the start of any task, after `AGENTS.md`. Keep each 
 | --- | --- | --- |
 | [save-api-calls-when-testing.md](save-api-calls-when-testing.md) | Whenever you test a module, save every API you called, with its payload and response, to the repo. | Compulsory |
 | [report-docstar-mcp-problems.md](report-docstar-mcp-problems.md) | If you see a problem in the DocStar MCP itself, report it in Slack #docstar-internal. | Compulsory |
+| [log-every-task-under-its-module.md](log-every-task-under-its-module.md) | Whenever a task is done, log it in that module's `TASKS.md` (provider > service > date > task). | Compulsory |
 
 ## Adding a memory
 

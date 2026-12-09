@@ -11,4 +11,5 @@
 
 ## In this folder
 - `YYYY-MM-DD.md`: one file per day with the MCP test updates posted in Slack #msg91-mcp-update for this service, written by the hourly sync.
+- `TASKS.md`: the task log for this module (what was done, by date, with links).
 - Update pages: `YYYY-MM-DD-<name>.html` or `.md`, added by hand.
