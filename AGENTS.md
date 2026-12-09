@@ -1,6 +1,14 @@
 # AGENTS.md
 
-Guidance for agents working in this repo (DocStar write-ups: LinkedIn posts, monthly reports, requirements, work updates).
+Guidance for agents working in this repo (DocStar write-ups: LinkedIn posts, monthly reports, requirements, work updates, MCP registry and MCP updates, the developer hub).
+
+**Read [`.claude/skills/docstar-repo/SKILL.md`](.claude/skills/docstar-repo/SKILL.md) first.** It is the full guide to this repo: repo map, golden rules, the Slack sync and daily schedule, the hub and its artifact snapshot. Claude Code loads it as the `docstar-repo` skill; other agents should read the file. Keep this file and that skill in step whenever a convention changes.
+
+Short version:
+- **The repo is public.** Never commit secret values (keys, tokens, passwords, JWTs, cookies, phone numbers, personal emails, customer IDs).
+- Push to `main` over SSH (`git@github.com:swayammaheshwari/docstar.git`), pulling first with `--rebase --autostash`.
+- Leave uncommitted `mcp-updates/*-msg91-mcp-slack.md` and `data/slack-mcp-state.json` changes alone. The hourly Slack sync writes them and the 7 PM work-update task commits them.
+- `docs/` and `api-docs/` sync to DocStar on every push: only put content meant for DocStar there.
 
 ## Work updates (`work-updates/`)
 
@@ -69,3 +77,12 @@ Claude artifacts can't make network calls, so the artifact version of the hub is
 - `snapshot/index.html` is served on GitHub Pages at `/docstar/snapshot/` and is published as the Claude artifact "DocStar for Developers" (https://claude.ai/artifact/UyphAPzmSeyeLb3C7XB895).
 - MCP update pages (one HTML or Markdown file per update, named `YYYY-MM-DD-<name>.html`) go in `mcp-updates/`; both hubs list them on the MCP servers tab.
 - To refresh: re-run the script, commit and push, then republish `snapshot/index.html` to that artifact.
+
+## Slack #msg91-mcp-update sync (`mcp-updates/`, `data/slack-mcp-state.json`)
+
+The team posts MSG91 MCP test results in Slack #msg91-mcp-update. Scheduled Claude tasks (IST):
+- **Every hour:** read new messages since `data/slack-mcp-state.json` `lastTs` and append entries to `mcp-updates/YYYY-MM-DD-msg91-mcp-slack.md`. Never commits or pushes. No secret values, ever.
+- **6:30 PM daily:** post a reminder in the channel asking the team to add today's work update to this repo with Claude.
+- **7 PM Mon–Sat:** ask Swayam for his update, write `work-updates/swayam-maheshwari/<date>.md`, and commit it together with the pending Slack sync changes, then push to `main`.
+
+The entry format and skip rules are in the skill.
