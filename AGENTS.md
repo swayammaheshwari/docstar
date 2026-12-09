@@ -5,6 +5,7 @@ Guidance for agents working in this repo (DocStar write-ups: LinkedIn posts, mon
 **Read [`.claude/skills/docstar-repo/SKILL.md`](.claude/skills/docstar-repo/SKILL.md) first.** It is the full guide to this repo: repo map, golden rules, the Slack sync and daily schedule, the hub and its artifact snapshot. Claude Code loads it as the `docstar-repo` skill; other agents should read the file. Keep this file and that skill in step whenever a convention changes.
 
 Short version:
+- **Compulsory rules live in [`memory/`](memory/README.md).** Read it at the start of every task. One of them: whenever you test any module, save the APIs you called, with their payload and response, to the repo before you report (details in `memory/save-api-calls-when-testing.md`).
 - **The repo is public.** Never commit secret values (keys, tokens, passwords, JWTs, cookies, phone numbers, personal emails, customer IDs).
 - Push to `main` over SSH (`git@github.com:swayammaheshwari/docstar.git`), pulling first with `--rebase --autostash`.
 - Leave uncommitted files under `mcp-updates/` and `data/slack-mcp-state.json` alone. The hourly Slack sync writes them and the 6:30 PM task commits them.

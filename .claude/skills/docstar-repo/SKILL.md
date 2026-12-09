@@ -7,6 +7,10 @@ description: How to work in the docstar repo, DocStar's internal team repo (work
 
 This repo is DocStar's internal record: what the team is building, the MCP servers DocStar hosts and their updates, requirements, and marketing write-ups. **It is public** on GitHub (`swayammaheshwari/docstar`) and served on GitHub Pages at https://swayammaheshwari.github.io/docstar/. Write everything as if anyone can read it.
 
+## Compulsory memory (`memory/`)
+
+Read `memory/README.md` at the start of every task; its files are standing rules. **Whenever you test any module, save every API you called, with the payload and the response, to `mcp-updates/<provider>/<service>/YYYY-MM-DD-<service>-api-calls.md`, redacted (the repo is public), before you report.** Full format: `memory/save-api-calls-when-testing.md`.
+
 ## Golden rules
 
 1. **Public repo.** Never commit secret values: passwords, API keys, auth keys, tokens, JWTs, cookies, phone numbers, personal emails, customer or company IDs. If a source says a secret is exposed, write "Security issue reported (details kept in Slack)" and name the endpoint only.

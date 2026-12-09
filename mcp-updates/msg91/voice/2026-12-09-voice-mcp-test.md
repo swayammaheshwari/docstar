@@ -2,6 +2,8 @@
 
 Tester: Claude, run for Swayam Maheshwari (Voice owner). Environment: test.msg91.com through the MSG91 dev connector (Bearer token only). The dedicated `msg91 voice dev` server was not connected in this session, so the Voice module of the dev connector was used.
 
+Every call with its payload and response (redacted) is in [2026-12-09-voice-api-calls.md](2026-12-09-voice-api-calls.md).
+
 ## Scope
 
 - **Tested (read-only, 13 calls):** list company agents, call logs, voice templates, voice files, report logs, report analytics, and bad-input cases on them.
