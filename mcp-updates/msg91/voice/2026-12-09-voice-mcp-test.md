@@ -5,7 +5,8 @@ Tester: Claude, run for Swayam Maheshwari (Voice owner). Environment: test.msg91
 ## Scope
 
 - **Tested (read-only, 13 calls):** list company agents, call logs, voice templates, voice files, report logs, report analytics, and bad-input cases on them.
-- **Not run on purpose:** Send Voice SMS, Execute IVR/flow, Click to Call, Create Template (they place calls, spend money or create data); Get sip-credentials and Get VPN credentials (they return credentials; also the canvas flags a possible IDOR on the first, which needs a dev check); Get Call Recording (needs a real call UUID).
+- **Tested (write paths, safe only, 12 calls):** Send Voice SMS, Execute IVR, Click to Call and Create Template with empty or invalid input only (no call placed, nothing created), plus Get Call Recording with fake and real-format UUIDs.
+- **Not run on purpose:** any valid send, call or template create (they place calls, spend money or create data); Get sip-credentials and Get VPN credentials (they return credentials; also the canvas flags a possible IDOR on the first, which needs a dev check).
 - No phone numbers, emails, IPs or tokens from the responses are copied here.
 
 ## Results
@@ -18,6 +19,21 @@ Tester: Claude, run for Swayam Maheshwari (Voice owner). Environment: test.msg91
 | `GET /api/v5/voice/files/` | 200. `page_size` works (3 rows, count 136). |
 | `GET /api/v5/report/logs/voice` | 200 for a 3-day range. |
 | `GET /api/v5/report/analytics/p/voice` | 200 for a 7-day range. Per-day totals add up (26 calls: 12 completed, 14 failed). |
+
+## Write-path results (safe, invalid input only)
+
+| Call | Result |
+| --- | --- |
+| `POST /api/v5/voice/call/` with `{}` (Send Voice SMS) | 400 `The browser (or proxy) sent a request that this server could not understand.` No field names. |
+| `POST /api/v5/voice/call/` with a fake template and an invalid number | 400 `Invalid number +abc`. Only the number is reported; the fake template and caller ID are not mentioned. |
+| `POST /api/v5/voice/call/` with a fake flow (Execute IVR) | 400, same as above. |
+| `POST /api/v5/voice/call/ctc` with `{}` | 400, same generic message. |
+| `POST /api/v5/voice/call/ctc` with bad caller ID and numbers | 400 with clear per-field errors (length 8 to 15, must be numeric). This is the best-behaved endpoint. |
+| `POST /api/v5/voice/templates/` with `{}` | 400, same generic message. |
+| `GET /api/v5/voice/call-recording/<uuid>` with a 32-hex UUID that doesn't exist | 404 `Call Recording Not found`. |
+| Same with a dashed UUID | 400 `Invalid call_uuid format`. |
+| Same without `expiry` | 400 `Expire Time Required` (docs say 401). |
+| Same with `expiry=999999999` | 400 `Expiry must be between 1 and 604800 seconds (within 7 days)`. |
 
 ## Bugs and mismatches
 
@@ -35,10 +51,14 @@ Tester: Claude, run for Swayam Maheshwari (Voice owner). Environment: test.msg91
    - Analytics with no dates returns the last days instead of the documented date error.
    - The two log endpoints use different field names (snake_case against camelCase).
 9. **Info, privacy.** The company agent list exposes every agent's username (work and personal emails) to any signed-in user. Report logs include the caller's IP (`originRealIP`). Decide whether both should be returned.
-10. **Info, environment.** Recent Hello calls to +91 numbers fail with `Outbound restricted due to blocked prefixes (91)` on this account. Analytics shows 52 of 64 calls failed since 2 Dec. This is a test-account setting, not an API bug.
+10. **P2, call-logs UUID doesn't work in Get Call Recording.** `call-logs` returns dashed UUIDs, but the recording endpoint rejects them (`Invalid call_uuid format`) and wants the 32-character form without dashes (which report logs use). A caller can't pass the UUID from one endpoint to the other.
+11. **P3, empty bodies give a generic 400.** Send Voice SMS, Execute IVR, Click to Call and Create Template return a generic server message with no field names for `{}`. Click to Call with bad values does list each field.
+12. **P3, validation order.** Send Voice SMS only reports the invalid number; unknown template and caller ID were not reported in the same response.
+13. **P3, docs.** Send Voice SMS and Execute IVR use the same URL and method (`POST /api/v5/voice/call/`), told apart only by `template` or `flow` in the body. Get Call Recording docs say 401 for a missing `expiry` and "File not found" for a missing recording; the API returns 400 and "Call Recording Not found".
+14. **Info, environment.** Recent Hello calls to +91 numbers fail with `Outbound restricted due to blocked prefixes (91)` on this account. Analytics shows 52 of 64 calls failed since 2 Dec. This is a test-account setting, not an API bug.
 
 ## Next
 
-- Re-test after fixes: items 1 to 6.
-- Still to test with a yes from Swayam: Send Voice SMS, Click to Call, Execute IVR, Create Template (negative tests only, empty bodies), Get Call Recording with a real UUID.
+- Re-test after fixes: items 1 to 6 and 10.
+- Still to test with a yes from Swayam: a real Send Voice SMS, Click to Call, Execute IVR and Create Template (they place calls and cost balance or create data), and Get Call Recording for a call that has a recording.
 - The possible IDOR on Get sip-credentials (VOI-CRD-01) needs a dev check, not a live fetch.
