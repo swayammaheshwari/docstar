@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello MCP Update</title>
+<meta name="claude:search" content="A team update announcing the Hello MCP server, which lets AI assistants such as Claude, ChatGPT and Cursor call the Hello APIs. It gives the current connector URL and the white-labelled URL, shows a route diagram from AI client to Hello APIs, and lists every API module covered with its endpoint count. Also called an MCP launch note or release brief.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a short launch note for colleagues, finding first
+   IDEA a survey map legend: one route from AI client to Hello, stations along it
+   PICTURE the route diagram — AI assistant → Hello MCP → Hello APIs, with module chips
+   COLOUR sea #bfe3ee band, land #fbfbf2, contour brown, ink #13242e, route magenta #d6127e
+   TYPE Overpass 800 + Overpass
+   LAYOUT title + URLs across top band, route full width beneath; modules as ruled rows; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e8f1f4);--sea:light-dark(#bfe3ee,#123545);--soft:light-dark(#5b6b73,#9fb3bc);--line:light-dark(#d9dccf,#24404d);--card:light-dark(#ffffff,#112631);--brown:light-dark(#a8551b,#e0965a);--mag:light-dark(#d6127e,#ff5aac)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--sea)}
+h1{font-weight:800;font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;max-width:20ch}
+h2{font-weight:800;font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18px}
+.urls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:22px}
+.url{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.url b{display:block;font-size:14px;color:var(--soft);font-weight:600}
+.url a{display:block;font-size:clamp(16px,2.2vw,20px);font-weight:800;color:var(--ink);overflow-wrap:anywhere;margin:2px 0 10px}
+.url.next a{color:var(--mag)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:600 14px Overpass,system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}button:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+.tag{font-size:13px;color:var(--soft)}
+.fig{position:relative;min-height:300px;margin-top:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Overpass,system-ui,sans-serif}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:22px 0 0}
+.figs div{border-top:2px solid var(--ink);padding-top:8px}
+.figs strong{display:block;font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1}
+.figs span{font-size:14px;color:var(--soft)}
+.mods{border-top:1px solid var(--line);margin-top:18px}
+.mod{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.5em;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.mod .n{font-weight:600}
+.mod .ex{font-size:14px;color:var(--soft);grid-column:1/-1;margin-top:-4px}
+.bar{height:14px;background:color-mix(in srgb,var(--sea) 60%,transparent);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brown);border-radius:3px}
+.mod.top1 .bar i{background:var(--mag)}
+.mod .c{text-align:right;font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+ol{margin:0;padding-left:1.2em}ol li{margin-bottom:8px}
+code{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.foot{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+a{color:var(--mag)}
+@media(max-width:600px){.mod{grid-template-columns:minmax(0,1fr) 3em}.mod .bar{grid-column:1/-1;order:3}}
+</style>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap">
+  <h1>Hello MCP is live: AI assistants can now use the Hello APIs</h1>
+  <p class="lead">We built an MCP server for Hello. Connect it to Claude, ChatGPT, Cursor or any MCP client, and the assistant can read and act on tickets, inboxes, contacts, bots, calls and more through the Hello APIs, without anyone writing integration code.</p>
+  <div class="urls">
+   <div class="url"><b>MCP URL today</b><a href="https://mcp.msg91.com/">https://mcp.msg91.com/</a><div class="row"><button data-copy="https://mcp.msg91.com/">Copy URL</button><span class="tag">Use this now</span></div></div>
+   <div class="url next"><b>After white-labelling</b><a href="https://hello-mcp.msg91.com">https://hello-mcp.msg91.com</a><div class="row"><button data-copy="https://hello-mcp.msg91.com">Copy URL</button><span class="tag">Same server, MSG91 domain</span></div></div>
+  </div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <h2>How a request travels</h2>
+  <p>The assistant talks to Hello MCP, which turns its request into the right Hello API call and sends back the result.</p>
+  <div class="fig" id="fig"><svg id="route" role="img" aria-label="Route from AI assistant to Hello MCP to Hello APIs"></svg></div>
+  <div class="figs" id="figs"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Every Hello API module is covered</h2>
+  <p>These are the modules in the Hello API docs, each available as tools through Hello MCP. Full endpoint details, parameters and examples are at <a href="https://hello.docstar.io/">hello.docstar.io</a>.</p>
+  <div class="mods" id="mods"></div>
+  <p class="tag" style="margin-top:10px">Endpoint counts as listed on hello.docstar.io on 9 Dec 2026. The Authentication section is a guide to keys and access, not a set of endpoints.</p>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap cols">
+  <div>
+   <h2>Try it in a few minutes</h2>
+   <ol>
+    <li>Open your AI client's connector settings (in Claude: Settings → Connectors → Add custom connector).</li>
+    <li>Paste <code>https://mcp.msg91.com/</code> as the server URL.</li>
+    <li>Authenticate with your Hello credentials when asked.</li>
+    <li>Ask in plain words: "List my open chat conversations" or "Create a tag called VIP".</li>
+   </ol>
+  </div>
+  <div>
+   <h2>What changes with white-labelling</h2>
+   <p>Only the address. Customers will connect to <code>https://hello-mcp.msg91.com</code>, under the MSG91 brand. Tools, modules and behaviour stay the same, so anything we test on the current URL carries over.</p>
+   <p>Until the switch, share the current URL internally and hold the MSG91 URL for customer-facing material.</p>
+  </div>
+ </div>
+</section>
+
+<footer class="band foot">
+ <div class="wrap">API reference: <a href="https://hello.docstar.io/">https://hello.docstar.io/</a> · MCP: <a href="https://mcp.msg91.com/">mcp.msg91.com</a> → <a href="https://hello-mcp.msg91.com">hello-mcp.msg91.com</a></div>
+</footer>
+
+<script>
+{
+const M=[
+ ["Tickets & Conversations",62,"Sync email inbox, list chat conversations, drafts, no-reply counts"],
+ ["Inboxes",33,"Create, merge into One Inbox, reopen or assign email tickets, delete"],
+ ["Channel Integrations",28,"Facebook and Instagram pages, ClickUp tasks, CRM dialler URL"],
+ ["Bots & AI",26,"ChatGPT bot requests, bot service data"],
+ ["Agents & Teams",26,"Inbox permissions, default device, user and sorting preferences"],
+ ["Contacts",24,"Client feedback, RCS or call status, Instagram profile details"],
+ ["Inbox Settings",24,"Inbox permissions, bot integration, bot session time"],
+ ["Chat Widget",20,"Create and read widgets, routing region"],
+ ["Voice & Video Calls",19,"Call notification settings, ringtones, WebRTC"],
+ ["Company & Notifications",19,"Unread message notifications, inbox notification settings"],
+ ["Messaging & Attachments",17,"Upload attachments, upload URLs, retry failed mail"],
+ ["Saved Replies & Tags",15,"Tags, saved replies, Apple interactive replies"],
+ ["Analytics & Reports",11,"Feedback, tag analytics, sales and call reports"],
+ ["Webhooks",9,"Create, list, update and delete client webhooks"],
+ ["Agent Chat (Peer)",6,"Peer channels, history, send peer message"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const max=Math.max(...M.map(m=>m[1]));
+const total=M.reduce((a,m)=>a+m[1],0);
+document.getElementById('mods').innerHTML=M.map((m,i)=>`<div class="mod${i===0?' top1':''}"><span class="n">${esc(m[0])}</span><div class="bar"><i style="width:${(m[1]/max*100).toFixed(1)}%"></i></div><span class="c">${m[1]}</span><span class="ex">${esc(m[2])}</span></div>`).join('');
+document.getElementById('figs').innerHTML=[[M.length,"API modules covered"],[total,"endpoints exposed as tools"],["Any","MCP client: Claude, ChatGPT, Cursor"],[1,"URL to connect"]].map(f=>`<div><strong>${f[0]}</strong><span>${f[1]}</span></div>`).join('');
+
+const s=document.getElementById('route');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight,narrow=W<560;
+ const pts=narrow?[[W/2,46],[W/2,H/2-10],[W/2,H-70]]:[[W*.14,H*.42],[W*.5,H*.42],[W*.86,H*.42]];
+ const r=narrow?26:Math.min(46,W*.05);
+ const labels=[["AI assistant","Claude · ChatGPT · Cursor"],["Hello MCP","mcp.msg91.com"],["Hello APIs",M.length+" modules · "+total+" endpoints"]];
+ let g=`<path d="M${pts[0][0]} ${pts[0][1]} L${pts[1][0]} ${pts[1][1]} L${pts[2][0]} ${pts[2][1]}" fill="none" stroke="var(--mag)" stroke-width="6" stroke-linecap="round"/>`;
+ g+=`<path d="M${pts[0][0]} ${pts[0][1]} L${pts[1][0]} ${pts[1][1]} L${pts[2][0]} ${pts[2][1]}" fill="none" stroke="var(--bg)" stroke-width="2" stroke-dasharray="2 12" stroke-linecap="round">${still?'':'<animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.2s" repeatCount="indefinite"/>'}</path>`;
+ pts.forEach((p,i)=>{
+  const rr=i===1?r*1.2:r;
+  g+=`<circle cx="${p[0]}" cy="${p[1]+4}" r="${rr}" fill="var(--line)"/><circle cx="${p[0]}" cy="${p[1]}" r="${rr}" fill="${i===1?'var(--mag)':'var(--card)'}" stroke="var(--ink)" stroke-width="2"/>`;
+  g+=`<circle cx="${p[0]}" cy="${p[1]}" r="${rr*.38}" fill="${i===1?'var(--bg)':'var(--brown)'}"/>`;
+  const tx=narrow?p[0]+rr+14:p[0],ty=narrow?p[1]-2:p[1]+rr+28,anc=narrow?'start':'middle';
+  g+=`<text x="${tx}" y="${ty}" text-anchor="${anc}" font-weight="800" font-size="17" fill="var(--ink)">${esc(labels[i][0])}</text>`;
+  g+=`<text x="${tx}" y="${ty+20}" text-anchor="${anc}" font-size="14" fill="var(--soft)">${esc(narrow&&i===1?'MCP server':labels[i][1])}</text>`;
+ });
+ s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}
+ setTimeout(()=>b.textContent='Copy URL',1600);
+}));
+}
+</script>
+</body>
+</html>

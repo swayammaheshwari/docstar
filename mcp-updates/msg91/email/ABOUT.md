@@ -1,0 +1,12 @@
+# Email
+
+**MSG91 service.** Transactional and campaign email over API or SMTP, with templates, domain verification, statistics, validation and webhooks.
+
+## About
+- **MCP servers:** `msg91_email` (prod), `msg91_email_dev` (dev) at `https://mcp.docstar.io/connector/<slug>`.
+- **Product page:** https://msg91.com/email
+- **Help center:** https://msg91.com/help
+
+## In this folder
+- `YYYY-MM-DD.md`: one file per day with the MCP test updates posted in Slack #msg91-mcp-update for this service, written by the hourly sync.
+- Update pages: `YYYY-MM-DD-<name>.html` or `.md`, added by hand.

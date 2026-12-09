@@ -19,7 +19,8 @@
       "updatedAt": "2026-12-08T13:28:18.774Z",
       "category": "msg91",
       "product": "core",
-      "env": "dev"
+      "env": "dev",
+      "service": "general"
     },
     {
       "name": "msg91_segmento_testing",
@@ -37,7 +38,8 @@
       "updatedAt": "2026-12-08T11:48:38.066Z",
       "category": "msg91",
       "product": "segmento",
-      "env": "testing"
+      "env": "testing",
+      "service": "segmento"
     },
     {
       "name": "msg91_campaign_testing",
@@ -55,7 +57,8 @@
       "updatedAt": "2026-12-07T11:49:35.948Z",
       "category": "msg91",
       "product": "campaign",
-      "env": "testing"
+      "env": "testing",
+      "service": "campaign"
     },
     {
       "name": "MSG91 Dashboard APIs",
@@ -73,7 +76,8 @@
       "updatedAt": "2026-12-07T11:05:04.311Z",
       "category": "msg91",
       "product": "dashboard",
-      "env": "prod"
+      "env": "prod",
+      "service": "general"
     },
     {
       "name": "msg91_subscription_dev",
@@ -91,7 +95,8 @@
       "updatedAt": "2026-12-05T09:16:57.343Z",
       "category": "msg91",
       "product": "subscription",
-      "env": "dev"
+      "env": "dev",
+      "service": "subscription"
     },
     {
       "name": "msg91 sms dashboard",
@@ -109,7 +114,8 @@
       "updatedAt": "2026-12-05T08:51:30.677Z",
       "category": "msg91",
       "product": "sms",
-      "env": "prod"
+      "env": "prod",
+      "service": "sms"
     },
     {
       "name": "msg91 reports dev",
@@ -127,7 +133,8 @@
       "updatedAt": "2026-12-05T08:51:29.545Z",
       "category": "msg91",
       "product": "reports",
-      "env": "dev"
+      "env": "dev",
+      "service": "reports"
     },
     {
       "name": "msg91_numbers_dev",
@@ -145,7 +152,8 @@
       "updatedAt": "2026-12-05T08:51:27.796Z",
       "category": "msg91",
       "product": "numbers",
-      "env": "dev"
+      "env": "dev",
+      "service": "numbers"
     },
     {
       "name": "msg91_push_notification_dev",
@@ -163,7 +171,8 @@
       "updatedAt": "2026-12-05T08:51:26.020Z",
       "category": "msg91",
       "product": "push notification",
-      "env": "dev"
+      "env": "dev",
+      "service": "push-notification"
     },
     {
       "name": "msg91_email_dev",
@@ -181,7 +190,8 @@
       "updatedAt": "2026-12-05T08:51:23.394Z",
       "category": "msg91",
       "product": "email",
-      "env": "dev"
+      "env": "dev",
+      "service": "email"
     },
     {
       "name": "msg91_whatsapp_dev",
@@ -199,7 +209,8 @@
       "updatedAt": "2026-12-05T08:51:21.570Z",
       "category": "msg91",
       "product": "whatsapp",
-      "env": "dev"
+      "env": "dev",
+      "service": "whatsapp"
     },
     {
       "name": "msg91-user_dev",
@@ -217,7 +228,8 @@
       "updatedAt": "2026-12-04T10:59:08.474Z",
       "category": "msg91",
       "product": "user",
-      "env": "dev"
+      "env": "dev",
+      "service": "user"
     },
     {
       "name": "msg91_shorturl",
@@ -235,7 +247,8 @@
       "updatedAt": "2026-12-04T09:40:58.611Z",
       "category": "msg91",
       "product": "shorturl",
-      "env": "prod"
+      "env": "prod",
+      "service": "shorturl"
     },
     {
       "name": "msg91_shorturl_dev",
@@ -253,7 +266,8 @@
       "updatedAt": "2026-12-04T09:40:57.577Z",
       "category": "msg91",
       "product": "shorturl",
-      "env": "dev"
+      "env": "dev",
+      "service": "shorturl"
     },
     {
       "name": "msg91_numbers",
@@ -271,7 +285,8 @@
       "updatedAt": "2026-12-04T09:40:00.947Z",
       "category": "msg91",
       "product": "numbers",
-      "env": "prod"
+      "env": "prod",
+      "service": "numbers"
     },
     {
       "name": "msg91_rcs",
@@ -289,7 +304,8 @@
       "updatedAt": "2026-11-30T10:21:06.263Z",
       "category": "msg91",
       "product": "rcs",
-      "env": "prod"
+      "env": "prod",
+      "service": "rcs"
     },
     {
       "name": "msg91_whatsapp",
@@ -307,7 +323,8 @@
       "updatedAt": "2026-11-30T10:20:59.988Z",
       "category": "msg91",
       "product": "whatsapp",
-      "env": "prod"
+      "env": "prod",
+      "service": "whatsapp"
     },
     {
       "name": "msg91_campaign",
@@ -325,7 +342,8 @@
       "updatedAt": "2026-11-30T10:20:37.400Z",
       "category": "msg91",
       "product": "campaign",
-      "env": "prod"
+      "env": "prod",
+      "service": "campaign"
     },
     {
       "name": "msg91_segmento",
@@ -343,7 +361,8 @@
       "updatedAt": "2026-11-30T10:19:55.653Z",
       "category": "msg91",
       "product": "segmento",
-      "env": "prod"
+      "env": "prod",
+      "service": "segmento"
     },
     {
       "name": "msg91 reports",
@@ -361,7 +380,8 @@
       "updatedAt": "2026-11-30T10:19:55.617Z",
       "category": "msg91",
       "product": "reports",
-      "env": "prod"
+      "env": "prod",
+      "service": "reports"
     },
     {
       "name": "msg91_otp_widget_dev",
@@ -379,7 +399,8 @@
       "updatedAt": "2026-11-24T11:40:58.563Z",
       "category": "msg91",
       "product": "otp widget",
-      "env": "dev"
+      "env": "dev",
+      "service": "otp"
     },
     {
       "name": "msg91_otp_widget",
@@ -397,7 +418,8 @@
       "updatedAt": "2026-11-24T11:40:53.480Z",
       "category": "msg91",
       "product": "otp widget",
-      "env": "prod"
+      "env": "prod",
+      "service": "otp"
     },
     {
       "name": "msg91_email",
@@ -415,7 +437,8 @@
       "updatedAt": "2026-11-24T11:33:18.031Z",
       "category": "msg91",
       "product": "email",
-      "env": "prod"
+      "env": "prod",
+      "service": "email"
     },
     {
       "name": "msg91_push_notification",
@@ -433,7 +456,8 @@
       "updatedAt": "2026-11-24T11:31:21.431Z",
       "category": "msg91",
       "product": "push notification",
-      "env": "prod"
+      "env": "prod",
+      "service": "push-notification"
     },
     {
       "name": "msg91 voice dev",
@@ -451,7 +475,8 @@
       "updatedAt": "2026-11-23T12:04:46.229Z",
       "category": "msg91",
       "product": "voice",
-      "env": "dev"
+      "env": "dev",
+      "service": "voice"
     },
     {
       "name": "msg91 nameplate dev",
@@ -469,7 +494,8 @@
       "updatedAt": "2026-11-23T11:48:32.896Z",
       "category": "msg91",
       "product": "nameplate",
-      "env": "dev"
+      "env": "dev",
+      "service": "nameplate"
     },
     {
       "name": "msg91_rcs_dev",
@@ -487,7 +513,8 @@
       "updatedAt": "2026-11-23T05:50:08.914Z",
       "category": "msg91",
       "product": "rcs",
-      "env": "dev"
+      "env": "dev",
+      "service": "rcs"
     }
   ],
   "scope": "MSG91 internal organization (org 83451)"

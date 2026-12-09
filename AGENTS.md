@@ -7,7 +7,7 @@ Guidance for agents working in this repo (DocStar write-ups: LinkedIn posts, mon
 Short version:
 - **The repo is public.** Never commit secret values (keys, tokens, passwords, JWTs, cookies, phone numbers, personal emails, customer IDs).
 - Push to `main` over SSH (`git@github.com:swayammaheshwari/docstar.git`), pulling first with `--rebase --autostash`.
-- Leave uncommitted `mcp-updates/*-msg91-mcp-slack.md` and `data/slack-mcp-state.json` changes alone. The hourly Slack sync writes them and the 7 PM work-update task commits them.
+- Leave uncommitted files under `mcp-updates/` and `data/slack-mcp-state.json` alone. The hourly Slack sync writes them and the 6:30 PM task commits them.
 - `docs/` and `api-docs/` sync to DocStar on every push: only put content meant for DocStar there.
 
 ## Work updates (`work-updates/`)
@@ -75,14 +75,21 @@ Claude artifacts can't make network calls, so the artifact version of the hub is
 
 - `scripts/build_hub_snapshot.py` reads the repo (work updates, requirements, `data/mcps.json`, file lists, recent commits) and fills `scripts/hub-snapshot.template.html` into `snapshot/index.html`. Run it from the repo root: `python3 scripts/build_hub_snapshot.py`.
 - `snapshot/index.html` is served on GitHub Pages at `/docstar/snapshot/` and is published as the Claude artifact "DocStar for Developers" (https://claude.ai/artifact/UyphAPzmSeyeLb3C7XB895).
-- MCP update pages (one HTML or Markdown file per update, named `YYYY-MM-DD-<name>.html`) go in `mcp-updates/`; both hubs list them on the MCP servers tab.
+- MCP update pages go in `mcp-updates/msg91/<service>/` (see below); both hubs list them on the MCP servers tab.
 - To refresh: re-run the script, commit and push, then republish `snapshot/index.html` to that artifact.
 
-## Slack #msg91-mcp-update sync (`mcp-updates/`, `data/slack-mcp-state.json`)
+## MSG91 MCP updates (`mcp-updates/msg91/<service>/`)
 
-The team posts MSG91 MCP test results in Slack #msg91-mcp-update. Scheduled Claude tasks (IST):
-- **Every hour:** read new messages since `data/slack-mcp-state.json` `lastTs` and append entries to `mcp-updates/YYYY-MM-DD-msg91-mcp-slack.md`. Never commits or pushes. No secret values, ever.
-- **6:30 PM daily:** post a reminder in the channel asking the team to add today's work update to this repo with Claude.
-- **7 PM Mon–Sat:** ask Swayam for his update, write `work-updates/swayam-maheshwari/<date>.md`, and commit it together with the pending Slack sync changes, then push to `main`.
+MSG91 is the parent and each service has its own folder (`hello`, `sms`, `voice`, `whatsapp`, `email`, `rcs`, `otp`, `campaign`, `segmento`, `numbers`, `push-notification`, `shorturl`, `reports`, `subscription`, `user`, `nameplate`, `one-api`, `general`). Every folder has an `ABOUT.md` (what the service is, in a few lines, from https://msg91.com/ and https://msg91.com/help). Inside a folder:
+- `YYYY-MM-DD.md`: the day's test updates from Slack #msg91-mcp-update, written by the hourly sync.
+- `YYYY-MM-DD-<name>.html` or `.md`: hand-written update pages.
 
-The entry format and skip rules are in the skill.
+A new service gets a new folder with an `ABOUT.md`, a row in `mcp-updates/msg91/ABOUT.md`, and a `service` value in `data/mcps.json`.
+
+## Slack sync and daily schedule (IST)
+
+Scheduled Claude tasks keep this repo in step with Slack:
+- **Every hour** (`msg91-mcp-slack-sync`): read new messages in #msg91-mcp-update since `data/slack-mcp-state.json` `lastTs` and append entries to `mcp-updates/msg91/<service>/YYYY-MM-DD.md`. Never commits or pushes. No secret values, ever.
+- **6:30 PM Mon–Sat** (`docstar-daily-work-update`): remind the team in #docstar-internal to add their work update to this repo with Claude; commit and push the day's MCP updates and post a testing summary in #msg91-mcp-update; ask Swayam what he did, write `work-updates/swayam-maheshwari/<date>.md` and push it.
+
+The entry format, routing rules and skip rules are in the skill.

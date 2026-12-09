@@ -129,7 +129,8 @@ footer{border-top:10px solid var(--ink);color:var(--grey);font-size:13px}
     <h2>MCP servers</h2>
     <p class="lede" id="mcp-lede"></p>
     <h3>MCP updates</h3>
-    <ul class="rows" id="mcp-updates" style="margin-bottom:30px"></ul>
+    <ul class="rows" id="mcp-updates" style="margin-bottom:10px"></ul>
+    <p class="dim" id="mcp-services" style="margin:0 0 30px"></p>
     <div class="board scroll"><table class="stack">
       <thead><tr><th>Product</th><th>Prod</th><th>Dev / testing</th><th>Coverage</th></tr></thead>
       <tbody id="board"></tbody></table></div>
@@ -232,8 +233,12 @@ footer{border-top:10px solid var(--ink);color:var(--grey);font-size:13px}
   document.addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (!b) return;
     navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy URL', 1200); }, () => { b.textContent = 'Select the URL to copy'; }); });
   rows(); setC('mcps', M.length);
-  $('#mcp-updates').innerHTML = (D.files.mcpUpdates || []).map(p => li(`<a href="${esc(D.liveUrl + p)}">${esc(title(p))}</a>`,
+  const SVC = { 'one-api': 'One API', shorturl: 'Short URL', rcs: 'RCS', sms: 'SMS', otp: 'OTP', whatsapp: 'WhatsApp', 'push-notification': 'Push notification' };
+  const svcName = k => SVC[k] || k.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
+  const mlabel = p => { const [, , svc, ...r] = p.split('/'), b = r.join('/'); return svcName(svc) + ' · ' + (/^\d{4}-\d{2}-\d{2}\.md$/.test(b) ? 'Slack updates' : title(b)); };
+  $('#mcp-updates').innerHTML = (D.files.mcpUpdates || []).map(p => li(`<a href="${esc(/\.html$/i.test(p) ? D.liveUrl + p : gh(p))}">${esc(mlabel(p))}</a>`,
     esc(fmt((p.match(/\d{4}-\d{2}-\d{2}/) || [''])[0])))).join('') || li('No MCP updates yet.');
+  $('#mcp-services').innerHTML = (D.files.services || []).length ? 'Services: ' + D.files.services.map(p => `<a href="${esc(gh(p))}">${esc(svcName(p.split('/')[2]))}</a>`).join(' · ') : '';
 
   // ----- Work -----
   const W = D.work;

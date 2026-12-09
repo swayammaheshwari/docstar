@@ -1,0 +1,12 @@
+# Segmento
+
+**MSG91 service.** Customer segmentation: filter the phonebook by demographics, behaviour and events to target campaigns. Works with integrations such as Shopify.
+
+## About
+- **MCP servers:** `msg91_segmento` (prod), `msg91_segmento_testing` (testing) at `https://mcp.docstar.io/connector/<slug>`.
+- **Product page:** https://msg91.com/segmento
+- **Help center:** https://msg91.com/help
+
+## In this folder
+- `YYYY-MM-DD.md`: one file per day with the MCP test updates posted in Slack #msg91-mcp-update for this service, written by the hourly sync.
+- Update pages: `YYYY-MM-DD-<name>.html` or `.md`, added by hand.

@@ -84,7 +84,10 @@ def main():
             "linkedin": sorted([p for p in files if re.match(r"linkedin-posts/.+\.md$", p)
                                 and not p.endswith("LOG.md")], reverse=True),
             "otherMkt": [p for p in files if re.match(r"(producthunt|reddit-posts)/.+\.md$", p)],
-            "mcpUpdates": sorted([p for p in files if re.match(r"mcp-updates/.+\.(html|md)$", p, re.I)], reverse=True),
+            "mcpUpdates": sorted([p for p in files if re.match(r"mcp-updates/[^/]+/[^/]+/.+\.(html|md)$", p, re.I)
+                                  and not re.search(r"/(ABOUT|README)\.md$", p, re.I)],
+                                 key=lambda p: ((re.search(r"\d{4}-\d{2}-\d{2}", p) or [""])[0], p), reverse=True),
+            "services": sorted(p for p in files if re.match(r"mcp-updates/[^/]+/[^/]+/ABOUT\.md$", p)),
             "reports":sorted([p for p in files if re.match(r"monthly-reports/.+\.pdf$", p, re.I)], reverse=True),
         },
     }

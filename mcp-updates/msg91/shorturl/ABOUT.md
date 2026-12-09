@@ -1,0 +1,12 @@
+# Short URL
+
+**MSG91 service.** URL shortener: turn long links into short, trackable, branded links and follow clicks.
+
+## About
+- **MCP servers:** `msg91_shorturl` (prod), `msg91_shorturl_dev` (dev) at `https://mcp.docstar.io/connector/<slug>`.
+- **Product page:** https://msg91.com/shorturl
+- **Help center:** https://msg91.com/help
+
+## In this folder
+- `YYYY-MM-DD.md`: one file per day with the MCP test updates posted in Slack #msg91-mcp-update for this service, written by the hourly sync.
+- Update pages: `YYYY-MM-DD-<name>.html` or `.md`, added by hand.

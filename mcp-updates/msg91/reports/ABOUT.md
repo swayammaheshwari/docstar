@@ -1,0 +1,12 @@
+# Reports
+
+**MSG91 service.** Unified analytics for SMS, WhatsApp, email, voice, OTP, RCS, push and short URL performance in one dashboard.
+
+## About
+- **MCP servers:** `msg91_reports` (prod), `msg91_reports_dev` (dev) at `https://mcp.docstar.io/connector/<slug>`.
+- **Product page:** https://msg91.com/reports
+- **Help center:** https://msg91.com/help
+
+## In this folder
+- `YYYY-MM-DD.md`: one file per day with the MCP test updates posted in Slack #msg91-mcp-update for this service, written by the hourly sync.
+- Update pages: `YYYY-MM-DD-<name>.html` or `.md`, added by hand.

@@ -1,0 +1,12 @@
+# User
+
+**MSG91 service.** Account, company and user settings, including IP security and login tokens, as exercised in the 7 Dec MCP test.
+
+## About
+- **MCP servers:** `msg91_user_dev` (dev) at `https://mcp.docstar.io/connector/<slug>`.
+- **Help center:** https://msg91.com/help
+- No product page on msg91.com. This folder follows the MCP module of the same name.
+
+## In this folder
+- `YYYY-MM-DD.md`: one file per day with the MCP test updates posted in Slack #msg91-mcp-update for this service, written by the hourly sync.
+- Update pages: `YYYY-MM-DD-<name>.html` or `.md`, added by hand.
