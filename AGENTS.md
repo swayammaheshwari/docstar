@@ -67,4 +67,5 @@ Claude artifacts can't make network calls, so the artifact version of the hub is
 
 - `scripts/build_hub_snapshot.py` reads the repo (work updates, requirements, `data/mcps.json`, file lists, recent commits) and fills `scripts/hub-snapshot.template.html` into `snapshot/index.html`. Run it from the repo root: `python3 scripts/build_hub_snapshot.py`.
 - `snapshot/index.html` is served on GitHub Pages at `/docstar/snapshot/` and is published as the Claude artifact "DocStar for Developers" (https://claude.ai/artifact/UyphAPzmSeyeLb3C7XB895).
+- MCP update pages (one HTML or Markdown file per update, named `YYYY-MM-DD-<name>.html`) go in `mcp-updates/`; both hubs list them on the MCP servers tab.
 - To refresh: re-run the script, commit and push, then republish `snapshot/index.html` to that artifact.

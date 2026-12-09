@@ -195,6 +195,10 @@
     <h2>MCP servers</h2>
     <p class="lede" id="mcp-lede">MCP servers DocStar hosts. Each non-embed collection gets one at <code>mcp.docstar.io/connector/&lt;slug&gt;</code>. Use the coverage card and status column to see what to update.</p>
     <div class="card" style="margin-bottom:16px">
+      <h3>MCP updates</h3>
+      <ul class="list" id="mcp-updates"></ul>
+    </div>
+    <div class="card" style="margin-bottom:16px">
       <h3>Coverage by product</h3>
       <p class="note" style="margin:0 0 10px">Each product should have a prod and a dev (or testing) MCP. Gaps are flagged.</p>
       <div class="table-wrap" style="border:0">
@@ -479,6 +483,9 @@
     const linkedin = paths.filter(p => /^linkedin-posts\/.+\.md$/.test(p) && !/LOG\.md$/.test(p)).sort().reverse();
     const otherMkt = paths.filter(p => /^(producthunt|reddit-posts)\/.+\.md$/.test(p));
     const reports = paths.filter(p => /^monthly-reports\/.+\.pdf$/i.test(p)).sort().reverse();
+    const mcpUpdates = paths.filter(p => /^mcp-updates\/.+\.(html|md)$/i.test(p)).sort().reverse();
+    $('#mcp-updates').innerHTML = mcpUpdates.map(p => `<li><span class="t">${/\.md$/i.test(p) ? fileLink(p) : `<a href="${esc(p)}" target="_blank" rel="noopener">${esc(titleFromPath(p))}</a>`}</span><span class="m">${esc(fmtDate(dateFromPath(p)))}</span></li>`).join('')
+      || '<li><span class="t lede">No MCP updates yet. Add one to <code>mcp-updates/</code>.</span></li>';
     const personName = slug => slug.split('-').map(w => w[0]?.toUpperCase() + w.slice(1)).join(' ');
 
     setCount('work', work.length); setCount('requirements', reqs.length); setCount('docs', docsMd.length + apiDocs.length);
