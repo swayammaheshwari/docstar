@@ -1,26 +1,600 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Docstar</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DocStar for Developers</title>
+<meta name="description" content="Internal DocStar hub: what the team is working on, every MCP server DocStar hosts, open requirements, docs and reports.">
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --surface-2: #f1f0ec; --border: #e3e1da;
+    --text: #1d1c1a; --muted: #6b6860; --accent: #e2742a; --accent-soft: #fdf0e6;
+    --ok: #1f8a4c; --ok-soft: #e6f4ec; --warn: #a86a00; --warn-soft: #fbf1dc;
+    --bad: #b8382c; --bad-soft: #f9e6e3; --info: #2f63b8; --info-soft: #e7eefa;
+    --radius: 10px; --shadow: 0 1px 2px rgba(0,0,0,.04);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151513; --surface: #1d1c1a; --surface-2: #262522; --border: #34322e;
+      --text: #ecebe6; --muted: #a29f96; --accent: #f08a43; --accent-soft: #3a2a1d;
+      --ok: #5cc98a; --ok-soft: #1c3226; --warn: #e3b04b; --warn-soft: #3a3020;
+      --bad: #ef7a6c; --bad-soft: #3c2320; --info: #7ea6ec; --info-soft: #1f2a40;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { font-family: var(--mono); font-size: .88em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+  header.top { border-bottom: 1px solid var(--border); background: var(--surface); }
+  header.top .wrap { display: flex; align-items: center; gap: 16px; padding-top: 18px; padding-bottom: 14px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo { width: 34px; height: 34px; border-radius: 8px; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; }
+  .brand h1 { font-size: 18px; margin: 0; }
+  .brand p { margin: 0; color: var(--muted); font-size: 13px; }
+  .top .spacer { flex: 1; }
+  .pill { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+
+  nav.tabs { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 5; }
+  nav.tabs .wrap { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  nav.tabs button {
+    border: 0; background: none; color: var(--muted); font: inherit; font-size: 14px;
+    padding: 11px 12px; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap;
+  }
+  nav.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+  nav.tabs .count { font-size: 11px; color: var(--muted); margin-left: 4px; }
+
+  main { padding: 24px 0 60px; }
+  section[hidden] { display: none; }
+  h2 { font-size: 20px; margin: 0 0 4px; }
+  .lede { color: var(--muted); margin: 0 0 18px; }
+  h3 { font-size: 15px; margin: 0 0 10px; }
+
+  .grid { display: grid; gap: 14px; }
+  .stats { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 22px; }
+  .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+  .stat .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .stat .v { font-size: 26px; font-weight: 700; margin-top: 2px; }
+  .stat .s { color: var(--muted); font-size: 12px; }
+  .cols { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); min-width: 0; }
+  .card + .card { margin-top: 0; }
+
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list li { padding: 9px 0; border-top: 1px solid var(--border); display: flex; gap: 10px; align-items: baseline; min-width: 0; }
+  .list li:first-child { border-top: 0; }
+  .list .t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .list .m { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .linkish { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; cursor: pointer; text-align: left; }
+  .linkish:hover { text-decoration: underline; }
+
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .b-ok { background: var(--ok-soft); color: var(--ok); }
+  .b-warn { background: var(--warn-soft); color: var(--warn); }
+  .b-bad { background: var(--bad-soft); color: var(--bad); }
+  .b-info { background: var(--info-soft); color: var(--info); }
+  .b-mute { background: var(--surface-2); color: var(--muted); }
+  .b-accent { background: var(--accent-soft); color: var(--accent); }
+
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  .toolbar input[type=search], .toolbar select {
+    font: inherit; font-size: 14px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); min-width: 0;
+  }
+  .toolbar input[type=search] { flex: 1 1 240px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { font: inherit; font-size: 12px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: transparent; font-weight: 600; }
+
+  .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-top: 1px solid var(--border); vertical-align: top; }
+  thead th { border-top: 0; font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; background: var(--surface-2); position: sticky; top: 0; }
+  td .sub { color: var(--muted); font-size: 12px; }
+  .url { font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere; }
+  .copy { font: inherit; font-size: 11px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); border-radius: 6px; padding: 2px 7px; cursor: pointer; margin-left: 6px; }
+  .copy:hover { color: var(--text); }
+  .empty { color: var(--muted); padding: 24px; text-align: center; }
+  .note { color: var(--muted); font-size: 12px; margin-top: 10px; }
+
+  .day { margin-bottom: 18px; }
+  .day > h3 { display: flex; gap: 8px; align-items: center; }
+  .md { overflow-wrap: anywhere; }
+  .md h1 { font-size: 18px; margin: 0 0 10px; }
+  .md h2 { font-size: 16px; margin: 18px 0 8px; }
+  .md h3 { font-size: 14px; margin: 14px 0 6px; }
+  .md p, .md ul, .md ol { margin: 0 0 10px; }
+  .md ul, .md ol { padding-left: 20px; }
+  .md pre { background: var(--surface-2); padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+  .md pre code { background: none; padding: 0; }
+  .md table { font-size: 13px; margin-bottom: 10px; }
+  .md table th, .md table td { border: 1px solid var(--border); padding: 6px 8px; }
+  .md blockquote { margin: 0 0 10px; padding-left: 12px; border-left: 3px solid var(--border); color: var(--muted); }
+
+  dialog#viewer { width: min(900px, calc(100vw - 32px)); max-height: calc(100vh - 48px); border: 1px solid var(--border); border-radius: 12px; padding: 0; background: var(--surface); color: var(--text); }
+  dialog#viewer::backdrop { background: rgba(0,0,0,.45); }
+  .viewer-head { display: flex; gap: 10px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--surface); }
+  .viewer-head .path { font-family: var(--mono); font-size: 12px; color: var(--muted); flex: 1; overflow-wrap: anywhere; }
+  .viewer-head button { font: inherit; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+  .viewer-body { padding: 18px 20px; }
+
+  .err { background: var(--bad-soft); color: var(--bad); border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-bottom: 14px; }
+  footer { color: var(--muted); font-size: 12px; padding: 18px 0 30px; border-top: 1px solid var(--border); }
+
+  @media (max-width: 640px) {
+    .hide-sm { display: none; }
+    th, td { padding: 8px; }
+  }
+</style>
 </head>
 <body>
-    <header>
-        <h1>Docstar</h1>
-        <nav>
-            <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">About</a></li>
-                <li><a href="#">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main>
-        <h2>Welcome to Docstar</h2>
-    </main>
-    <footer>
-        <p>Copyright 2026 Docstar</p>
-    </footer>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">D★</div>
+      <div>
+        <h1>DocStar for Developers</h1>
+        <p>Internal hub: what we're building, every MCP server DocStar hosts, and what needs attention.</p>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <span class="pill">Internal</span>
+    <span class="pill" id="last-commit">Loading…</span>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap" role="tablist">
+    <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button role="tab" data-tab="mcps">MCP servers <span class="count" data-count="mcps"></span></button>
+    <button role="tab" data-tab="work">Work updates <span class="count" data-count="work"></span></button>
+    <button role="tab" data-tab="requirements">Requirements <span class="count" data-count="requirements"></span></button>
+    <button role="tab" data-tab="docs">Docs &amp; API <span class="count" data-count="docs"></span></button>
+    <button role="tab" data-tab="marketing">Marketing <span class="count" data-count="marketing"></span></button>
+    <button role="tab" data-tab="reports">Reports <span class="count" data-count="reports"></span></button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div id="errors"></div>
+
+  <!-- OVERVIEW -->
+  <section id="tab-overview" role="tabpanel">
+    <h2>Overview</h2>
+    <p class="lede">A snapshot of DocStar right now. Everything on this page is read live from this repo, so adding a file is all it takes to show it here.</p>
+    <div class="grid stats" id="stats"></div>
+    <div class="grid cols">
+      <div class="card">
+        <h3>Latest work updates</h3>
+        <ul class="list" id="ov-work"></ul>
+      </div>
+      <div class="card">
+        <h3>MCP servers needing attention</h3>
+        <ul class="list" id="ov-mcp"></ul>
+      </div>
+      <div class="card">
+        <h3>Open requirements</h3>
+        <ul class="list" id="ov-req"></ul>
+      </div>
+      <div class="card">
+        <h3>Recent commits to this repo</h3>
+        <ul class="list" id="ov-commits"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- MCP SERVERS -->
+  <section id="tab-mcps" role="tabpanel" hidden>
+    <h2>MCP servers</h2>
+    <p class="lede" id="mcp-lede">MCP servers DocStar hosts. Each non-embed collection gets one at <code>mcp.docstar.io/connector/&lt;slug&gt;</code>. Use the coverage card and status column to see what to update.</p>
+    <div class="card" style="margin-bottom:16px">
+      <h3>Coverage by product</h3>
+      <p class="note" style="margin:0 0 10px">Each product should have a prod and a dev (or testing) MCP. Gaps are flagged.</p>
+      <div class="table-wrap" style="border:0">
+        <table><thead><tr><th>Product</th><th>Prod</th><th>Dev / testing</th><th>Note</th></tr></thead>
+        <tbody id="mcp-coverage"></tbody></table>
+      </div>
+    </div>
+    <div class="toolbar">
+      <input type="search" id="mcp-q" placeholder="Search name, org, slug or URL…" aria-label="Search MCP servers">
+      <select id="mcp-type" aria-label="Collection type">
+        <option value="">All types</option>
+        <option value="api">API collections</option>
+        <option value="page">Page collections</option>
+      </select>
+      <select id="mcp-status" aria-label="Status">
+        <option value="">Any status</option>
+        <option value="active">Active (≤ 30 days)</option>
+        <option value="idle">Idle (31–90 days)</option>
+        <option value="stale">Stale (&gt; 90 days)</option>
+      </select>
+      <select id="mcp-sort" aria-label="Sort">
+        <option value="updated">Recently updated</option>
+        <option value="oldest">Least recently updated</option>
+        <option value="name">Name A–Z</option>
+        <option value="org">Organization</option>
+      </select>
+    </div>
+    <div class="chips" id="mcp-cats" style="margin-bottom:14px"></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Server</th><th>Product</th><th>Env</th><th>Status</th><th class="hide-sm">Updated</th><th>MCP URL</th>
+        </tr></thead>
+        <tbody id="mcp-rows"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="note" id="mcp-note"></p>
+  </section>
+
+  <!-- WORK UPDATES -->
+  <section id="tab-work" role="tabpanel" hidden>
+    <h2>Work updates</h2>
+    <p class="lede">Daily updates per person from <code>work-updates/&lt;person&gt;/YYYY-MM-DD.md</code>, newest first.</p>
+    <div class="toolbar">
+      <select id="work-person" aria-label="Person"><option value="">Everyone</option></select>
+    </div>
+    <div id="work-list"></div>
+  </section>
+
+  <!-- REQUIREMENTS -->
+  <section id="tab-requirements" role="tabpanel" hidden>
+    <h2>Requirements</h2>
+    <p class="lede">Bugs and gaps written up as requirements in <code>requirements/</code>. "Open items" counts the bullets under a <em>Still open</em> heading.</p>
+    <div class="grid cols" id="req-list"></div>
+  </section>
+
+  <!-- DOCS -->
+  <section id="tab-docs" role="tabpanel" hidden>
+    <h2>Docs &amp; API</h2>
+    <p class="lede"><code>docs/</code> (Markdown) and <code>api-docs/</code> (OpenAPI) sync to DocStar on every push to <code>main</code>.</p>
+    <div class="grid cols">
+      <div class="card"><h3>Guides &amp; agent notes</h3><ul class="list" id="docs-guides"></ul></div>
+      <div class="card"><h3>docs/ pages</h3><ul class="list" id="docs-md"></ul></div>
+      <div class="card"><h3>api-docs/ modules</h3><ul class="list" id="docs-api"></ul></div>
+    </div>
+  </section>
+
+  <!-- MARKETING -->
+  <section id="tab-marketing" role="tabpanel" hidden>
+    <h2>Marketing</h2>
+    <p class="lede">LinkedIn posts, launch kits and community posts.</p>
+    <div class="grid cols" id="mkt-list"></div>
+  </section>
+
+  <!-- REPORTS -->
+  <section id="tab-reports" role="tabpanel" hidden>
+    <h2>Reports</h2>
+    <p class="lede">Monthly work reports (PDF).</p>
+    <div class="card"><ul class="list" id="reports-list"></ul></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Source: <a id="repo-link" href="#" target="_blank" rel="noopener">GitHub repo</a> ·
+    MCP list from <code>data/mcps.json</code> (refresh steps in <code>AGENTS.md</code>).
+  </div>
+</footer>
+
+<dialog id="viewer">
+  <div class="viewer-head">
+    <span class="path" id="viewer-path"></span>
+    <a id="viewer-gh" target="_blank" rel="noopener">GitHub</a>
+    <button type="button" id="viewer-close">Close</button>
+  </div>
+  <div class="viewer-body md" id="viewer-body"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+(() => {
+  const OWNER = 'swayammaheshwari', REPO = 'docstar', BRANCH = 'main';
+  const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
+  const GH = `https://github.com/${OWNER}/${REPO}`;
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const DAY = 86400000;
+  $('#repo-link').href = GH;
+
+  const CATEGORIES = {
+    'docstar-internal': { label: 'DocStar internal', cls: 'b-accent' },
+    'msg91':            { label: 'MSG91', cls: 'b-info' },
+    'viasocket':        { label: 'viaSocket', cls: 'b-ok' },
+    'walkover-products':{ label: 'Walkover products', cls: 'b-warn' },
+    'customer':         { label: 'Customer', cls: 'b-bad' },
+    'test-sandbox':     { label: 'Test / sandbox', cls: 'b-mute' },
+  };
+
+  // ---------- helpers ----------
+  const fmtDate = d => d ? new Date(d).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+  const ago = d => {
+    if (!d) return '—';
+    const days = Math.floor((Date.now() - new Date(d)) / DAY);
+    if (days <= 0) return 'today';
+    if (days === 1) return 'yesterday';
+    if (days < 30) return `${days}d ago`;
+    if (days < 365) return `${Math.floor(days / 30)}mo ago`;
+    return `${Math.floor(days / 365)}y ago`;
+  };
+  const mcpStatus = m => {
+    if (m.enabled === false) return { key: 'off', label: 'Disabled', cls: 'b-bad' };
+    const days = (Date.now() - new Date(m.updatedAt)) / DAY;
+    if (days <= 30) return { key: 'active', label: 'Active', cls: 'b-ok' };
+    if (days <= 90) return { key: 'idle', label: 'Idle', cls: 'b-warn' };
+    return { key: 'stale', label: 'Stale', cls: 'b-bad' };
+  };
+  const titleFromPath = p => p.split('/').pop().replace(/\.(md|ya?ml|json|pdf)$/i, '').replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/[-_]/g, ' ');
+  const dateFromPath = p => (p.match(/(\d{4}-\d{2}-\d{2})/) || [])[1] || null;
+  const showError = msg => { $('#errors').insertAdjacentHTML('beforeend', `<div class="err">${esc(msg)}</div>`); };
+  const getText = async path => { const r = await fetch(RAW + path); if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.text(); };
+  const renderMd = md => DOMPurify.sanitize(marked.parse(md.replace(/^---\n[\s\S]*?\n---\n/, '')));
+  const setCount = (k, n) => { const el = document.querySelector(`[data-count="${k}"]`); if (el) el.textContent = n; };
+
+  // ---------- tabs ----------
+  const tabs = [...document.querySelectorAll('nav.tabs button')];
+  const selectTab = name => {
+    if (!document.getElementById('tab-' + name)) name = 'overview';
+    tabs.forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+    document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== 'tab-' + name);
+  };
+  tabs.forEach(b => b.addEventListener('click', () => { history.replaceState(null, '', '#' + b.dataset.tab); selectTab(b.dataset.tab); }));
+  window.addEventListener('hashchange', () => selectTab(location.hash.slice(1)));
+  selectTab(location.hash.slice(1) || 'overview');
+
+  // ---------- viewer ----------
+  const viewer = $('#viewer');
+  $('#viewer-close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+  const openFile = async path => {
+    $('#viewer-path').textContent = path;
+    $('#viewer-gh').href = `${GH}/blob/${BRANCH}/${path}`;
+    $('#viewer-body').innerHTML = '<p class="lede">Loading…</p>';
+    viewer.showModal();
+    try {
+      const txt = await getText(path);
+      $('#viewer-body').innerHTML = /\.md$/i.test(path) ? renderMd(txt) : `<pre><code>${esc(txt)}</code></pre>`;
+    } catch (e) { $('#viewer-body').innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-open]');
+    if (b) { e.preventDefault(); openFile(b.dataset.open); }
+    const c = e.target.closest('[data-copy]');
+    if (c) { navigator.clipboard?.writeText(c.dataset.copy).then(() => { c.textContent = 'Copied'; setTimeout(() => c.textContent = 'Copy', 1200); }); }
+  });
+  const fileLink = (path, label) => /\.(md|ya?ml|json)$/i.test(path)
+    ? `<button class="linkish" data-open="${esc(path)}">${esc(label ?? titleFromPath(path))}</button>`
+    : `<a href="${esc(path)}" target="_blank" rel="noopener">${esc(label ?? titleFromPath(path))}</a>`;
+
+  // ---------- data ----------
+  const loadTree = async () => {
+    const r = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`);
+    if (!r.ok) throw new Error(`Couldn't list repo files (GitHub API ${r.status}${r.status === 403 ? ', rate limit, try again in a while' : ''}).`);
+    return (await r.json()).tree.filter(t => t.type === 'blob').map(t => t.path);
+  };
+  const loadCommits = async () => {
+    const r = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/commits?sha=${BRANCH}&per_page=8`);
+    if (!r.ok) return [];
+    return r.json();
+  };
+  const loadMcps = async () => {
+    const r = await fetch('data/mcps.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error(`Couldn't load data/mcps.json (${r.status}).`);
+    return r.json();
+  };
+
+  // ---------- MCP tab ----------
+  let MCP = { mcps: [] };
+  const mcpFilter = { q: '', type: '', status: '', sort: 'updated', cat: '', env: '' };
+  const ENVS = { prod: { label: 'Prod', cls: 'b-ok' }, dev: { label: 'Dev', cls: 'b-info' }, testing: { label: 'Testing', cls: 'b-warn' } };
+  const envOf = m => m.env || (/_dev$/.test(m.slug) ? 'dev' : /_testing$/.test(m.slug) ? 'testing' : 'prod');
+  const productOf = m => m.product || m.slug;
+  const renderMcpChips = () => {
+    const cats = {}, envs = {};
+    MCP.mcps.forEach(m => { cats[m.category] = (cats[m.category] || 0) + 1; envs[envOf(m)] = (envs[envOf(m)] || 0) + 1; });
+    const chip = (attr, cur, key, label, n) => `<button class="chip" data-${attr}="${esc(key)}" aria-pressed="${cur === key}">${esc(label)} · ${n}</button>`;
+    let html = chip('env', mcpFilter.env, '', 'All environments', MCP.mcps.length) +
+      Object.entries(ENVS).filter(([k]) => envs[k]).map(([k, v]) => chip('env', mcpFilter.env, k, v.label, envs[k])).join('');
+    if (Object.keys(cats).length > 1) html += '<span style="width:12px"></span>' + chip('cat', mcpFilter.cat, '', 'All categories', MCP.mcps.length) +
+      Object.entries(CATEGORIES).filter(([k]) => cats[k]).map(([k, v]) => chip('cat', mcpFilter.cat, k, v.label, cats[k])).join('');
+    $('#mcp-cats').innerHTML = html;
+  };
+  $('#mcp-cats').addEventListener('click', e => {
+    const b = e.target.closest('[data-cat],[data-env]'); if (!b) return;
+    if ('cat' in b.dataset) mcpFilter.cat = b.dataset.cat; else mcpFilter.env = b.dataset.env;
+    renderMcpChips(); renderMcpRows();
+  });
+  const coverage = () => {
+    const by = {};
+    MCP.mcps.forEach(m => (by[productOf(m)] ||= []).push(m));
+    return Object.entries(by).map(([product, ms]) => {
+      const prod = ms.filter(m => envOf(m) === 'prod'), dev = ms.filter(m => envOf(m) !== 'prod');
+      const gap = !prod.length ? 'No prod MCP' : !dev.length ? 'No dev MCP' : '';
+      return { product, prod, dev, gap };
+    }).sort((a, b) => (b.gap ? 1 : 0) - (a.gap ? 1 : 0) || a.product.localeCompare(b.product));
+  };
+  const renderCoverage = () => {
+    const cell = ms => ms.length ? ms.map(m => `<span class="badge ${ENVS[envOf(m)].cls}" title="${esc(m.url)}">${esc(m.slug)}</span>`).join(' ') : '<span class="badge b-bad">missing</span>';
+    $('#mcp-coverage').innerHTML = coverage().map(c => `<tr>
+      <td><strong>${esc(c.product)}</strong></td><td>${cell(c.prod)}</td><td>${cell(c.dev)}</td>
+      <td>${c.gap ? `<span class="badge b-warn">${c.gap}</span>` : '<span class="badge b-ok">Both</span>'}</td></tr>`).join('');
+  };
+  [['#mcp-q', 'q', 'input'], ['#mcp-type', 'type', 'change'], ['#mcp-status', 'status', 'change'], ['#mcp-sort', 'sort', 'change']]
+    .forEach(([sel, key, ev]) => $(sel).addEventListener(ev, e => { mcpFilter[key] = e.target.value.trim().toLowerCase(); renderMcpRows(); }));
+
+  const renderMcpRows = () => {
+    let rows = MCP.mcps.filter(m => {
+      if (mcpFilter.cat && m.category !== mcpFilter.cat) return false;
+      if (mcpFilter.env && envOf(m) !== mcpFilter.env) return false;
+      if (mcpFilter.type && m.type !== mcpFilter.type) return false;
+      if (mcpFilter.status && mcpStatus(m).key !== mcpFilter.status) return false;
+      if (mcpFilter.q) {
+        const hay = [m.name, m.slug, m.orgName, m.url, m.description, m.customDomain].join(' ').toLowerCase();
+        if (!hay.includes(mcpFilter.q)) return false;
+      }
+      return true;
+    });
+    const cmp = {
+      updated: (a, b) => new Date(b.updatedAt) - new Date(a.updatedAt),
+      oldest: (a, b) => new Date(a.updatedAt) - new Date(b.updatedAt),
+      name: (a, b) => a.name.localeCompare(b.name),
+      org: (a, b) => (a.orgName || '').localeCompare(b.orgName || '') || a.name.localeCompare(b.name),
+    }[mcpFilter.sort];
+    rows.sort(cmp);
+    $('#mcp-rows').innerHTML = rows.length ? rows.map(m => {
+      const st = mcpStatus(m), cat = CATEGORIES[m.category] || { label: m.category || '—', cls: 'b-mute' }, env = ENVS[envOf(m)];
+      const slugMismatch = !m.url.endsWith('/' + m.slug);
+      return `<tr>
+        <td><strong>${esc(m.name)}</strong><div class="sub">${esc(m.orgName)} · <code>${esc(m.slug)}</code> · ${esc(m.type === 'api' ? 'API' : 'Pages')}</div>
+          ${m.description ? `<div class="sub">${esc(m.description)}</div>` : ''}
+          ${slugMismatch ? '<div class="sub"><span class="badge b-warn">URL doesn\'t match slug</span></div>' : ''}</td>
+        <td>${esc(productOf(m))}<div class="sub"><span class="badge ${cat.cls}">${esc(cat.label)}</span></div></td>
+        <td><span class="badge ${env.cls}">${env.label}</span></td>
+        <td><span class="badge ${st.cls}">${st.label}</span></td>
+        <td class="hide-sm" title="${esc(fmtDate(m.updatedAt))}">${ago(m.updatedAt)}</td>
+        <td><span class="url">${esc(m.url)}</span><button class="copy" data-copy="${esc(m.url)}">Copy</button>
+          ${m.customDomain ? `<div class="sub">Custom domain: ${esc(m.customDomain)}</div>` : ''}</td>
+      </tr>`;
+    }).join('') : `<tr><td colspan="6" class="empty">No MCP servers match these filters.</td></tr>`;
+  };
+
+  // ---------- render all ----------
+  const renderEverything = async (paths, mcpData, commits) => {
+    // groups
+    const work = paths.filter(p => /^work-updates\/[^/]+\/\d{4}-\d{2}-\d{2}\.md$/.test(p))
+      .map(p => ({ path: p, person: p.split('/')[1], date: dateFromPath(p) }))
+      .sort((a, b) => b.date.localeCompare(a.date) || a.person.localeCompare(b.person));
+    const reqs = paths.filter(p => /^requirements\/.+\.md$/.test(p));
+    const docsMd = paths.filter(p => /^docs\/.+\.md$/.test(p));
+    const apiDocs = paths.filter(p => /^api-docs\/.+\.(ya?ml|json)$/.test(p) && !/layout\.json$|docstar\.json$/.test(p));
+    const guides = paths.filter(p => /^(AGENTS|README|docstar)\.md$/.test(p));
+    const linkedin = paths.filter(p => /^linkedin-posts\/.+\.md$/.test(p) && !/LOG\.md$/.test(p)).sort().reverse();
+    const otherMkt = paths.filter(p => /^(producthunt|reddit-posts)\/.+\.md$/.test(p));
+    const reports = paths.filter(p => /^monthly-reports\/.+\.pdf$/i.test(p)).sort().reverse();
+    const personName = slug => slug.split('-').map(w => w[0]?.toUpperCase() + w.slice(1)).join(' ');
+
+    setCount('work', work.length); setCount('requirements', reqs.length); setCount('docs', docsMd.length + apiDocs.length);
+    setCount('marketing', linkedin.length + otherMkt.length); setCount('reports', reports.length);
+
+    // MCPs
+    MCP = mcpData || { mcps: [] };
+    setCount('mcps', MCP.mcps.length);
+    renderMcpChips(); renderMcpRows(); renderCoverage();
+    if (MCP.scope) $('#mcp-lede').insertAdjacentHTML('beforeend', ` Scope: <strong>${esc(MCP.scope)}</strong>.`);
+    $('#mcp-note').textContent = MCP.generatedAt
+      ? `List generated ${fmtDate(MCP.generatedAt)} (${ago(MCP.generatedAt)}). Status uses the collection's last update: Active ≤ 30 days, Idle 31–90, Stale > 90.${MCP.skippedOrgs?.length ? ` ${MCP.skippedOrgs.length} org(s) couldn't be read.` : ''}`
+      : '';
+
+    // Requirements: fetch and parse
+    const reqData = await Promise.all(reqs.map(async p => {
+      try {
+        const txt = await getText(p);
+        const title = (txt.match(/^#\s+(.+)$/m) || [])[1] || titleFromPath(p);
+        const open = (txt.split(/^##\s+Still open\s*$/mi)[1] || '').split(/^##\s/m)[0];
+        const openItems = (open.match(/^\s*-\s+/gm) || []).length;
+        const problem = ((txt.split(/^##\s+Problem\s*$/mi)[1] || '').split(/^##\s/m)[0] || '').trim().split('\n')[0];
+        return { path: p, title, openItems, problem };
+      } catch { return { path: p, title: titleFromPath(p), openItems: null, problem: '' }; }
+    }));
+    reqData.sort((a, b) => (b.openItems ?? 0) - (a.openItems ?? 0));
+    $('#req-list').innerHTML = reqData.length ? reqData.map(r => `
+      <div class="card">
+        <h3>${fileLink(r.path, r.title)}</h3>
+        ${r.problem ? `<p class="lede" style="margin-bottom:10px">${esc(r.problem.replace(/[*`]/g, ''))}</p>` : ''}
+        ${r.openItems ? `<span class="badge b-warn">${r.openItems} open item${r.openItems > 1 ? 's' : ''}</span>` : `<span class="badge b-ok">Nothing open</span>`}
+      </div>`).join('') : '<div class="card empty">No requirements yet.</div>';
+
+    // Work updates
+    const people = [...new Set(work.map(w => w.person))];
+    $('#work-person').insertAdjacentHTML('beforeend', people.map(p => `<option value="${esc(p)}">${esc(personName(p))}</option>`).join(''));
+    const workCache = {};
+    const renderWork = async () => {
+      const who = $('#work-person').value;
+      const items = work.filter(w => !who || w.person === who).slice(0, 20);
+      const byDate = {};
+      items.forEach(w => (byDate[w.date] ||= []).push(w));
+      $('#work-list').innerHTML = Object.keys(byDate).length ? Object.entries(byDate).map(([d, ws]) => `
+        <div class="day"><h3>${esc(fmtDate(d))} <span class="badge b-mute">${ago(d)}</span></h3>
+          <div class="grid cols">${ws.map(w => `<div class="card md" data-work="${esc(w.path)}"><p class="lede">Loading…</p></div>`).join('')}</div>
+        </div>`).join('') : '<div class="card empty">No work updates yet.</div>';
+      await Promise.all(items.map(async w => {
+        try { workCache[w.path] ??= await getText(w.path); }
+        catch (e) { workCache[w.path] = `_Couldn't load ${w.path}_`; }
+        const el = document.querySelector(`[data-work="${CSS.escape(w.path)}"]`);
+        if (el) el.innerHTML = renderMd(workCache[w.path]);
+      }));
+    };
+    $('#work-person').addEventListener('change', renderWork);
+    renderWork();
+
+    // Docs
+    const li = (inner, meta = '') => `<li><span class="t">${inner}</span>${meta ? `<span class="m">${meta}</span>` : ''}</li>`;
+    $('#docs-guides').innerHTML = guides.map(p => li(fileLink(p, p))).join('') || li('<span class="lede">None</span>');
+    $('#docs-md').innerHTML = docsMd.map(p => li(fileLink(p), `<code>${esc(p)}</code>`)).join('') || li('<span class="lede">None</span>');
+    const modules = {};
+    apiDocs.forEach(p => { const parts = p.split('/'); const mod = parts.length > 2 ? parts[1] : '(root)'; (modules[mod] ||= []).push(p); });
+    $('#docs-api').innerHTML = Object.entries(modules).map(([m, ps]) =>
+      li(`<strong>${esc(m)}</strong><div>${ps.map(p => fileLink(p, p.split('/').slice(2).join('/'))).join(' · ')}</div>`, `${ps.length} spec${ps.length > 1 ? 's' : ''}`)).join('') || li('<span class="lede">None</span>');
+
+    // Marketing
+    $('#mkt-list').innerHTML = `
+      <div class="card"><h3>LinkedIn posts ${paths.includes('linkedin-posts/LOG.md') ? `· ${fileLink('linkedin-posts/LOG.md', 'log')}` : ''}</h3>
+        <ul class="list">${linkedin.map(p => li(fileLink(p), esc(fmtDate(dateFromPath(p))))).join('') || li('None')}</ul></div>
+      <div class="card"><h3>Launches &amp; community</h3>
+        <ul class="list">${otherMkt.map(p => li(fileLink(p), `<code>${esc(p.split('/')[0])}</code>`)).join('') || li('None')}</ul></div>`;
+
+    // Reports
+    $('#reports-list').innerHTML = reports.map(p => li(`<a href="${esc(p)}" target="_blank" rel="noopener">${esc(titleFromPath(p))}</a>`, 'PDF')).join('') || li('None yet');
+
+    // Overview
+    const mcps = MCP.mcps;
+    const stale = mcps.filter(m => mcpStatus(m).key === 'stale').length;
+    const active = mcps.filter(m => mcpStatus(m).key === 'active').length;
+    const gaps = coverage().filter(c => c.gap);
+    const openTotal =reqData.reduce((n, r) => n + (r.openItems || 0), 0);
+    const stat = (k, v, s) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+    $('#stats').innerHTML =
+      stat('MCP servers', mcps.length, `${active} active · ${gaps.length} coverage gaps`) +
+      stat('Work updates', work.length, work[0] ? `latest ${fmtDate(work[0].date)}` : '—') +
+      stat('Requirements', reqs.length, `${openTotal} open items`) +
+      stat('API specs', apiDocs.length, `${Object.keys(modules).length} modules`) +
+      stat('LinkedIn posts', linkedin.length, linkedin[0] ? `latest ${fmtDate(dateFromPath(linkedin[0]))}` : '—');
+
+    $('#ov-work').innerHTML = work.slice(0, 6).map(w => li(fileLink(w.path, personName(w.person)), esc(fmtDate(w.date)))).join('') || li('None');
+    const attention = mcps.filter(m => mcpStatus(m).key !== 'active' && m.category !== 'test-sandbox')
+      .sort((a, b) => new Date(a.updatedAt) - new Date(b.updatedAt)).slice(0, 6);
+    $('#ov-mcp').innerHTML = [
+      ...gaps.map(c => li(`<a href="#mcps">${esc(c.product)}</a>`, `<span class="badge b-warn">${c.gap}</span>`)),
+      ...attention.map(m => { const st = mcpStatus(m);
+        return li(`${esc(m.name)} <span class="lede">· ${esc(m.orgName)}</span>`, `<span class="badge ${st.cls}">${st.label}</span> ${ago(m.updatedAt)}`); }),
+    ].join('') || li('<span class="lede">Everything is up to date.</span>');
+    $('#ov-req').innerHTML = reqData.filter(r => r.openItems).map(r => li(fileLink(r.path, r.title), `${r.openItems} open`)).join('') || li('<span class="lede">Nothing open.</span>');
+    $('#ov-commits').innerHTML = commits.map(c => li(
+      `<a href="${esc(c.html_url)}" target="_blank" rel="noopener">${esc(c.commit.message.split('\n')[0])}</a>`,
+      esc(ago(c.commit.author.date)))).join('') || li('<span class="lede">Couldn\'t load commits.</span>');
+    if (commits[0]) $('#last-commit').textContent = `Updated ${ago(commits[0].commit.author.date)}`;
+    else $('#last-commit').remove();
+  };
+
+  (async () => {
+    const [treeRes, mcpRes, commitRes] = await Promise.allSettled([loadTree(), loadMcps(), loadCommits()]);
+    if (treeRes.status === 'rejected') showError(treeRes.reason.message);
+    if (mcpRes.status === 'rejected') showError(mcpRes.reason.message);
+    await renderEverything(
+      treeRes.status === 'fulfilled' ? treeRes.value : [],
+      mcpRes.status === 'fulfilled' ? mcpRes.value : null,
+      commitRes.status === 'fulfilled' ? commitRes.value : []
+    );
+  })();
+})();
+</script>
 </body>
 </html>

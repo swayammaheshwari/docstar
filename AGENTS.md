@@ -39,3 +39,24 @@ No commits in <repos with nothing>.
 ## Monthly reports (`monthly-reports/`)
 
 One PDF per month named `DocStar-<Month>-<Year>-Work.pdf`: page 1 highlights (stat tiles plus themed cards), pages 2-3 per-repo details. Use the previous month as the template.
+
+## Developer hub (`index.html`)
+
+`index.html` is the internal "DocStar for Developers" page served on GitHub Pages. It has no build step: it lists the repo's files through the GitHub API and reads them from `raw.githubusercontent.com`, so a new work update, requirement, LinkedIn post or report shows up as soon as it is pushed to `main`. Keep the folder names and file naming above, or the hub won't pick files up.
+
+- `docs-index.html` only redirects `/docs/` to the hub's Docs tab. Don't put an index file inside `docs/`: everything in `docs/` syncs to DocStar.
+- Requirements show an "open items" count: the bullets under a `## Still open` heading. Keep that heading name.
+
+## MCP registry (`data/mcps.json`)
+
+Every non-embed DocStar collection has an MCP server at `https://mcp.docstar.io/connector/<slug>`. `data/mcps.json` lists them for the hub's MCP servers tab.
+
+Current scope: the **MSG91 internal** organization (org `83451`) only. The top-level `scope` field says so and the hub shows it.
+
+To refresh it:
+1. For each organization in scope, call `list_collections` with `exclude=runCollection,environment`. It is read-only. Don't use `get_mcp_server` for this: it creates a server when one is missing.
+2. Keep collections where `meta.mcp.public.url` is set and `deletedAt` is null. Never copy other `meta` fields (they hold script ids and hashes).
+3. Give each one a `category` (`docstar-internal`, `msg91`, `viasocket`, `walkover-products`, `customer` or `test-sandbox`), a `product` (the slug without `msg91_` and the env suffix, e.g. `whatsapp`) and an `env`: `dev` for slugs ending `_dev`, `testing` for `_testing`, otherwise `prod`. The hub's coverage card flags products missing a prod or a dev/testing MCP.
+4. Write `{ generatedAt, source, scope, skippedOrgs, mcps: [...] }`, sorted by `updatedAt` newest first, and push to `main`.
+
+The hub's status column uses the collection's `updatedAt`: Active (30 days or less), Idle (31 to 90 days), Stale (over 90 days).
