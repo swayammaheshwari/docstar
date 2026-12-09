@@ -395,6 +395,9 @@
     if (!r.ok) throw new Error(`Couldn't load data/mcps.json (${r.status}).`);
     return r.json();
   };
+  const loadOwners = async () => {
+    try { const r = await fetch('data/owners.json', { cache: 'no-cache' }); return r.ok ? r.json() : null; } catch { return null; }
+  };
 
   // ---------- MCP tab ----------
   let MCP = { mcps: [] };
@@ -486,6 +489,7 @@
     const reports = paths.filter(p => /^monthly-reports\/.+\.pdf$/i.test(p)).sort().reverse();
     const SVC = { 'one-api': 'One API', shorturl: 'Short URL', rcs: 'RCS', sms: 'SMS', otp: 'OTP', whatsapp: 'WhatsApp', 'push-notification': 'Push notification' };
     const svcName = k => SVC[k] || k.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
+    const svcOwner = k => { const o = window.__owners && window.__owners.owners || {}; for (const n in o) if ((o[n].services || []).includes(k)) return n.split(' ')[0]; return 'unassigned'; };
     const aboutPaths = paths.filter(p => /^mcp-updates\/[^/]+\/[^/]+\/ABOUT\.md$/.test(p)).sort();
     const mcpUpdates = paths.filter(p => /^mcp-updates\/[^/]+\/[^/]+\/.+\.(html|md)$/i.test(p) && !/\/(ABOUT|README)\.md$/i.test(p))
       .sort((a, b) => (dateFromPath(b) || '').localeCompare(dateFromPath(a) || '') || a.localeCompare(b));
@@ -494,7 +498,7 @@
     $('#mcp-updates').innerHTML = mcpUpdates.map(p => `<li><span class="t">${/\.md$/i.test(p) ? fileLink(p, mcpLabel(p)) : `<a href="${esc(p)}" target="_blank" rel="noopener">${esc(mcpLabel(p))}</a>`}</span><span class="m">${esc(fmtDate(dateFromPath(p)))}</span></li>`).join('')
       || '<li><span class="t lede">No MCP updates yet. Add them under <code>mcp-updates/msg91/&lt;service&gt;/</code>.</span></li>';
     $('#mcp-services').innerHTML = aboutPaths.length
-      ? '<p class="note" style="margin:12px 0 6px">Services (open About):</p><div class="chips">' + aboutPaths.map(p => `<button class="chip" data-open="${esc(p)}">${esc(svcName(p.split('/')[2]))}</button>`).join('') + '</div>' : '';
+      ? '<p class="note" style="margin:12px 0 6px">Services (open About):</p><div class="chips">' + aboutPaths.map(p => { const k = p.split('/')[2], o = svcOwner(k); return `<button class="chip" data-open="${esc(p)}">${esc(svcName(k))} · ${esc(o)}</button>`; }).join('') + '</div>' : '';
     const personName = slug => slug.split('-').map(w => w[0]?.toUpperCase() + w.slice(1)).join(' ');
 
     setCount('work', work.length); setCount('requirements', reqs.length); setCount('docs', docsMd.length + apiDocs.length);
@@ -602,6 +606,8 @@
 
   (async () => {
     const [treeRes, mcpRes, commitRes] = await Promise.allSettled([loadTree(), loadMcps(), loadCommits()]);
+    const OWN = await loadOwners();
+    window.__owners = OWN;
     if (treeRes.status === 'rejected') showError(treeRes.reason.message);
     if (mcpRes.status === 'rejected') showError(mcpRes.reason.message);
     await renderEverything(

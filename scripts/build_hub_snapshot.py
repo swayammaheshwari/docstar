@@ -73,6 +73,7 @@ def main():
         "repoUrl": REPO_URL,
         "liveUrl": LIVE_URL,
         "mcps": json.loads(read("data/mcps.json")),
+        "owners": json.loads(read("data/owners.json")),
         "work": work,
         "requirements": reqs,
         "commits": commits,
