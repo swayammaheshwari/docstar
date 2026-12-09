@@ -15,7 +15,7 @@ The causes in the two fix files are likely causes from what the API returns. I c
 | ID | Severity | Bug | Source | Fix in |
 | --- | --- | --- | --- | --- |
 | SMS-B01 | P3 | Errors come back as HTTP 200 (bad dates, access denied, `/api/v5/flows`, add blocked numbers with no numbers) | calls 6, 8, 11, 14, 17, 19 | API |
-| SMS-B02 | P2 | A bad analytics date format returns "Duration exceeds 31 days" | call 18, canvas-adjacent | API |
+| SMS-B02 | P2 | A bad analytics date format returns "Duration exceeds 31 days" | call 18 | API |
 | SMS-B03 | P2 | `GET /api/v5/flows` rejects the connector's Bearer token ("No Authorisation Provided") | call 6, canvas SMS-CON-03 | API |
 | SMS-B04 | P2 | `limit` in the SMS logs body returns a Cloudflare 403 HTML page | calls 12, 13 | API (gateway) |
 | SMS-B05 | P2 | Analytics response exposes internal job, dataset and table details and a JWT-style token | call 16 | API |

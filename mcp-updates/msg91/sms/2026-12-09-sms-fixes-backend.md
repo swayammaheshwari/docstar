@@ -47,4 +47,4 @@ The causes are likely causes inferred from the API output. I could not read the 
 
 ## Other checks for the backend team
 - `getAllSmsTemplate` showed 84 templates, while the canvas had 81 earlier today. New templates were created in between by the test runs, so no bug, but the QA template "QA Promo X" should be removed (see the index).
-- Confirm that `balanceDeducted` equals `deliveredCredit + failedCredit + rejectedCredit` in analytics. For 5 Dec it was 150 = 130 + 20 + 0, which matched; check the other days with failures.
+- Credits are consistent: in analytics `balanceDeducted` equals `deliveredCredit + failedCredit + rejectedCredit` on all 6 days returned (for example 5 Dec: 150 = 130 + 20 + 0). No fix needed; keep this as a regression check.
