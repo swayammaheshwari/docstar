@@ -9,7 +9,7 @@ This repo is DocStar's internal record: what the team is building, the MCP serve
 
 ## Compulsory memory (`memory/`)
 
-Read `memory/README.md` at the start of every task; its files are standing rules. **Whenever you test any module, save every API you called, with the payload and the response, to `mcp-updates/<provider>/<service>/YYYY-MM-DD-<service>-api-calls.md`, redacted (the repo is public), before you report.** Full format: `memory/save-api-calls-when-testing.md`.
+Read `memory/README.md` at the start of every task; its files are standing rules. **Whenever you test any module, save every API you called, with the payload and the response, to `mcp-updates/<provider>/<service>/YYYY-MM-DD-<service>-api-calls.md`, redacted (the repo is public), before you report.** Full format: `memory/save-api-calls-when-testing.md`. **If you see a problem in the DocStar MCP itself, report it in Slack #docstar-internal (`C08QNJNSA2D`)**: `memory/report-docstar-mcp-problems.md`.
 
 ## Golden rules
 
