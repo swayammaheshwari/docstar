@@ -1,0 +1,77 @@
+# SMS and WhatsApp send test: API calls made on 10 Dec 2026
+
+Run by Claude for Swayam Maheshwari, to his own number, after his yes to each send. Environment: `https://test.msg91.com` through the MSG91 dev connector (`Authorization: Bearer <token>`, filled in by the connector). Redaction rules: [`memory/save-api-calls-when-testing.md`](../../../memory/save-api-calls-when-testing.md). Phone numbers, DLT IDs, message IDs and tokens are replaced with placeholders; long lists are trimmed.
+
+Result: SMS sent and **Delivered**. WhatsApp accepted (200), delivery not confirmed.
+
+### 1. List SMS templates, legacy endpoint (SMS-CON-03 retest)
+`GET /api/v5/flows`
+Response: **200** (content-type `text/html`)
+```json
+{ "message": "No Authorisation Provided", "type": "error" }
+```
+Verdict: fail, the endpoint wants an `authkey`, not the Bearer token. Retried after a fresh sign-in and WhatsApp calls worked; same result.
+
+### 2. List SMS templates, dashboard endpoint
+`GET /api/v5/sms/getAllSmsTemplate`
+Response: **200** (trimmed to 1 of 10 rows)
+```json
+{ "data": { "data": [ { "id": "<id>", "sender_id": "<sender>", "template_id": "<template_id>", "template_name": "OTP_Content_for_widgets", "template": "Your OTP for MSG91 account is ##OTP##. Do not share this OTP with anyone for security reasons.", "dlt_verified": "10", "variables": ["OTP"] } ], "itemsPerPage": 10, "pageNumber": 1, "totalEntityCount": 84, "totalPageCount": 9 }, "status": "success", "hasError": false, "errors": [] }
+```
+Verdict: pass with Bearer.
+
+### 3. Send SMS
+`POST /api/v5/flow`
+Body:
+```json
+{ "template_id": "<template_id>", "recipients": [ { "mobiles": "<own number>", "OTP": "123456" } ] }
+```
+Response: **200**
+```json
+{ "message": "<request_id>", "type": "success" }
+```
+Verdict: pass. The Bearer token is accepted here (unlike call 1).
+
+### 4. SMS logs filtered by request id
+`POST /api/v5/report/logs/p/sms?startDate=2026-12-10&endDate=2026-12-10&requestId=<request_id>`
+Response: **200**
+```json
+{ "data": [], "metadata": { "total": 0 } }
+```
+Verdict: fail, empty for the request id returned by call 3 (about 8 seconds after the send; may be log delay).
+
+### 5. SMS logs, unfiltered
+`POST /api/v5/report/logs/p/sms?startDate=2026-12-10&endDate=2026-12-10`
+Response: **200** (trimmed to the test row)
+```json
+{ "data": [ { "requestDate": "2026-12-10 12:28:27", "status": "Delivered", "deliveryDate": "2026-12-10", "deliveryTime": "06:58:29", "telNum": "<own number>", "sentDateTime": "2026-12-10 12:28:27" } ], "metadata": { "total": 3 } }
+```
+Verdict: pass, row is Delivered. The mixed IST (`requestDate`, `sentDateTime`) and UTC (`deliveryTime`) timezones from 9 Dec are still there.
+
+### 6. WhatsApp integration status
+`GET /api/v5/whatsapp/whatsapp-status/?name_required=true`
+Response: **200** (trimmed)
+```json
+{ "status": "success", "hasError": false, "data": { "has_whatsapp_integration": true, "integrated_numbers_with_templates": [ { "number": "<number>", "name": "<name>", "currency": "INR" } ], "ttl_range": { "AUTHENTICATION": [600, 30, 900], "MARKETING": [2592000, 43200, 2592000], "UTILITY": [43200, 30, 43200] } }, "errors": null }
+```
+Verdict: pass.
+
+### 7. List WhatsApp templates
+`GET /api/v5/whatsapp/v2/get-template/<integrated_number>/?status=approved&page_num=1&page_size=10`
+Response: **200** (trimmed to 1 of 10 groups; `total_count` 994)
+```json
+{ "status": "success", "hasError": false, "data": [ { "category": "MARKETING", "name": "festive_offer_r", "namespace": "<namespace>", "languages": [ { "language": "en", "status": "approved", "variables": ["body_1"] } ], "is_disabled": 0 } ], "page_num": 1, "page_size": 10, "total_count": 994 }
+```
+Verdict: pass.
+
+### 8. Send a WhatsApp template message
+`POST /api/v5/whatsapp/whatsapp-outbound-message/`
+Body:
+```json
+{ "integrated_number": "<number>", "content_type": "template", "payload": { "messaging_product": "whatsapp", "to": "<own number>", "type": "template", "template": { "name": "festive_offer_r", "namespace": "<namespace>", "language": { "code": "en", "policy": "deterministic" }, "components": { "body_1": { "type": "text", "value": "Swayam" } } } } }
+```
+Response: **200**
+```json
+{ "status": "success", "hasError": false, "data": { "message_uuid": "<uuid>", "message": "Your request is in process, please check delivery report for status" }, "errors": null }
+```
+Verdict: pass (accepted). Delivery not confirmed: no delivery-report endpoint found in the WhatsApp docs.
