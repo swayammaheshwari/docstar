@@ -17,3 +17,4 @@ Provider: MSG91. Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log
 - **Add service pages to the msg91 quickstart collection** (Done, Claude for Swayam): 15 one-line pages (rcs, otp widget, nameplate, whatsapp, email, campaign and oneapi, push notification, numbers, short url, user, subscription, file hosting, reports, sms, voice) added and all 16 pages published in `NPEwf_8joJVu`. Files: [quickstart collection log](2026-12-10-quickstart-collection.md)
   - Open: Hello, OTP and Subaccount pages (no docs link in the quickstart); report the one `create_page` timeout in Slack #docstar-internal.
 - 2026-12-10: Subscription quickstart rules live on the collection page and in the msg91_dev skill (see `subscription/TASKS.md`).
+- 2026-12-10: Reviewed Suhani's "MSG91 MCP Test Suite" sheet (14 module tabs, 9 Dec re-run). Open items per module noted in chat; Subscription, User and Nameplate are not in the sheet. Nothing changed in the repo.
