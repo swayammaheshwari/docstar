@@ -28,7 +28,7 @@ Tester: Claude for Swayam. Environment: dev. Scope: the Voice items still open i
 
 ## Still to do
 
-- Remove the stale rule from [QUICKSTART.md](QUICKSTART.md) and the published page (needs Swayam's yes to publish).
+- Done after this test: the stale rule was removed from [QUICKSTART.md](QUICKSTART.md) and the published page (see the task log).
 - Dev check of the IDOR with a second company, and move the SIP password issuing to POST.
 - Report the number-buy and teams gaps to #voice-dev.
 - Panel check of the blank IVR screen.

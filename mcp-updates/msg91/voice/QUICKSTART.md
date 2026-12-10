@@ -10,15 +10,19 @@ Docs: https://msg91-voice-dev.docstar.io/llms.txt
 
 * **Call UUIDs:** call-logs returns dashed UUIDs but Get Call Recording wants the 32-character form without dashes. Strip the dashes first.
 
-* **Send Voice SMS and Execute IVR share `POST /api/v5/voice/call/`.** A `template` in the body means voice SMS, a `flow` means IVR.
+* **Send Voice SMS and Execute IVR share one endpoint:** `POST /api/v5/voice/call/`. A `template` in the body means voice SMS, a `flow` means IVR.
 
 * **Calls need a yes.** Ask before any call, click-to-call or IVR run: they place real calls and cost money.
 
-* **Credentials and privacy:** don't fetch sip-credentials or VPN credentials (possible IDOR, under check). Don't show agents' usernames (emails) unless asked.
+* **Credentials and privacy:** don't fetch sip-credentials or VPN credentials: each SIP call issues a new password for the agent, and a cross-company access check is under review (possible IDOR). Don't show agents' usernames (emails) unless asked.
 
 * **Test account:** calls to +91 numbers may fail with "Outbound restricted due to blocked prefixes (91)". That is account configuration, not an API bug.
 
-* **Not possible:** there is no create-flow, add-flow-step, create-voice-file or update-template endpoint. Say so instead of guessing a route.
+* **Flows, voice files and templates can be created and updated.** Use Create a flow or add a node (`module_type` picks a flow or a node type), Create a voice file and Update a template. Confirm first: they create or change data.
+
+* **Incoming calls:** change where a number's calls go with Change where a number's calls go (`type`: `direct`, `team`, `divert`, `flow` or `hello`). Confirm first.
+
+* **Not possible:** there is no endpoint to buy or add a number (you can only list the numbers available to buy) and none to list or create teams. Say so instead of guessing a route.
 
 * **Empty or bad bodies** return a generic 400 without field names: check the required fields yourself first.
 

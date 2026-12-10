@@ -9,7 +9,7 @@ One file per service with what is still open, so anyone can see what is remainin
 | Campaign | Rashi | 2 | [campaign.md](campaign.md) |
 | Email | Yogesh | 1 | [email.md](email.md) |
 | File Hosting | Yogesh | 3 | [file-hosting.md](file-hosting.md) |
-| General | common (no owner) | 5 | [general.md](general.md) |
+| General | common (no owner) | 6 | [general.md](general.md) |
 | Hello | Swayam Maheshwari | 1 | [hello.md](hello.md) |
 | Nameplate | Swayam Maheshwari | 2 | [nameplate.md](nameplate.md) |
 | Numbers | Swayam Maheshwari | 2 | [numbers.md](numbers.md) |
@@ -23,7 +23,7 @@ One file per service with what is still open, so anyone can see what is remainin
 | SMS | Swayam Maheshwari (SMS dashboard) | 0 (closed 2026-12-10) | [sms.md](sms.md) |
 | Subscription | Swayam Maheshwari | 4 | [subscription.md](subscription.md) |
 | User | Swayam Maheshwari | 4 | [user.md](user.md) |
-| Voice | Swayam Maheshwari | 5 | [voice.md](voice.md) |
+| Voice | Swayam Maheshwari | 4 | [voice.md](voice.md) |
 | WhatsApp | Yogesh | 1 | [whatsapp.md](whatsapp.md) |
 
 Total open items: 43.
