@@ -14,7 +14,7 @@ The account's plans, credits and payments: plan purchase, auto-renewal, auto-rec
 
 ## Testing so far
 
-Exercised in the 7 Dec MCP test; no test is logged in this repo yet.
+Read-only round done 2026-12-10: 7 of 10 GET endpoints passed, 3 differ from the docs. See `2026-12-10-subscription-read-test-report.md`. Write endpoints (money moving) not tested yet.
 
 ## Still to test
 
