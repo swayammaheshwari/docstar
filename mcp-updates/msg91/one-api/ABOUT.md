@@ -10,5 +10,6 @@
 - No dedicated server in `data/mcps.json`. It was tested as the OneAPI module of the MSG91 test connector.
 
 ## In this folder
+- `TASKS.md`: task log for this module, newest date first.
 - `YYYY-MM-DD.md`: one file per day with the MCP test updates posted in Slack #msg91-mcp-update for this service, written by the hourly sync.
 - Update pages: `YYYY-MM-DD-<name>.html` or `.md`, added by hand.

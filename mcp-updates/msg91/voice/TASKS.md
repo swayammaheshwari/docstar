@@ -4,6 +4,10 @@ Provider: MSG91. Module: Voice MCP (`msg91_voice_dev`). Owner: Swayam Maheshwari
 
 ## 2026-12-10
 
+- **Add the Voice page to the msg91 quickstart collection** (Done, Claude for Swayam): one-line page linking the dev API docs, published in collection `NPEwf_8joJVu` (org 83451). Files: [quickstart collection log](../general/2026-12-10-quickstart-collection.md)
+
+## 2026-12-10
+
 - **Move the /reports route findings to Reports** (Done, Claude for Swayam): report-logs and analytics calls (6 calls) and their 8 findings, including the country and timezone mismatches, now live in [reports](../reports/2026-12-09-voice-report-endpoints-test.md) and are cleared from the Voice report and API calls files. Voice keeps 17 calls and 9 findings.
 
 ## 2026-12-09
