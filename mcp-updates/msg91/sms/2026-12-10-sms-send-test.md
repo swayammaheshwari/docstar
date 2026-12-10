@@ -19,6 +19,9 @@ Claude, run for Swayam Maheshwari. Closes the open item from [the 9 Dec test](20
 7. **P2, WhatsApp accepted but not delivered.** Call 8 returned 200 and a message UUID, and nothing arrived. The 200 only means "in process".
 8. **P2, `getAllSmsTemplate` paging parameter is wrong in the docs.** `pageNumber` (and `page`, `page_number`) are ignored and page 1 comes back every time; only `pageNo` works (calls 9 to 11).
 
+9. **P1, secret in an API response.** `GET /api/v5/whatsapp/whatsapp-client-panel/number/` returns `cashfree_client_secret` in plain text for two numbers (and the Cashfree client id, a payment UPI id and customer webhook URLs). A read call should not return a payment secret. The secret was not copied here; rotate it and mask it in the response. (Same class as the "internal details in the response" bugs from 9 Dec, but worse.)
+10. **P2, WhatsApp messages not delivered with a healthy sender.** Both sends (MARKETING and UTILITY) were accepted (200) from an active, GREEN, unlimited-tier number and neither arrived. Not the template category and not the sender status. Still open: does the recipient number have WhatsApp, is it in a spam or message-requests folder, or does this test environment not really send. No per-message status endpoint exists to check.
+
 ## Next
 
 - Retest the `requestId` log filter with a longer wait.
