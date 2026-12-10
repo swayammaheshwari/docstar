@@ -7,7 +7,7 @@ Guidance for agents working in this repo (DocStar write-ups: LinkedIn posts, mon
 Short version:
 - **Compulsory rules live in [`memory/`](memory/README.md).** Read it at the start of every task. One of them: whenever you test any module, save the APIs you called, with their payload and response, to the repo before you report (details in `memory/save-api-calls-when-testing.md`). If an API crashes during a test (5xx, empty body, timeout, connection reset, or an HTML error page instead of JSON), it must be in that testing file too, as its own entry marked **CRASHED**, so we know which API crashed. Another: if you see a problem in the DocStar MCP itself, report it in Slack #docstar-internal (`memory/report-docstar-mcp-problems.md`).
 - **The repo is public.** Never commit secret values (keys, tokens, passwords, JWTs, cookies, phone numbers, personal emails, customer IDs).
-- Push to `main` over SSH (`git@github.com:swayammaheshwari/docstar.git`), pulling first with `--rebase --autostash`.
+- Push to `main` immediately after every commit, never leave a commit unpushed. Push over SSH (`git@github.com:swayammaheshwari/docstar.git`), pulling first with `--rebase --autostash`.
 - Leave uncommitted files under `mcp-updates/` and `data/slack-mcp-state.json` alone. The hourly Slack sync writes them and the 6:30 PM task commits them.
 - `docs/` and `api-docs/` sync to DocStar on every push: only put content meant for DocStar there.
 
