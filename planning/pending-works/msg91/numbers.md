@@ -6,9 +6,9 @@ Remaining work for this service. Tick an item and move it to the module's `TASKS
 
 ## Open
 
-- [ ] Re-test the QA findings: setting HELLO inbound without a balance check (NUM-UPD-13), a keyword added with a reused webhook URL (NUM-LLM-03), unmasked callback headers, a callback deleted without confirmation (NUM-DEL-01), the rename response with an empty callbacks list, and the search total mismatch (2 vs 3).
+- [x] Re-test the QA findings (done 10 Dec, except NUM-LLM-03 which is caller behaviour; NUM-UPD-13, unmasked headers, rename response and search total are still present): setting HELLO inbound without a balance check (NUM-UPD-13), a keyword added with a reused webhook URL (NUM-LLM-03), unmasked callback headers, a callback deleted without confirmation (NUM-DEL-01), the rename response with an empty callbacks list, and the search total mismatch (2 vs 3).
 - [x] Test the read endpoints (list, search, available, pricing) and save the calls: done 10 Dec, [report](../../../mcp-updates/msg91/numbers/2026-12-10-numbers-read-test.md).
-- [ ] Test the write endpoints (integrate, update, delete callbacks), each after a yes.
+- [x] Test the write endpoints (integrate, update, delete callbacks): done 10 Dec, [report](../../../mcp-updates/msg91/numbers/2026-12-10-numbers-write-test.md).
 - [ ] Verify dial plan pricing with a real plan or subscription id.
-- [ ] Report the 6 read-test findings to the Numbers backend team.
+- [ ] Report the read-test (6) and write-test (5, incl. 1 crash) findings to the Numbers backend team.
 - [ ] Note the gap: no release of integrated numbers.
