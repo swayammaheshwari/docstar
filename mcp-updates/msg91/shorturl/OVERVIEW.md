@@ -11,6 +11,7 @@ URL shortener: turn long links into short, trackable, branded links and follow c
 - **Dev API docs (read these first):** https://app.docstar.io/p/llms.txt?collectionId=kbWdLroPMD5i
 - **Quickstart page:** https://msg91-quickstart.docstar.io/short-url
 - **Quickstart collection:** `msg91 quickstart` (`NPEwf_8joJVu`, org MSG91 internal); the `msg91_dev` skill links every page.
+- **Quickstart rules (from the bugs, approved 10 Dec):** [QUICKSTART.md](QUICKSTART.md), also published on the quickstart page above.
 - **Task log:** [TASKS.md](TASKS.md). **About:** [ABOUT.md](ABOUT.md).
 
 ## Testing so far
@@ -20,7 +21,6 @@ QA flagged Short URL and File Hosting as the main issues on 9 Dec (batch 4).
 ## Still to test
 
 - Re-test against the 9 Dec QA findings.
-- Write the Short URL quickstart rules.
 
 ## How to test
 

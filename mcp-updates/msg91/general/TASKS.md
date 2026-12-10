@@ -4,6 +4,8 @@ Provider: MSG91. Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log
 
 ## 2026-12-10
 
+- **Add the pending folder** (Done, Claude for Swayam): `mcp-updates/msg91/pending/` with one file per service listing what is still open, plus a README index. Files: [pending index](../pending/README.md)
+- **Write quickstart rules from the bugs for 12 services** (Done, Claude for Swayam): approved by Swayam; saved as `QUICKSTART.md` in each folder and published on the quickstart collection pages (sms, voice, reports, numbers, email, otp widget, push notification, rcs, short url, whatsapp, campaign and oneapi, nameplate). Files: [pending index](../pending/README.md)
 - **Add overview pages for every service** (Done, Claude for Swayam): `OVERVIEW.md` in all 18 service folders (new `file-hosting` folder included) with servers, docs links, quickstart page, test status and what is left to test; parent table updated. Files: [quickstart collection log](2026-12-10-quickstart-collection.md)
 - **Add the General overview page** (Done, Claude for Swayam): [OVERVIEW.md](OVERVIEW.md) with the servers, docs links, quickstart page, test status and what is left to test.
 - **Add the quickstart links to the msg91_dev skill** (Done, Claude for Swayam): the `quickstart-dummy-msg91` skill of collection `Pfd0Jo-OuiWj` (msg91_dev) got a "Quickstart for each product" section listing `https://msg91-quickstart.docstar.io/<page>` for all 16 products (e.g. `/segmento`) plus the `/llms.txt` index, and says to read it before calling a product's endpoints. Files: [quickstart collection log](2026-12-10-quickstart-collection.md)

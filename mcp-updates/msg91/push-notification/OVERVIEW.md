@@ -11,6 +11,7 @@ Web and mobile push notifications: send alerts, automate campaigns, recover cart
 - **Dev API docs (read these first):** https://app.docstar.io/p/llms.txt?collectionId=us_kVoaNIi9I
 - **Quickstart page:** https://msg91-quickstart.docstar.io/push-notification
 - **Quickstart collection:** `msg91 quickstart` (`NPEwf_8joJVu`, org MSG91 internal); the `msg91_dev` skill links every page.
+- **Quickstart rules (from the bugs, approved 10 Dec):** [QUICKSTART.md](QUICKSTART.md), also published on the quickstart page above.
 - **Task log:** [TASKS.md](TASKS.md). **About:** [ABOUT.md](ABOUT.md).
 
 ## Testing so far
@@ -20,7 +21,6 @@ QA canvas findings for Push synced on 9 Dec (batch 1).
 ## Still to test
 
 - Re-test against the 9 Dec QA findings.
-- Write the Push quickstart rules (sends need a yes).
 
 ## How to test
 
