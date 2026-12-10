@@ -4,7 +4,7 @@ Customer support and contact-center software: a multichannel inbox for tickets a
 
 ## At a glance
 
-- **Owner:** unassigned.
+- **Owner:** Swayam Maheshwari (assigned 2026-12-10).
 - **MCP servers:**
   - `the Hello MCP at https://mcp.msg91.com/ (not in data/mcps.json)` (prod)
 - **Dev API docs (read these first):** https://hello.docstar.io/
@@ -14,12 +14,11 @@ Customer support and contact-center software: a multichannel inbox for tickets a
 
 ## Testing so far
 
-An update page from 9 Dec exists (2026-12-09-hello-mcp.html); no owner and no test logged.
+An update page from 9 Dec exists (2026-12-09-hello-mcp.html). Swayam confirmed on 10 Dec that Hello testing is already done, so no further testing is planned.
 
 ## Still to test
 
-- Assign an owner.
-- Test the inbox, tickets, chatbot and knowledge-base endpoints.
+- Nothing to test: Hello testing is already done (confirmed by Swayam, 10 Dec).
 - Add a Hello quickstart page to the msg91 quickstart collection (none exists).
 
 ## How to test

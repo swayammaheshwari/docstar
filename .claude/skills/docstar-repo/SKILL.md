@@ -28,7 +28,7 @@ Read `memory/README.md` at the start of every task; its files are standing rules
 | `docs-index.html` | Redirects `/docs/` to the hub's Docs tab (Jekyll `permalink: /docs/`) | Don't move into `docs/` |
 | `data/mcps.json` | MCP server registry (scope: MSG91 internal org) | Refresh steps below |
 | `data/service-channels.json` | Slack channel where each service's bugs are sent (voice: #voice-dev, `C0BGKLKKA8H`) | Add a service when the user gives its channel; post bugs there with `slack_send_message` |
-| `data/owners.json` | Who owns each MSG91 service, plus unassigned services | Edit with the ABOUT.md Owner lines and the owners table in `mcp-updates/msg91/ABOUT.md` |
+| `data/owners.json` | Who owns each MSG91 service, plus `common` areas (General) that never get an owner | Edit with the ABOUT.md Owner lines and the owners table in `mcp-updates/msg91/ABOUT.md` |
 | `data/slack-mcp-state.json` | Last Slack message the hourly sync read | Hourly sync only |
 | `mcp-updates/msg91/<service>/` | Per-service `ABOUT.md`, daily Slack test updates and MCP update pages | People, hourly sync |
 | `work-updates/<person>/YYYY-MM-DD.md` | Daily work updates, one file per person per day | Each person with Claude, 6:30 PM task |

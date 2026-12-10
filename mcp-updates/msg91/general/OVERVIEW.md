@@ -4,7 +4,7 @@ Updates that cover several services at once, plus the core `msg91_dev` server an
 
 ## At a glance
 
-- **Owner:** unassigned.
+- **Owner:** none, by design. General is a common area, not a service.
 - **MCP servers:**
   - `msg91_internal` (prod): https://mcp.docstar.io/connector/msg91_internal
   - `msg91_dev` (dev): https://mcp.docstar.io/connector/msg91_dev

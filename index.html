@@ -489,7 +489,7 @@
     const reports = paths.filter(p => /^monthly-reports\/.+\.pdf$/i.test(p)).sort().reverse();
     const SVC = { 'one-api': 'One API', shorturl: 'Short URL', rcs: 'RCS', sms: 'SMS', otp: 'OTP', whatsapp: 'WhatsApp', 'push-notification': 'Push notification' };
     const svcName = k => SVC[k] || k.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
-    const svcOwner = k => { const o = window.__owners && window.__owners.owners || {}; for (const n in o) if ((o[n].services || []).includes(k)) return n.split(' ')[0]; return 'unassigned'; };
+    const svcOwner = k => { const o = window.__owners && window.__owners.owners || {}; for (const n in o) if ((o[n].services || []).includes(k)) return n.split(' ')[0]; return ((window.__owners||{}).common||[]).includes(k) ? 'common' : 'unassigned'; };
     const aboutPaths = paths.filter(p => /^mcp-updates\/[^/]+\/[^/]+\/ABOUT\.md$/.test(p)).sort();
     const mcpUpdates = paths.filter(p => /^mcp-updates\/[^/]+\/[^/]+\/.+\.(html|md)$/i.test(p) && !/\/(ABOUT|README)\.md$/i.test(p))
       .sort((a, b) => (dateFromPath(b) || '').localeCompare(dateFromPath(a) || '') || a.localeCompare(b));
