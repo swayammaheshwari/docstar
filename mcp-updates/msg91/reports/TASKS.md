@@ -10,7 +10,7 @@ Provider: MSG91. Module: Reports MCP. Owner: Rashi. Newest date first. Rules: [m
 
 ## 2026-12-09
 
-- **Reports Quickstart fixes** (Done, Rashi with Claude): Reports dev Quickstart updated and published: start/end date required and companyId from the token; webhooks and SFTP; failures via analytics grouped by error; exports by email with status checks; logs need a fields list and counts come from `metadata.total`. Our bugs #1 to #4 re-tested and fixed.
+- **Reports Quickstart fixes** (Done, Rashi with Claude): Reports dev Quickstart updated and published: start/end date required and companyId from the token; webhooks and SFTP; failures via analytics grouped by error; exports by email with status checks; logs need a fields list and counts come from `metadata.total`. Our bugs #1 to #4 re-tested and fixed. Files: [bug check](2026-12-09-reports-bug-check.md)
   - Open: #5 and #6 fresh-chat re-test.
-- **Verify MSG91 Reports bugs** (Done, Claude for Rashi): confirmed timezone (deliveryTime in UTC), WhatsApp submitted larger than total, `hideMobiles` masking wrong, metadata exposes internal table names, List Webhooks returns header values unmasked. The 7 Dec all-500s are fixed; email zeros not reproduced.
+- **Verify MSG91 Reports bugs** (Done, Claude for Rashi): confirmed timezone (deliveryTime in UTC), WhatsApp submitted larger than total, `hideMobiles` masking wrong, metadata exposes internal table names, List Webhooks returns header values unmasked. The 7 Dec all-500s are fixed; email zeros not reproduced. Files: [bug check](2026-12-09-reports-bug-check.md)
 - **Connector security bug found** (Blocked, Claude for Rashi): see the 10 Dec entry. Files: [security bug](2026-12-09-connector-url-override-security-bug.md)
