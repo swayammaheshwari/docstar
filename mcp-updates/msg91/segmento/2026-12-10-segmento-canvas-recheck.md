@@ -22,7 +22,7 @@ None.
 | Restore is by whole day | By design. Fixed for the AI: quickstart section 6 warns first |
 | Restore log lag (DIR-04) | Not reproduced: deleted-contacts log answered in 2.2 s |
 | LLM corrected itself | Not a bug |
-| Batch 5 #8: DELETE segment "unauthorized" | Not re-tested (would archive a segment) |
+| Batch 5 #8: DELETE segment "unauthorized" | Likely fixed: a delete on a missing segment answers "Segment Not Found", not "unauthorized" (no real segment archived; the default phonebook is at the 50-segment limit) |
 | Batch 5 #8: event type lookup "unauthorized" | Fixed: works. New MSG91 bug: `itemsPerPage` breaks it ("invalid argument to $limit") |
 | Batch 5 #8: errors as HTTP 200 | MSG91 (same as line 1) |
 | Batch 5 #2: Segmento DEL-01 deleted without asking | Fixed for the AI: quickstart section 6; not yet tried in a fresh chat |
@@ -74,3 +74,17 @@ Segmento collection `llms.txt` and the Contacts, Segments, Phonebooks and fields
 
 - DELETE segment (Batch 5 #8): archives a real segment.
 - Fresh-chat prompts for paging, counts, restore warning and "create a phonebook": for Rashi.
+
+## Follow-up: DELETE segment (Batch 5 #8), with Rashi's yes
+
+### 14. Create a throwaway segment in the default phonebook
+`POST /v1/phonebooks/<phonebook>/segments`
+```json
+{"name":"qa-delete-test-10dec","query":{"condition":"and","rules":[{"field":"Name","operator":"is null"}]}}
+```
+Response: **200** `{"status":"fail","hasError":true,"errors":["You can only create 50 segments per phonebook."]}`. Verdict: nothing created (the phonebook is at the 50-segment limit).
+
+### 15. Archive a segment that does not exist
+`DELETE /v1/phonebooks/<phonebook>/segments/999999999`
+
+Response: **200** `{"errors":"Segment Not Found","hasError":true,"status":"fail"}`. Verdict: the call gets past the permission check and reaches the segment lookup; no "unauthorized". Archiving a real segment was not tried.
