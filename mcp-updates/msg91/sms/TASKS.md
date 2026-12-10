@@ -4,6 +4,8 @@ Provider: MSG91. Module: SMS dashboard MCP (`msg91_sms_dashboard`). Owner: Swaya
 
 ## 2026-12-10
 
+- **Test the SMS template list, all pages** (Done, Claude for Swayam): 84 templates (47 OK, 15 rejected, 22 unverified) read across 9 pages on test.msg91.com; the documented `pageNumber` is ignored, `pageNo` works. Files: [test case](2026-12-10-sms-template-list-test.md), [API calls](2026-12-10-sms-send-test-api-calls.md)
+  - Open: fix the paging parameter in the docs and retest.
 - **Test a real Send SMS** (Done, Claude for Swayam): sent a DLT-verified template to Swayam's own number on test.msg91.com; log shows Delivered. 6 findings (mixed auth on the template list, `requestId` log filter empty, send docs example wrong). Files: [test report](2026-12-10-sms-send-test.md), [API calls](2026-12-10-sms-send-test-api-calls.md)
   - Open: retest the `requestId` log filter after a longer wait; find out why the accepted WhatsApp message never arrived; fix the paging parameter in the docs (`pageNo`).
 - **Write the quickstart rules from the bugs** (Done, Claude for Swayam): rules drafted from the tests and the 9 Dec QA canvas, approved by Swayam, saved as [QUICKSTART.md](QUICKSTART.md) and published on the quickstart page. Open: owner to re-test whether each bug is still present and trim rules that are fixed.

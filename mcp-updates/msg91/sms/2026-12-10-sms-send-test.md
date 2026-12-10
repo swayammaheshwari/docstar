@@ -1,6 +1,6 @@
 # SMS send test (10 Dec 2026)
 
-Claude, run for Swayam Maheshwari. Closes the open item from [the 9 Dec test](2026-12-09-sms-dashboard-mcp-test.md) ("a real Send SMS to the test number needs Swayam's yes"). All calls with redacted payloads and responses: [2026-12-10-sms-send-test-api-calls.md](2026-12-10-sms-send-test-api-calls.md).
+Claude, run for Swayam Maheshwari. Closes the open item from [the 9 Dec test](2026-12-09-sms-dashboard-mcp-test.md) ("a real Send SMS to the test number needs Swayam's yes"). The template list test case is in [2026-12-10-sms-template-list-test.md](2026-12-10-sms-template-list-test.md). All calls with redacted payloads and responses: [2026-12-10-sms-send-test-api-calls.md](2026-12-10-sms-send-test-api-calls.md).
 
 ## Result
 
