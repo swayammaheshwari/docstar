@@ -4,6 +4,8 @@ Provider: MSG91. Module: Voice MCP (`msg91_voice_dev`). Owner: Swayam Maheshwari
 
 ## 2026-12-10
 
+- **Re-check the open Voice canvas items** (Done, Claude for Swayam): 5 calls plus docs review. The P1 "no create-flow / add-flow-step / create-voice-file / update-template" claim is out of date (docs now have them), so a quickstart rule is stale; no-buy-number and no-teams gaps still true; SIP-credentials IDOR still unproven (fake agent refused with 404). Files: [report](2026-12-10-voice-recheck.md), [API calls](2026-12-10-voice-recheck-api-calls.md)
+  - Open: remove the stale quickstart rule (repo and published page), dev check of the IDOR, report the gaps to #voice-dev, panel check of the blank IVR screen.
 - **Write the quickstart rules from the bugs** (Done, Claude for Swayam): rules drafted from the tests and the 9 Dec QA canvas, approved by Swayam, saved as [QUICKSTART.md](QUICKSTART.md) and published on the quickstart page. Open: owner to re-test whether each bug is still present and trim rules that are fixed.
 - **Add the Voice overview page** (Done, Claude for Swayam): [OVERVIEW.md](OVERVIEW.md) with the servers, docs links, quickstart page, test status and what is left to test.
 - **Add the Voice page to the msg91 quickstart collection** (Done, Claude for Swayam): one-line page linking the dev API docs, published in collection `NPEwf_8joJVu` (org 83451). Files: [quickstart collection log](../general/2026-12-10-quickstart-collection.md)

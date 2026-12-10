@@ -15,12 +15,14 @@ Voice API: calls, click-to-call and call masking, IVR flows, call monitoring, bu
 
 ## Testing so far
 
-Read-only and safe write paths tested on 9 Dec (17 calls and 9 findings kept after the Reports move); bugs posted to #voice-dev.
+Read-only and safe write paths tested on 9 Dec (17 calls and 9 findings kept after the Reports move); bugs posted to #voice-dev. Open canvas items re-checked on 10 Dec: [report](2026-12-10-voice-recheck.md), [API calls](2026-12-10-voice-recheck-api-calls.md).
 
 ## Still to test
 
 - Real send, click-to-call, IVR and template create were not run (they place calls or create data): needs a yes.
-- Dev check of the sip-credentials IDOR flagged in the QA canvas.
+- Dev check of the sip-credentials IDOR flagged in the QA canvas (still unproven; needs a second company's agent id).
+- Remove the stale quickstart rule about missing flow, file and template endpoints.
+- Report the missing buy-number and teams endpoints to #voice-dev; check the blank IVR screen in the panel.
 
 ## How to test
 
