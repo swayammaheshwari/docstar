@@ -2,6 +2,11 @@
 
 Provider: MSG91. Module: SMS dashboard MCP (`msg91_sms_dashboard`). Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
+## 2026-12-10
+
+- **Add the SMS overview page** (Done, Claude for Swayam): [OVERVIEW.md](OVERVIEW.md) with the servers, docs links, quickstart page, test status and what is left to test.
+- **Add the SMS page to the msg91 quickstart collection** (Done, Claude for Swayam): one-line page linking the dev API docs, published in collection `NPEwf_8joJVu` (org 83451). Files: [quickstart collection log](../general/2026-12-10-quickstart-collection.md)
+
 ## 2026-12-09
 
 - **Update the SMS collection docs** (Done, Claude for Swayam): 8 endpoints in collection `-eQnIaZJiRoC` (org 83451) got known-issue notes, a body and sample responses, and were republished. Files: [collection updates](2026-12-09-sms-collection-updates.md)

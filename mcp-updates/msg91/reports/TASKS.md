@@ -4,6 +4,8 @@ Provider: MSG91. Module: Reports MCP. Owner: Rashi. Newest date first. Rules: [m
 
 ## 2026-12-10
 
+- **Add the Reports overview page** (Done, Claude for Swayam): [OVERVIEW.md](OVERVIEW.md) with the servers, docs links, quickstart page, test status and what is left to test.
+- **Add the Reports page to the msg91 quickstart collection** (Done, Claude for Swayam): one-line page linking the dev API docs, published in collection `NPEwf_8joJVu` (org 83451). Files: [quickstart collection log](../general/2026-12-10-quickstart-collection.md)
 - **Connector security bug write-up** (Done, Claude for Rashi): the connector let the body `url` of Create Webhook replace the request URL and sent the MSG91 token to an outside host. Written up with the call, impact and fix. Files: [security bug](2026-12-09-connector-url-override-security-bug.md)
   - Open: revoke the test.msg91.com token, report in #docstar-internal and to the connector team, warn #msg91-mcp-update, fix in the connector.
 - **Voice report routes: move findings from Voice** (Done, Claude for Swayam): the `/api/v5/report/*` calls (report logs, analytics: 6 calls, 8 findings) moved out of the Voice report into the Reports folder. Files: [test report](2026-12-09-voice-report-endpoints-test.md), [API calls](2026-12-09-voice-report-endpoints-test-api-calls.md)

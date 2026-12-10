@@ -9,7 +9,8 @@
 - **Help center:** https://msg91.com/help
 
 ## In this folder
-- `TASKS.md`: the task log for this module.
+- `OVERVIEW.md`: what the service is, where its servers and docs are, and what is left to test.
+- `TASKS.md`: task log for this module, newest date first.
 - `2026-12-09-segmento-bug-check.md` and `2026-12-09-segmento-api-calls.md`: canvas bug check and the calls behind it.
 - `YYYY-MM-DD.md`: one file per day with the MCP test updates posted in Slack #msg91-mcp-update for this service, written by the hourly sync.
 - Update pages: `YYYY-MM-DD-<name>.html` or `.md`, added by hand.
