@@ -10,5 +10,5 @@ Remaining work for this service. Tick an item and move it to the module's `TASKS
 - [x] Test the read endpoints (list, search, available, pricing) and save the calls: done 10 Dec, [report](../../../mcp-updates/msg91/numbers/2026-12-10-numbers-read-test.md).
 - [x] Test the write endpoints (integrate, update, delete callbacks): done 10 Dec, [report](../../../mcp-updates/msg91/numbers/2026-12-10-numbers-write-test.md).
 - [ ] Verify dial plan pricing with a real plan or subscription id.
-- [ ] Report the read-test (6) and write-test (5, incl. 1 crash) findings to the Numbers backend team.
+- [x] Report the read-test (6) and write-test (5, incl. 1 crash) findings: sent to Lalit Patidar on 10 Dec, [message](../../../mcp-updates/msg91/numbers/2026-12-10-numbers-report-to-lalit.md). Waiting for his reply.
 - [ ] Note the gap: no release of integrated numbers.

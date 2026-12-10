@@ -4,8 +4,10 @@ Provider: MSG91. Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log
 
 ## 2026-12-10
 
+- **Send the Numbers findings to Lalit Patidar** (Done, Claude for Swayam): short Slack DM with the 11 findings (1 crash) from the read and write tests. Files: [message](2026-12-10-numbers-report-to-lalit.md)
+  - Open: waiting for Lalit's reply; the backend fixes are his team's.
 - **Test the Numbers write endpoints** (Done, Claude for Swayam): integrated one unused long code (permanent), updated, renamed and deleted a callback on that integration only; 7 calls, 5 findings including 1 crash (HELLO update returned no response but applied). Files: [test report](2026-12-10-numbers-write-test.md), [API calls](2026-12-10-numbers-write-api-calls.md)
-  - Open: report the read and write findings to the Numbers backend team; integration 1201 stays on dev (no release endpoint).
+  - Open: integration 1201 stays on dev (no release endpoint).
 - **Test the Numbers read endpoints** (Done, Claude for Swayam): list integrated, list available and dial plan pricing, 12 calls on dev, 6 findings (filtered totals wrong, `page_count` is the page size, header values unmasked, available list empty or capped at 12 of 68, duplicate integration). Files: [test report](2026-12-10-numbers-read-test.md), [API calls](2026-12-10-numbers-read-api-calls.md)
   - Open: write tests (integrate, update, delete callbacks) after a yes; verify dial plan pricing with a real plan id; report the findings to the Numbers backend team.
 - **Write the quickstart rules from the bugs** (Done, Claude for Swayam): rules drafted from the tests and the 9 Dec QA canvas, approved by Swayam, saved as [QUICKSTART.md](QUICKSTART.md) and published on the quickstart page. Open: owner to re-test whether each bug is still present and trim rules that are fixed.
