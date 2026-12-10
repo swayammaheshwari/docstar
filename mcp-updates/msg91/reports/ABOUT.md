@@ -9,5 +9,7 @@
 - **Help center:** https://msg91.com/help
 
 ## In this folder
+- `TASKS.md`: the task log for this module.
+- `2026-12-09-voice-report-endpoints-test.md` and its `-api-calls.md`: tests of the Voice report routes.
 - `YYYY-MM-DD.md`: one file per day with the MCP test updates posted in Slack #msg91-mcp-update for this service, written by the hourly sync.
 - Update pages: `YYYY-MM-DD-<name>.html` or `.md`, added by hand.

@@ -2,6 +2,10 @@
 
 Provider: MSG91. Module: Voice MCP (`msg91_voice_dev`). Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
+## 2026-12-10
+
+- **Move the /reports route findings to Reports** (Done, Claude for Swayam): report-logs and analytics calls (6 calls) and their 8 findings, including the country and timezone mismatches, now live in [reports](../reports/2026-12-09-voice-report-endpoints-test.md) and are cleared from the Voice report and API calls files. Voice keeps 17 calls and 9 findings.
+
 ## 2026-12-09
 
 - **Save #voice-dev as the Voice bug channel** (Done, Claude for Swayam): channel `C0BGKLKKA8H` saved in `data/service-channels.json` and in the Voice `ABOUT.md`, so future Voice bugs go there. Commit `3b7d607`.

@@ -29,7 +29,7 @@ Response: **200** (1 of 3 rows shown)
   "rate": "2.0001", "billing": "60/6", "country": "Afghanistan", "network": "walkover" } ],
   "page_size": 3, "page_num": 1, "count": 8659 }, "hasError": false, "errors": null }
 ```
-The other two rows were failed Hello calls with `failureReason: "Outbound restricted due to blocked prefixes (91)"`. Verdict: works; extra fields not in the docs; `country` differs from the report-logs endpoint for the same call.
+The other two rows were failed Hello calls with `failureReason: "Outbound restricted due to blocked prefixes (91)"`. Verdict: works; extra fields not in the docs; `country` differs from the report-logs endpoint for the same call (moved to the [Reports test](../reports/2026-12-09-voice-report-endpoints-test.md)).
 
 ### 3. Call logs, bad paging
 `GET /api/v5/voice/call-logs/?page_size=abc&page_num=-1`
@@ -76,57 +76,7 @@ Response: **200**
 ```
 Verdict: mismatch, an error returned as HTTP 200.
 
-### 8. Report logs, 3-day range
-`GET /api/v5/report/logs/voice?startDate=2026-12-07&endDate=2026-12-09` (header `accept: application/json`)
-Response: **200** (1 of 3 shown)
-```json
-{ "data": [ { "createdAt": "2026-12-07 13:01:11", "status": "completed", "startTime": "2026-12-07 13:01:11", "endTime": "2026-12-07 13:01:23",
-  "duration": "1", "charged": "2.00", "destination": "<phone>", "type": "api", "direction": "outbound", "agentId": null, "id": 1855322,
-  "source": "API", "callerId": "<phone>", "uuid": "<uuid without dashes>", "disconnectedBy": "source", "recording": false, "ivrRecording": false,
-  "rate": "2.00", "billing": "60/6", "country": "India", "network": "walkover", "failureReason": null, "agentName": null,
-  "service": "voice", "server": 5, "originRealIP": "<ip>", "templateName": "<name>" } ], "metadata": { "total": 3 } }
-```
-Verdict: works; same call shows 13:01:11 here and 07:31:11 in call-logs (5h30 apart).
-
-### 9. Report logs, 9-day range
-`GET /api/v5/report/logs/voice?startDate=2026-12-01&endDate=2026-12-09`
-Response: **200**, about 60 KB of log rows (not saved).
-Verdict: mismatch, the docs say the range is at most 3 days.
-
-### 10. Report logs, bad date
-`GET /api/v5/report/logs/voice?startDate=not-a-date&endDate=2026-12-09`
-Response: **200**
-```json
-{ "error": "Date must be in 'yyyy-MM-dd HH:mm:ss' or 'yyyy-MM-dd' format" }
-```
-Verdict: error as HTTP 200.
-
-### 11. Analytics, 7-day range
-`GET /api/v5/report/analytics/p/voice?startDate=2026-12-03&endDate=2026-12-09`
-Response: **200** (2 of 5 day rows shown)
-```json
-{ "data": [ { "date": "2026-12-03", "total": 8, "completed": 6, "failed": 2, "duration": 106, "billingDuration": "360", "charge": 12.001, "avgDeliveryTime": 0.25 },
-  { "date": "2026-12-04", "total": 10, "completed": 0, "failed": 10, "duration": 0, "billingDuration": "0", "charge": 0, "avgDeliveryTime": 0.2 } ],
-  "total": { "total": 26, "completed": 12, "failed": 14, "duration": 135, "billingDuration": 720, "charge": 24.001, "avgDeliveryTime": 0.231 },
-  "metadata": { "jobId": "<uuid>", "total": 5, "datasetId": "<internal id>", "tableId": "<internal id>", "tables": ["voice_report"],
-    "stats": { "processedBytes": "2564462", "billedBytes": "10485760", "mbsBilled": 10.48576, "cacheHit": false }, "paginationToken": "<JWT, not copied>" } }
-```
-Verdict: works; totals add up; internal details in `metadata` (see report).
-
-### 12. Analytics, no dates
-`GET /api/v5/report/analytics/p/voice`
-Response: **200**, the last days of data (2 Dec to 8 Dec, 64 calls, 52 failed), same `metadata` as call 11.
-Verdict: mismatch, the docs say a date error.
-
-### 13. Analytics, wrong date format
-`GET /api/v5/report/analytics/p/voice?startDate=09-12-2026&endDate=2026-12-09`
-Response: **200**
-```json
-{ "error": "Duration exceeds, allowed limit is 31 days" }
-```
-Verdict: fail, wrong message and HTTP 200.
-
-### 14. Get Call Recording, dashed UUID, valid expiry
+### 8. Get Call Recording, dashed UUID, valid expiry
 `GET /api/v5/voice/call-recording/00000000-0000-0000-0000-000000000000?expiry=20` (also tried with a real call UUID from call 2, dashed)
 Response: **400**
 ```json
@@ -134,7 +84,7 @@ Response: **400**
 ```
 Verdict: fail, UUIDs from call-logs are dashed and are rejected.
 
-### 15. Get Call Recording, undashed UUID that does not exist
+### 9. Get Call Recording, undashed UUID that does not exist
 `GET /api/v5/voice/call-recording/00000000000000000000000000000000?expiry=20`
 Response: **404**
 ```json
@@ -142,7 +92,7 @@ Response: **404**
 ```
 Verdict: works (docs say "File not found").
 
-### 16. Get Call Recording, no expiry
+### 10. Get Call Recording, no expiry
 `GET /api/v5/voice/call-recording/00000000000000000000000000000000`
 Response: **400**
 ```json
@@ -150,7 +100,7 @@ Response: **400**
 ```
 Verdict: mismatch, the docs say 401.
 
-### 17. Get Call Recording, expiry too large
+### 11. Get Call Recording, expiry too large
 `GET /api/v5/voice/call-recording/<32-hex uuid>?expiry=999999999`
 Response: **400**
 ```json
@@ -160,7 +110,7 @@ Verdict: pass.
 
 ## Write calls (invalid input only)
 
-### 18. Send Voice SMS, empty body
+### 12. Send Voice SMS, empty body
 `POST /api/v5/voice/call/` (headers `content-type: application/json`, `accept: application/json`)
 Request: `{}`
 Response: **400**
@@ -169,7 +119,7 @@ Response: **400**
 ```
 Verdict: mismatch, no field errors.
 
-### 19. Send Voice SMS, fake template and invalid number
+### 13. Send Voice SMS, fake template and invalid number
 `POST /api/v5/voice/call/`
 Request:
 ```json
@@ -181,7 +131,7 @@ Response: **400**
 ```
 Verdict: pass for the number; the template and caller ID were not reported.
 
-### 20. Execute IVR, fake flow and invalid number
+### 14. Execute IVR, fake flow and invalid number
 `POST /api/v5/voice/call/` (same URL as Send Voice SMS)
 Request:
 ```json
@@ -189,12 +139,12 @@ Request:
 ```
 Response: **400**, same body as call 19.
 
-### 21. Click to Call, empty body
+### 15. Click to Call, empty body
 `POST /api/v5/voice/call/ctc`
 Request: `{}`
 Response: **400**, same generic message as call 18.
 
-### 22. Click to Call, bad numbers
+### 16. Click to Call, bad numbers
 `POST /api/v5/voice/call/ctc`
 Request:
 ```json
@@ -209,7 +159,7 @@ Response: **400**
 ```
 Verdict: pass, clear per-field errors.
 
-### 23. Create Template, empty body
+### 17. Create Template, empty body
 `POST /api/v5/voice/templates/`
 Request: `{}`
 Response: **400**, same generic message as call 18.
