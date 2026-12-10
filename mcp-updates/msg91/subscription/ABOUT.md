@@ -9,6 +9,7 @@
 - No product page on msg91.com. This folder follows the MCP module of the same name.
 
 ## In this folder
+- `OVERVIEW.md`: what the service is, where its servers and docs are, and what is left to test.
 - `TASKS.md`: task log for this module, newest date first.
 - `YYYY-MM-DD.md`: one file per day with the MCP test updates posted in Slack #msg91-mcp-update for this service, written by the hourly sync.
 - Update pages: `YYYY-MM-DD-<name>.html` or `.md`, added by hand.

@@ -42,3 +42,6 @@ All links are `https://app.docstar.io/p/llms.txt?collectionId=<id>` unless a ful
 - `GET /orgs/83451/collections/Pfd0Jo-OuiWj/mcp/skill`: read the current skill (`quickstart-dummy-msg91`, customized).
 - `GET https://msg91-quickstart.docstar.io/segmento` and `/llms.txt`: confirmed the published quickstart site serves the pages and the index.
 - `PUT /orgs/83451/collections/Pfd0Jo-OuiWj/mcp/skill`, body `{ content }`: added a "Quickstart for each product" section after "Dev APIs by product" (table of 16 `https://msg91-quickstart.docstar.io/<page>` links, the `/llms.txt` index, and the instruction to read a product's quickstart before calling its endpoints). Nothing else in the skill changed. Result: 200, `customized: true`.
+
+## Part 3: overview pages
+- Added `OVERVIEW.md` to every service folder (17 existing plus the new `file-hosting` folder): what the service is, owner, MCP servers, dev docs link, quickstart page, testing so far, and what is left to test. `ABOUT.md` of each folder and the parent table were updated. No API calls were made; the content comes from the existing `ABOUT.md` files, the registry, the 9 Dec QA sync and the task logs.

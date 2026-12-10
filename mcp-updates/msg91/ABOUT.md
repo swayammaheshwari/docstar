@@ -2,7 +2,7 @@
 
 MSG91 is a cloud communication platform with APIs for WhatsApp, SMS, RCS, email, voice and authentication (OTP). Its website says 30,000+ businesses use it. DocStar hosts MCP servers for MSG91's APIs so AI assistants can call them.
 
-This folder tracks those MCP servers and their test updates, with **one subfolder per service**. Each subfolder has an `ABOUT.md` that says what the service is.
+This folder tracks those MCP servers and their test updates, with **one subfolder per service**. Each subfolder has an `ABOUT.md` that says what the service is and an `OVERVIEW.md` with its servers, docs links, test status and what is left to test.
 
 - Website: https://msg91.com/
 - Help center: https://msg91.com/help
@@ -29,6 +29,7 @@ This folder tracks those MCP servers and their test updates, with **one subfolde
 | [Subscription](subscription/ABOUT.md) | Swayam | The account's plans, credits and payments: plan purchase, auto-renewal, auto-recharge and payment logs, as exercised in the 7 Dec MCP test. | `msg91_subscription_dev` (dev) |
 | [User](user/ABOUT.md) | Swayam | Account, company and user settings, including IP security and login tokens, as exercised in the 7 Dec MCP test. | `msg91_user_dev` (dev) |
 | [Nameplate](nameplate/ABOUT.md) | unassigned | Details to be added: no public page was found for this service. | `msg91_nameplate_dev` (dev) |
+| [File Hosting](file-hosting/ABOUT.md) | unassigned | Folders, file uploads and public file URLs, for hosting the files other services send. | `msg91_file_hosting_dev` (dev) |
 | [General](general/ABOUT.md) | unassigned | Updates that cover several services at once, plus the core `msg91_dev` server and the MSG91 Dashboard APIs server (`msg91_internal`). | `msg91_internal` (prod), `msg91_dev` (dev) |
 
 ## Owners
@@ -41,7 +42,7 @@ Source: [`data/owners.json`](../../data/owners.json).
 | Yogesh | Email, WhatsApp, OTP widget, Push notification, Short URL |
 | Swayam | Voice, User, SMS dashboard, Numbers, Subscription |
 
-**Not assigned yet:** Hello, One API, Nameplate and General (core `msg91_dev` and `msg91_internal`). Rashi tested One API on 7 Dec but it is not in her list. File Hosting has no MCP tool or folder yet. The SMS API itself and the OTP API (as opposed to the SMS dashboard and OTP widget) have no named owner.
+**Not assigned yet:** Hello, One API, Nameplate and General (core `msg91_dev` and `msg91_internal`). Rashi tested One API on 7 Dec but it is not in her list. File Hosting now has a folder (10 Dec) but no owner. The SMS API itself and the OTP API (as opposed to the SMS dashboard and OTP widget) have no named owner.
 
 ## Adding to this folder
 
