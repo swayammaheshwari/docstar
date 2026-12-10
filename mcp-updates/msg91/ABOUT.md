@@ -8,7 +8,7 @@ This folder tracks those MCP servers and their test updates, with **one subfolde
 - Help center: https://msg91.com/help
 - MCP registry: [`data/mcps.json`](../../data/mcps.json) (each server has a `service` field that matches a folder here)
 
-- Pending work: [`pending-works/msg91/`](../../pending-works/msg91/README.md) lists what is still open for each service.
+- Pending work: [`planning/pending-works/msg91/`](../../planning/pending-works/msg91/README.md) lists what is still open for each service.
 
 ## Services
 

@@ -54,7 +54,7 @@ def main():
 
     reqs = []
     for p in files:
-        if re.match(r"requirements/.+\.md$", p):
+        if re.match(r"planning/requirements/.+\.md$", p):
             text = read(p)
             title = re.search(r"^#\s+(.+)$", text, re.M)
             reqs.append({
@@ -89,7 +89,7 @@ def main():
                                   and not re.search(r"/(ABOUT|README)\.md$", p, re.I)],
                                  key=lambda p: ((re.search(r"\d{4}-\d{2}-\d{2}", p) or [""])[0], p), reverse=True),
             "services": sorted(p for p in files if re.match(r"mcp-updates/[^/]+/[^/]+/ABOUT\.md$", p)),
-            "reports":sorted([p for p in files if re.match(r"monthly-reports/.+\.pdf$", p, re.I)], reverse=True),
+            "reports":sorted([p for p in files if re.match(r"reports/monthly/.+\.pdf$", p, re.I)], reverse=True),
         },
     }
 

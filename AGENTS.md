@@ -45,7 +45,7 @@ No commits in <repos with nothing>.
 - State whether the work is merged to the base branch (`prod` for hitman-ui and hitman-api, `main` for the others) or still on a branch.
 - Leave out repos with no work except in the closing "No commits in ..." line.
 
-## Monthly reports (`monthly-reports/`)
+## Monthly reports (`reports/monthly/`)
 
 One PDF per month named `DocStar-<Month>-<Year>-Work.pdf`: page 1 highlights (stat tiles plus themed cards), pages 2-3 per-repo details. Use the previous month as the template.
 

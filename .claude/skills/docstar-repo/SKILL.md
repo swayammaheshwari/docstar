@@ -32,11 +32,11 @@ Read `memory/README.md` at the start of every task; its files are standing rules
 | `data/slack-mcp-state.json` | Last Slack message the hourly sync read | Hourly sync only |
 | `mcp-updates/msg91/<service>/` | Per-service `ABOUT.md`, daily Slack test updates and MCP update pages | People, hourly sync |
 | `work-updates/<person>/YYYY-MM-DD.md` | Daily work updates, one file per person per day | Each person with Claude, 6:30 PM task |
-| `requirements/*.md` | Bugs and gaps written up as requirements | Agents when a gap is found |
+| `planning/requirements/*.md` | Bugs and gaps written up as requirements | Agents when a gap is found |
 | `docs/`, `api-docs/` | Markdown pages and OpenAPI specs synced to DocStar | See `docstar.md` |
 | `marketing/linkedin-posts/`, `marketing/producthunt/`, `marketing/reddit-posts/` | Marketing drafts and published posts | Marketing tasks |
-| `pending-works/<provider>/` | One file per service with the work still open (for example `pending-works/msg91/sms.md`). Tick items and log them in the module's `TASKS.md` when done | Planning, finishing a task |
-| `monthly-reports/DocStar-<Month>-<Year>-Work.pdf` | Monthly work report | Monthly |
+| `planning/pending-works/<provider>/` | One file per service with the work still open (for example `planning/pending-works/msg91/sms.md`). Tick items and log them in the module's `TASKS.md` when done | Planning, finishing a task |
+| `reports/monthly/DocStar-<Month>-<Year>-Work.pdf` | Monthly work report | Monthly |
 | `scripts/` | `build_hub_snapshot.py` and the snapshot template | Rarely edited |
 | `snapshot/index.html` | Self-contained hub snapshot (generated) | `build_hub_snapshot.py` only |
 | `AGENTS.md` | Short rules and pointers for any agent | Keep in step with this skill |
@@ -140,9 +140,9 @@ If you work in this repo between syncs, **leave uncommitted files under `mcp-upd
 - **Snapshot / Claude artifact:** Claude artifacts can't make network calls, so `python3 scripts/build_hub_snapshot.py` embeds the data into `snapshot/index.html` (served at `/docstar/snapshot/`). The same file is the Claude artifact "DocStar for Developers": https://claude.ai/artifact/UyphAPzmSeyeLb3C7XB895. To refresh it: run the script, commit and push, then republish `snapshot/index.html` to that artifact. Never hand-edit `snapshot/index.html`. Change `scripts/hub-snapshot.template.html` instead.
 - After changing either page, check its script (`node --check` on the extracted script) and, if you can, render it (headless Chrome `--dump-dom` or a screenshot) before pushing.
 
-## Requirements (`requirements/`)
+## Requirements (`planning/requirements/`)
 
-When you find a bug or gap in a DocStar product (docstar-cli, hitman-api, hitman-ui, …), write it up as `requirements/<kebab-name>.md` with these sections: `# <title>`, `## Problem`, `## Goal` or `## Causes`, `## Decisions` (optional), `## Done` / `## Fixed`, `## Still open`. Keep the heading `## Still open` exactly, because the hub counts its bullets.
+When you find a bug or gap in a DocStar product (docstar-cli, hitman-api, hitman-ui, …), write it up as `planning/requirements/<kebab-name>.md` with these sections: `# <title>`, `## Problem`, `## Goal` or `## Causes`, `## Decisions` (optional), `## Done` / `## Fixed`, `## Still open`. Keep the heading `## Still open` exactly, because the hub counts its bullets.
 
 ## Docs and API (`docs/`, `api-docs/`)
 
