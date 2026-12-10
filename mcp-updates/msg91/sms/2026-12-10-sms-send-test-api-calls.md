@@ -75,3 +75,22 @@ Response: **200**
 { "status": "success", "hasError": false, "data": { "message_uuid": "<uuid>", "message": "Your request is in process, please check delivery report for status" }, "errors": null }
 ```
 Verdict: pass (accepted). Delivery not confirmed: no delivery-report endpoint found in the WhatsApp docs.
+
+### 9. SMS template list, page 2 with `pageNumber` (docs parameter)
+`GET /api/v5/sms/getAllSmsTemplate?pageNumber=2` (also tried 3 to 9)
+Response: **200**, every call returned the same first 10 rows with `"pageNumber": 1`.
+Verdict: **fail**, the documented `pageNumber` parameter is ignored.
+
+### 10. SMS template list with `page` and `page_number`
+`GET /api/v5/sms/getAllSmsTemplate?page=2`, `?page_number=2`
+Response: **200**, first page again (`"pageNumber": 1`) for both.
+Verdict: fail, both ignored.
+
+### 11. SMS template list with `pageNo`
+`GET /api/v5/sms/getAllSmsTemplate?pageNo=2` (then 3 to 9)
+Response: **200**, correct page each time (`"pageNumber": "2"` to `"9"`, as a string). 84 templates over 9 pages, last page has 4.
+Verdict: pass. The working parameter is `pageNo`, not `pageNumber`.
+
+### 12. WhatsApp message delivery check (result of call 8)
+Not an API call. Swayam reported that the WhatsApp message sent in call 8 (accepted, 200) **never arrived** on his phone. No per-message report endpoint is in the WhatsApp docs (reports module only has insights, filters, pricing, timezones, number options), so the cause could not be checked.
+Verdict: **fail**, accepted but not delivered. Possible causes (not confirmed): the test environment does not send to real WhatsApp, the sender number is not a live Meta number, or the recipient is not opted in for a marketing template.
