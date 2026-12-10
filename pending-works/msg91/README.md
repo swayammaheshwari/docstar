@@ -12,7 +12,7 @@ One file per service with what is still open, so anyone can see what is remainin
 | General | common (no owner) | 5 | [general.md](general.md) |
 | Hello | Swayam Maheshwari | 1 | [hello.md](hello.md) |
 | Nameplate | Swayam Maheshwari | 2 | [nameplate.md](nameplate.md) |
-| Numbers | Swayam Maheshwari | 3 | [numbers.md](numbers.md) |
+| Numbers | Swayam Maheshwari | 5 | [numbers.md](numbers.md) |
 | One API | Rashi | 3 | [one-api.md](one-api.md) |
 | OTP (widget) | Yogesh (OTP widget) | 2 | [otp.md](otp.md) |
 | Push notification | Yogesh | 1 | [push-notification.md](push-notification.md) |
@@ -26,4 +26,4 @@ One file per service with what is still open, so anyone can see what is remainin
 | Voice | Swayam Maheshwari | 2 | [voice.md](voice.md) |
 | WhatsApp | Yogesh | 1 | [whatsapp.md](whatsapp.md) |
 
-Total open items: 40.
+Total open items: 43.
