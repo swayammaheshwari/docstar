@@ -23,8 +23,9 @@ Whenever you test any module (an MCP server, a service, an endpoint), save every
    - a one-line verdict: pass, fail, or mismatch with the docs
 3. **Calls you decided not to run** go in a short "Not run" list with the reason (for example "places a real call", "returns credentials").
 4. **Redact before you save**, because the repo is public. Replace with placeholders such as `<authkey>`, `<token>`, `<phone>`, `<email>`, `<ip>`, `<uuid>`: auth keys and tokens (also JWT-shaped values and pagination tokens), cookies, phone numbers, personal emails, IP addresses, customer and company IDs, passwords, webhook secrets. If a response only shows that a secret was exposed, write "secret value present (not copied)" and name the field.
-5. **Keep it as it was:** do not edit a response to make it look better. Redact and trim only.
-6. Commit it together with the report (see `AGENTS.md` for the push rules).
+5. **Crashed APIs must be in the file (compulsory).** If an API crashes during the test (HTTP 5xx, empty body, timeout, connection reset, or an HTML error page instead of JSON), save that call like any other and mark it **CRASHED** in its title and verdict, with the exact request and whatever came back (status, or "no response" and the error). Also list it under a "Crashed APIs" heading at the top of the file, one line each (method, path, what happened), so we can see which APIs crashed without reading every entry. Do not drop a crashed call because it has no useful response, and do not retry it until it works and then save only the retry; save the crash, then the retry as a separate entry.
+6. **Keep it as it was:** do not edit a response to make it look better. Redact and trim only.
+7. Commit it together with the report (see `AGENTS.md` for the push rules).
 
 ## Entry format
 
