@@ -4,6 +4,7 @@ Provider: MSG91. Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log
 
 ## 2026-12-10
 
+- **Fix DocStar `POST /pages/{id}/ydoc` leaving the page empty** (Done in code, not deployed, Claude for Swayam): cause is in doc-rtc `updateYDocHandler`. It stores the new doc, then the live-broadcast step loads that same state, clears it and re-applies the identical update, which Yjs ignores, so the empty doc is saved back. Now the broadcast applies a freshly built doc. Checked with a Yjs simulation (old code gives an empty page, new code keeps the text) and `npm run build`. Commit `5e38308` on branch `fix/ydoc-update-empties-page` in doc-rtc, not pushed or deployed yet.
 - **Mark General as a common area** (Done, Claude for Swayam): Swayam clarified General is not a module, so it is never assigned; `data/owners.json` now lists it under `common`, the hub shows "common", and the owner lines in the docs say none by design.
 - **Require crashed APIs in the testing file** (Done, Claude for Swayam): `AGENTS.md` and `memory/save-api-calls-when-testing.md` now say an API that crashes during a test (5xx, empty body, timeout, HTML error page) must be saved as a **CRASHED** entry and listed under a "Crashed APIs" heading at the top of the API-calls file.
 - **Post the owners list in Slack #docstar-internal** (Done, Claude for Swayam): who owns which MSG91 module (Rashi 5, Yogesh 6, Swayam 6, Hello and General unassigned), from `data/owners.json`, with a pointer to the pending-works folder and a request that owners re-test the bugs behind their quickstart rules.
