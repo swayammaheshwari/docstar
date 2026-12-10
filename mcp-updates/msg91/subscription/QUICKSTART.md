@@ -6,11 +6,11 @@ Docs: https://app.docstar.io/p/llms.txt?collectionId=uAjlFa0UcIGl
 
 ### Rules
 
-* **Never call List plans (`GET /user/plans`) unfiltered.** It returns every plan of every product (about 619,000 characters) and can't be read. Use Compare plans with `microservice_id` instead.
+* **Never call List plans unfiltered.** `GET /user/plans` returns every plan of every product (about 619,000 characters) and can't be read. Use Compare plans with `microservice_id` instead.
 
-* **Always send `currency` to Country-wise prices (`fetchDialPlanInfo`).** The docs mark it optional, but the API returns 422 without it.
+* **Always send a currency to Country-wise prices.** `fetchDialPlanInfo` docs mark `currency` optional, but the API returns 422 without it.
 
-* **Use `per_page` on every list call** (subscribed plans, payment logs). Lists run to thousands of rows.
+* **Use a page size on every list call.** Send `per_page` to subscribed plans and payment logs. Lists run to thousands of rows.
 
 * **Treat the CSV export as an email trigger.** It does not return a file; it returns JSON saying the file will be emailed. Tell the user to check their email.
 
