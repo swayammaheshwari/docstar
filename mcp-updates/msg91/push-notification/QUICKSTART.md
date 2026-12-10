@@ -8,7 +8,7 @@ Docs: https://app.docstar.io/p/llms.txt?collectionId=us_kVoaNIi9I
 
 * **Ask for a yes before activating a template.**
 
-* **Never put HTML or script in a template**, and don't pass user text into one: Popup templates accept script content (possible XSS). The Message type rejects it with a 400.
+* **Never put HTML or script in a template**, and don't pass user text into one: Popup and Custom templates accept and store script content unescaped (confirmed stored XSS, 10 Dec). The Message type rejects it with a 400.
 
 ### Checklist
 
