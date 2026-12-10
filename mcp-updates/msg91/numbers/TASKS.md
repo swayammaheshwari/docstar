@@ -4,6 +4,7 @@ Provider: MSG91. Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log
 
 ## 2026-12-10
 
+- **Republish the numbers quickstart page** (Done, Claude for Swayam): the published page body was empty (the earlier `ydoc` write never persisted). Wrote rules from QUICKSTART.md with `PUT /orgs/83451/pages/c-Li12P_qPUl` and published with `PATCH .../state` (live at https://msg91-quickstart.docstar.io/numbers).
 - **Send the Numbers findings to Lalit Patidar** (Done, Claude for Swayam): short Slack DM with the 11 findings (1 crash) from the read and write tests. Files: [message](2026-12-10-numbers-report-to-lalit.md)
   - Open: waiting for Lalit's reply; the backend fixes are his team's.
 - **Test the Numbers write endpoints** (Done, Claude for Swayam): integrated one unused long code (permanent), updated, renamed and deleted a callback on that integration only; 7 calls, 5 findings including 1 crash (HELLO update returned no response but applied). Files: [test report](2026-12-10-numbers-write-test.md), [API calls](2026-12-10-numbers-write-api-calls.md)

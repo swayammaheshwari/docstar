@@ -4,6 +4,7 @@ Provider: MSG91. Module: SMS dashboard MCP (`msg91_sms_dashboard`). Owner: Swaya
 
 ## 2026-12-10
 
+- **Republish the sms quickstart page** (Done, Claude for Swayam): the published page body was empty (the earlier `ydoc` write never persisted). Wrote rules from QUICKSTART.md with `PUT /orgs/83451/pages/5qwPLjLqvMou` and published with `PATCH .../state` (live at https://msg91-quickstart.docstar.io/sms).
 - **Close the SMS pending list** (Done, Claude for Swayam): Swayam discussed the remaining SMS items with Lalit Patidar directly, so [pending-works/msg91/sms.md](../../../planning/pending-works/msg91/sms.md) is marked closed (0 open; total across MSG91 is now 44). The earlier Open sub-bullets in this log are handled in that discussion.
 - **Test the SMS template list, all pages** (Done, Claude for Swayam): 84 templates (47 OK, 15 rejected, 22 unverified) read across 9 pages on test.msg91.com; the documented `pageNumber` is ignored, `pageNo` works. Files: [test case](2026-12-10-sms-template-list-test.md), [API calls](2026-12-10-sms-send-test-api-calls.md)
   - Open: fix the paging parameter in the docs and retest.
