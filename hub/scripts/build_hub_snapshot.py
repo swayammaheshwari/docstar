@@ -3,10 +3,10 @@
 
 The live hub (index.html) reads the repo through the GitHub API. Claude
 artifacts can't make network calls, so this script embeds everything the hub
-shows into one HTML file: snapshot/index.html. That file is served on GitHub
-Pages at /docstar/snapshot/ and is the page published as the Claude artifact.
+shows into one HTML file: hub/snapshot/index.html. That file is served on GitHub
+Pages at /docstar/hub/snapshot/ and is the page published as the Claude artifact.
 
-Run from the repo root:  python3 scripts/build_hub_snapshot.py
+Run from the repo root:  python3 hub/scripts/build_hub_snapshot.py
 """
 import datetime
 import json
@@ -14,9 +14,9 @@ import re
 import subprocess
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-TEMPLATE = ROOT / "scripts" / "hub-snapshot.template.html"
-OUT = ROOT / "snapshot" / "index.html"
+ROOT = Path(__file__).resolve().parents[2]
+TEMPLATE = ROOT / "hub" / "scripts" / "hub-snapshot.template.html"
+OUT = ROOT / "hub" / "snapshot" / "index.html"
 REPO_URL = "https://github.com/swayammaheshwari/docstar"
 LIVE_URL = "https://swayammaheshwari.github.io/docstar/"
 
@@ -45,7 +45,7 @@ def main():
 
     work = []
     for p in files:
-        m = re.match(r"work-updates/([^/]+)/(\d{4}-\d{2}-\d{2})\.md$", p)
+        m = re.match(r"reports/work-updates/([^/]+)/(\d{4}-\d{2}-\d{2})\.md$", p)
         if m:
             text = read(p)
             work.append({"path": p, "person": person_name(m.group(1), text), "date": m.group(2), "text": text})
@@ -72,16 +72,14 @@ def main():
         "builtAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "repoUrl": REPO_URL,
         "liveUrl": LIVE_URL,
-        "mcps": json.loads(read("data/mcps.json")),
-        "owners": json.loads(read("data/owners.json")),
+        "mcps": json.loads(read("mcp-updates/data/mcps.json")),
+        "owners": json.loads(read("mcp-updates/data/owners.json")),
         "work": work,
         "requirements": reqs,
         "commits": commits,
         "files": {
             "guides": [p for p in files if re.fullmatch(r"(AGENTS|README|docstar)\.md", p)],
             "docs": [p for p in files if re.match(r"docs/.+\.md$", p)],
-            "apiDocs": [p for p in files if re.match(r"api-docs/.+\.(ya?ml|json)$", p)
-                        and not re.search(r"(layout|docstar)\.json$", p)],
             "linkedin": sorted([p for p in files if re.match(r"marketing/linkedin-posts/.+\.md$", p)
                                 and not p.endswith("LOG.md")], reverse=True),
             "otherMkt": [p for p in files if re.match(r"marketing/(producthunt|reddit-posts)/.+\.md$", p)],

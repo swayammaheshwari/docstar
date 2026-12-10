@@ -6,7 +6,7 @@ Customer support and contact-center software: a multichannel inbox for tickets a
 
 - **Owner:** Swayam Maheshwari (assigned 2026-12-10).
 - **MCP servers:**
-  - `the Hello MCP at https://mcp.msg91.com/ (not in data/mcps.json)` (prod)
+  - `the Hello MCP at https://mcp.msg91.com/ (not in mcp-updates/data/mcps.json)` (prod)
 - **Dev API docs (read these first):** https://hello.docstar.io/
 - **Quickstart page:** none yet.
 - **Quickstart collection:** `msg91 quickstart` (`NPEwf_8joJVu`, org MSG91 internal); the `msg91_dev` skill links every page.

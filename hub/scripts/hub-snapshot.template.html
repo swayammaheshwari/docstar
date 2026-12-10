@@ -160,7 +160,7 @@ footer{border-top:10px solid var(--ink);color:var(--grey);font-size:13px}
 
   <section id="s-docs" hidden>
     <h2>Docs &amp; API</h2>
-    <p class="lede"><code>docs/</code> and <code>api-docs/</code> sync to DocStar on every push to <code>main</code>.</p>
+    <p class="lede"><code>docs/</code> syncs to DocStar on every push to <code>main</code>.</p>
     <div class="cols" id="docs-cols"></div>
   </section>
 
@@ -260,12 +260,10 @@ footer{border-top:10px solid var(--ink);color:var(--grey);font-size:13px}
 
   // ----- Docs / marketing / reports -----
   const F = D.files;
-  const mods = {}; F.apiDocs.forEach(p => { const s = p.split('/'); (mods[s.length > 2 ? s[1] : '(root)'] ||= []).push(p); });
   $('#docs-cols').innerHTML = `
     <div><h3>Guides &amp; agent notes</h3><ul class="rows">${F.guides.map(p => li(ghLink(p, p))).join('')}</ul></div>
-    <div><h3>docs/ pages</h3><ul class="rows">${F.docs.map(p => li(ghLink(p), `<code>${esc(p)}</code>`)).join('') || li('None')}</ul></div>
-    <div><h3>api-docs/ modules</h3><ul class="rows">${Object.entries(mods).map(([m, ps]) => li(`<strong>${esc(m)}</strong><br>${ps.map(p => ghLink(p, p.split('/').slice(2).join('/'))).join(' · ')}`, ps.length + ' specs')).join('')}</ul></div>`;
-  setC('docs', F.docs.length + F.apiDocs.length);
+    <div><h3>docs/ pages</h3><ul class="rows">${F.docs.map(p => li(ghLink(p), `<code>${esc(p)}</code>`)).join('') || li('None')}</ul></div>`;
+  setC('docs', F.docs.length);
   const date = p => (p.match(/\d{4}-\d{2}-\d{2}/) || [''])[0];
   $('#mkt-cols').innerHTML = `
     <div><h3>LinkedIn posts</h3><ul class="rows">${F.linkedin.map(p => li(ghLink(p), esc(fmt(date(p))))).join('')}</ul></div>
@@ -279,8 +277,7 @@ footer{border-top:10px solid var(--ink);color:var(--grey);font-size:13px}
   const num = (v, k, s, red) => `<div class="num"><div class="v${red ? ' red' : ''}">${v}</div><div class="k">${k}</div><div class="s">${s}</div></div>`;
   $('#ov-lede').textContent = `${gaps.length} MCP coverage gaps and ${openTotal} open requirement items as of ${fmt(D.builtAt)}.`;
   $('#nums').innerHTML = num(M.length, 'MCP servers', `${cov.length} products`) + num(gaps.length, 'Coverage gaps', 'missing prod or dev', gaps.length > 0) +
-    num(openTotal, 'Open requirement items', `across ${R.length} requirements`, openTotal > 0) + num(W.length, 'Work updates', W[0] ? 'latest ' + fmt(W[0].date) : '—') +
-    num(F.apiDocs.length, 'API specs', `${Object.keys(mods).length} modules`);
+    num(openTotal, 'Open requirement items', `across ${R.length} requirements`, openTotal > 0) + num(W.length, 'Work updates', W[0] ? 'latest ' + fmt(W[0].date) : '—');
   $('#ov-mcp').innerHTML = gaps.map(c => li(`<a href="#mcps">${esc(c.p)}</a>`, `<span class="tag red">${c.gap}</span>`)).join('') || li('Every product has prod and dev.');
   $('#ov-req').innerHTML = R.filter(r => r.open).map(r => li(`<a href="#requirements">${esc(r.title)}</a>`, r.open + ' open')).join('') || li('Nothing open.');
   $('#ov-work').innerHTML = W.slice(0, 6).map(w => li(`<a href="#work">${esc(w.person)}</a>`, esc(fmt(w.date)))).join('');

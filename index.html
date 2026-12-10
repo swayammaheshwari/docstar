@@ -242,7 +242,7 @@
   <!-- WORK UPDATES -->
   <section id="tab-work" role="tabpanel" hidden>
     <h2>Work updates</h2>
-    <p class="lede">Daily updates per person from <code>work-updates/&lt;person&gt;/YYYY-MM-DD.md</code>, newest first.</p>
+    <p class="lede">Daily updates per person from <code>reports/work-updates/&lt;person&gt;/YYYY-MM-DD.md</code>, newest first.</p>
     <div class="toolbar">
       <select id="work-person" aria-label="Person"><option value="">Everyone</option></select>
     </div>
@@ -259,11 +259,10 @@
   <!-- DOCS -->
   <section id="tab-docs" role="tabpanel" hidden>
     <h2>Docs &amp; API</h2>
-    <p class="lede"><code>docs/</code> (Markdown) and <code>api-docs/</code> (OpenAPI) sync to DocStar on every push to <code>main</code>.</p>
+    <p class="lede"><code>docs/</code> (Markdown) syncs to DocStar on every push to <code>main</code>.</p>
     <div class="grid cols">
       <div class="card"><h3>Guides &amp; agent notes</h3><ul class="list" id="docs-guides"></ul></div>
       <div class="card"><h3>docs/ pages</h3><ul class="list" id="docs-md"></ul></div>
-      <div class="card"><h3>api-docs/ modules</h3><ul class="list" id="docs-api"></ul></div>
     </div>
   </section>
 
@@ -285,7 +284,7 @@
 <footer>
   <div class="wrap">
     Source: <a id="repo-link" href="#" target="_blank" rel="noopener">GitHub repo</a> ·
-    MCP list from <code>data/mcps.json</code> (refresh steps in <code>AGENTS.md</code>).
+    MCP list from <code>mcp-updates/data/mcps.json</code> (refresh steps in <code>AGENTS.md</code>).
   </div>
 </footer>
 
@@ -391,12 +390,12 @@
     return r.json();
   };
   const loadMcps = async () => {
-    const r = await fetch('data/mcps.json', { cache: 'no-cache' });
-    if (!r.ok) throw new Error(`Couldn't load data/mcps.json (${r.status}).`);
+    const r = await fetch('mcp-updates/data/mcps.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error(`Couldn't load mcp-updates/data/mcps.json (${r.status}).`);
     return r.json();
   };
   const loadOwners = async () => {
-    try { const r = await fetch('data/owners.json', { cache: 'no-cache' }); return r.ok ? r.json() : null; } catch { return null; }
+    try { const r = await fetch('mcp-updates/data/owners.json', { cache: 'no-cache' }); return r.ok ? r.json() : null; } catch { return null; }
   };
 
   // ---------- MCP tab ----------
@@ -477,12 +476,11 @@
   // ---------- render all ----------
   const renderEverything = async (paths, mcpData, commits) => {
     // groups
-    const work = paths.filter(p => /^work-updates\/[^/]+\/\d{4}-\d{2}-\d{2}\.md$/.test(p))
+    const work = paths.filter(p => /^reports\/work-updates\/[^/]+\/\d{4}-\d{2}-\d{2}\.md$/.test(p))
       .map(p => ({ path: p, person: p.split('/')[1], date: dateFromPath(p) }))
       .sort((a, b) => b.date.localeCompare(a.date) || a.person.localeCompare(b.person));
     const reqs = paths.filter(p => /^planning\/requirements\/.+\.md$/.test(p));
     const docsMd = paths.filter(p => /^docs\/.+\.md$/.test(p));
-    const apiDocs = paths.filter(p => /^api-docs\/.+\.(ya?ml|json)$/.test(p) && !/layout\.json$|docstar\.json$/.test(p));
     const guides = paths.filter(p => /^(AGENTS|README|docstar)\.md$/.test(p));
     const linkedin = paths.filter(p => /^marketing\/linkedin-posts\/.+\.md$/.test(p) && !/LOG\.md$/.test(p)).sort().reverse();
     const otherMkt = paths.filter(p => /^marketing\/(producthunt|reddit-posts)\/.+\.md$/.test(p));
@@ -501,7 +499,7 @@
       ? '<p class="note" style="margin:12px 0 6px">Services (open About):</p><div class="chips">' + aboutPaths.map(p => { const k = p.split('/')[2], o = svcOwner(k); return `<button class="chip" data-open="${esc(p)}">${esc(svcName(k))} · ${esc(o)}</button>`; }).join('') + '</div>' : '';
     const personName = slug => slug.split('-').map(w => w[0]?.toUpperCase() + w.slice(1)).join(' ');
 
-    setCount('work', work.length); setCount('requirements', reqs.length); setCount('docs', docsMd.length + apiDocs.length);
+    setCount('work', work.length); setCount('requirements', reqs.length); setCount('docs', docsMd.length);
     setCount('marketing', linkedin.length + otherMkt.length); setCount('reports', reports.length);
 
     // MCPs
@@ -559,10 +557,6 @@
     const li = (inner, meta = '') => `<li><span class="t">${inner}</span>${meta ? `<span class="m">${meta}</span>` : ''}</li>`;
     $('#docs-guides').innerHTML = guides.map(p => li(fileLink(p, p))).join('') || li('<span class="lede">None</span>');
     $('#docs-md').innerHTML = docsMd.map(p => li(fileLink(p), `<code>${esc(p)}</code>`)).join('') || li('<span class="lede">None</span>');
-    const modules = {};
-    apiDocs.forEach(p => { const parts = p.split('/'); const mod = parts.length > 2 ? parts[1] : '(root)'; (modules[mod] ||= []).push(p); });
-    $('#docs-api').innerHTML = Object.entries(modules).map(([m, ps]) =>
-      li(`<strong>${esc(m)}</strong><div>${ps.map(p => fileLink(p, p.split('/').slice(2).join('/'))).join(' · ')}</div>`, `${ps.length} spec${ps.length > 1 ? 's' : ''}`)).join('') || li('<span class="lede">None</span>');
 
     // Marketing
     $('#mkt-list').innerHTML = `
@@ -585,7 +579,6 @@
       stat('MCP servers', mcps.length, `${active} active · ${gaps.length} coverage gaps`) +
       stat('Work updates', work.length, work[0] ? `latest ${fmtDate(work[0].date)}` : '—') +
       stat('Requirements', reqs.length, `${openTotal} open items`) +
-      stat('API specs', apiDocs.length, `${Object.keys(modules).length} modules`) +
       stat('LinkedIn posts', linkedin.length, linkedin[0] ? `latest ${fmtDate(dateFromPath(linkedin[0]))}` : '—');
 
     $('#ov-work').innerHTML = work.slice(0, 6).map(w => li(fileLink(w.path, personName(w.person)), esc(fmtDate(w.date)))).join('') || li('None');

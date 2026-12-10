@@ -12,5 +12,5 @@ Remaining work for this service. Tick an item and move it to the module's `TASKS
 - [x] Retest the `requestId` log filter after a longer wait, and fix the docs paging parameter (`pageNo`, not `pageNumber`).
 - [x] Re-test the 4 endpoints that still fail from 7 Dec.
 - [x] Document the other ~59 endpoints from tests.
-- [x] Save the SMS bug channel in `data/service-channels.json` and post the bugs once Lalit Patidar answers (no dedicated channel exists; #msg91-sms-workupdate is the fallback).
+- [x] Save the SMS bug channel in `mcp-updates/data/service-channels.json` and post the bugs once Lalit Patidar answers (no dedicated channel exists; #msg91-sms-workupdate is the fallback).
 - [x] Fix the code-level bugs from the [bug index](../../../mcp-updates/msg91/sms/2026-12-09-sms-bugs-index.md) (routes, 500s, auth gate): API and backend teams.
