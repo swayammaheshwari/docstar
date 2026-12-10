@@ -94,3 +94,15 @@ Verdict: pass. The working parameter is `pageNo`, not `pageNumber`.
 ### 12. WhatsApp message delivery check (result of call 8)
 Not an API call. Swayam reported that the WhatsApp message sent in call 8 (accepted, 200) **never arrived** on his phone. No per-message report endpoint is in the WhatsApp docs (reports module only has insights, filters, pricing, timezones, number options), so the cause could not be checked.
 Verdict: **fail**, accepted but not delivered. Possible causes (not confirmed): the test environment does not send to real WhatsApp, the sender number is not a live Meta number, or the recipient is not opted in for a marketing template.
+
+### 13. Send a WhatsApp UTILITY template message (retry of call 8)
+`POST /api/v5/whatsapp/whatsapp-outbound-message/`
+Body:
+```json
+{ "integrated_number": "<number>", "content_type": "template", "payload": { "messaging_product": "whatsapp", "to": "<own number>", "type": "template", "template": { "name": "cod_confirmation_template_1796715219", "namespace": "<namespace>", "language": { "code": "en", "policy": "deterministic" }, "components": { "body_1": { "type": "text", "value": "Swayam" }, "body_2": { "type": "text", "value": "TEST-ORDER-1" }, "body_3": { "type": "text", "value": "0001" }, "body_4": { "type": "text", "value": "100" } } } } }
+```
+Response: **200**
+```json
+{ "status": "success", "hasError": false, "data": { "message_uuid": "<uuid>", "message": "Your request is in process, please check delivery report for status" }, "errors": null }
+```
+Verdict: accepted (same sender as call 8, UTILITY instead of MARKETING). Delivery: see result below.
