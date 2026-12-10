@@ -14,3 +14,10 @@ Provider: MSG91. Module: Segmento MCP. Owner: Rashi. Newest date first. Rules: [
 
 - **Canvas bug check** (Done, Claude for Rashi): checked the Segmento canvas bugs against the rebuilt docs and test.msg91.com; split into our bugs (5 of 8 fixed) and MSG91 bugs (5 confirmed, 4 not checked). Files: [bug check](2026-12-09-segmento-bug-check.md), [API calls](2026-12-09-segmento-api-calls.md)
   - Open: CRD-02 `isObjectId`, phone "+", JST label, DIR-04 deleted-contacts log.
+
+## 2026-12-08
+
+- **Fix the Segmento address in the Msg91 dev collection** (Done, Claude for Rashi): "Phonebook Not Found" came from the wrong base (`/segmento/`); the test server uses `/api/v5/segmentoStage/api/`. Changed the 9 Segmento endpoints and "Launch Campaign (For specific Segment)" (now `.../v1/phonebooks/:phonebook_id/communications/via-api`), added "List Phonebooks" (`GET .../segmentoStage/api/phonebooks`), and published all 11. Request bodies not saved (chat summarised).
+- **Add "List phonebooks" to the Segmento testing collection** (Done, Claude for Rashi): `GET {{BASE_URL}}/api/phonebooks` added to `msg91_segmento_testing`; Rashi published it.
+- **Segmento read APIs re-run** (Done, Claude for Rashi): work on the segmentoStage base. Still MSG91 bugs: communications "Undefined array key mappings", eventTypes/products paging as strings gives a `$limit` error, deletedContacts slow or Bad Gateway.
+
