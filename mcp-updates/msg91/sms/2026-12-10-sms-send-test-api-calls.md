@@ -116,3 +116,12 @@ Response: **200** (trimmed to the sender used in calls 8 and 13; 7 numbers in to
 { "status": "success", "hasError": false, "data": [ { "id": "<id>", "whatsapp_number": "<sender>", "status": "active", "vendor_id": 4, "quality_score": "GREEN", "messaging_limit_tier": "TIER_UNLIMITED", "throughput_level": "STANDARD", "mm_lite_enabled": true, "direct_send_enabled": true, "outbound_webhook": "<webhook url>", "cashfree_client_id": "<client id>", "cashfree_client_secret": "secret value present (not copied)", "whatsapp_business_account_id": "<waba id>" } ], "errors": null }
 ```
 Verdict: pass for the sender (active, GREEN quality, unlimited tier, a real Meta WABA), so the sender is not why the messages did not arrive. **Security finding:** the response returns `cashfree_client_secret` (and client id, payment UPI id and webhook URLs) in plain text. See finding 9 in the report.
+
+### 15. Send a WhatsApp UTILITY template message from a second sender
+`POST /api/v5/whatsapp/whatsapp-outbound-message/`
+Body: same as call 13, with `integrated_number` set to a second active, GREEN sender in the same WABA, and Order ID `TEST-ORDER-2`, Order Number `0002`.
+Response: **200**
+```json
+{ "status": "success", "hasError": false, "data": { "message_uuid": "<uuid>", "message": "Your request is in process, please check delivery report for status" }, "errors": null }
+```
+Verdict: accepted. Delivery: see the result below.
