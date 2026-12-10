@@ -4,7 +4,7 @@ Provider: MSG91. Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log
 
 ## 2026-12-10
 
-- **Rebuild the hub snapshot** (Done, Claude for Swayam): ran `scripts/build_hub_snapshot.py` after the restructure; `snapshot/index.html` now reads LinkedIn posts from `marketing/` (15 post and log paths embedded, script passes `node --check`). Open: republish `snapshot/index.html` to the Claude artifact "DocStar for Developers" (not done here).
+- **Rebuild the hub snapshot** (Done, Claude for Swayam): ran `scripts/build_hub_snapshot.py` after the restructure; `snapshot/index.html` now reads LinkedIn posts from `marketing/` (15 post and log paths embedded, script passes `node --check`). Republished to the Claude artifact "DocStar for Developers" the same day (new version `1796884510-3a08`).
 - **Review and push Swayam's restructure** (Done, Claude for Swayam): `pending/` moved to `pending-works/msg91/`, and `linkedin-posts/`, `producthunt/` and `reddit-posts/` moved under `marketing/` (pure renames). Fixed the paths that still pointed at the old folders: the hub `index.html`, `scripts/build_hub_snapshot.py`, the `docstar-repo` skill, the pending-works links and the MSG91 `ABOUT.md`.
   - The daily LinkedIn publish task was deleted by Swayam on 10 Dec, so there is nothing to update for it.
 - **Add the pending folder** (Done, Claude for Swayam): `pending-works/msg91/` with one file per service listing what is still open, plus a README index. Files: [pending index](../../../pending-works/msg91/README.md)
