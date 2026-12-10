@@ -1,9 +1,13 @@
 # Push Notification: task log
 
-Provider: MSG91. Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
+Provider: MSG91. Owner: Yogesh. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
 ## 2026-12-10
 
+- **Add the push widget endpoint to the dev collection** (Done, Claude for Yogesh): the "create widget" call is a Hello microservice widget (`GET https://testapi.phone91.com/v2/widget/?create_widget=true&microservice_widget=true&ms_id=4`, `HELLO-SESSION` auth). Added a live Widget module with "Create Push Notification Widget" to the push dev collection, and opened MSG91-PushNotification PR #158 (`api-docs/widget/`, `adopt: "Widget"` so the sync fills the same module).
+  - Open: review and merge PR #158; its auth (`HELLO-SESSION`) differs from the rest of the collection (Bearer).
+- **Check the Push Notification dev MCP write rule** (Done, Claude for Yogesh): its write tool uses the default description, with no "ask before writing" rule (only the skill has it), which is how a tester's template got activated without a yes.
+  - Open: add the ask-before-writing line to the tool description, as msg91 dev has.
 - **Confirm push logs/analytics/export belong to Reports, add cross-link** (Done, Claude for Yogesh): verified the Push service has no export/widget route (both 404 correctly), and that push analytics, logs, search-logs and export work through the Reports dev MCP (`mybPlJ2kvWd4`). Decided not to duplicate them into the Push collection (they're Reports endpoints, same for every channel); added a cross-link section to [OVERVIEW.md](OVERVIEW.md) and a rule to [QUICKSTART.md](QUICKSTART.md). Files: [API calls](2026-12-10-push-reports-via-reports-mcp-api-calls.md)
   - Open: Reports **prod** collection (`yalX2a_-KQZ5`) is empty, so prod MCP users can't reach push logs/analytics/export - Reports-repo sync task (owner: Rashi).
   - Open: push logs recency error wording ("Duration exceeds, allowed limit is 100 days") is misleading - the cap is on how far back the start date may be, not the span. Reports bug, not push.

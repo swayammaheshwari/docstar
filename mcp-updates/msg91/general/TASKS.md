@@ -1,9 +1,15 @@
 # General: task log
 
-Provider: MSG91. Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
+Provider: MSG91. Owner: none (common area, see `data/owners.json`). Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
 ## 2026-12-10
 
+- **Add a Subscription section to the msg91 dev skill** (Done, Claude for Yogesh): "Things that come with a plan: use Subscription" in `quickstart-dummy-msg91`: Subscribe to a plan is the only way to create a Segmento phonebook, an Invisible OTP widget, a Numbers longcode, a Voice DID or extra Hello inboxes, and it charges the wallet, so it needs a yes. Checked by loading the skill through the MCP.
+- **Re-check the Batch 1 bugs on the msg91 dev MCP** (Done, Claude for Yogesh): Email reports endpoints still return zeros, OTP sends fixed, `/api/v5/flows` still an auth error inside a 200, push template XSS still stored. Details in each module's log.
+- **Re-check the connector body-`url` bug** (Done, Claude for Yogesh): still live. A call whose JSON body has a `url` key is sent to that URL with the user's token. Security issue reported (details kept in Slack).
+  - Open: the call flow must always send to the collection's base host and ignore `url` in the body.
+- **Check the "ask before writing" rules in the MSG91 MCPs** (Done, Claude for Yogesh): msg91 dev's write tool has the rule but doesn't say that the user's own request ("send an OTP to ...") is not the yes; the Push Notification dev tool has no rule at all.
+  - Open: product decision on the wording, then update both tool descriptions.
 - **Fix DocStar `POST /pages/{id}/ydoc` leaving the page empty** (Done in code, not deployed, Claude for Swayam): cause is in doc-rtc `updateYDocHandler`. It stores the new doc, then the live-broadcast step loads that same state, clears it and re-applies the identical update, which Yjs ignores, so the empty doc is saved back. Now the broadcast applies a freshly built doc. Checked with a Yjs simulation (old code gives an empty page, new code keeps the text) and `npm run build`. Commit `5e38308` on branch `fix/ydoc-update-empties-page` in doc-rtc, not pushed or deployed yet.
 - **Mark General as a common area** (Done, Claude for Swayam): Swayam clarified General is not a module, so it is never assigned; `data/owners.json` now lists it under `common`, the hub shows "common", and the owner lines in the docs say none by design.
 - **Require crashed APIs in the testing file** (Done, Claude for Swayam): `AGENTS.md` and `memory/save-api-calls-when-testing.md` now say an API that crashes during a test (5xx, empty body, timeout, HTML error page) must be saved as a **CRASHED** entry and listed under a "Crashed APIs" heading at the top of the API-calls file.
