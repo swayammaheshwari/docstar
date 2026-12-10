@@ -10,6 +10,7 @@ Voice API: calls, click-to-call and call masking, IVR flows, call monitoring, bu
 - **Dev API docs (read these first):** https://msg91-voice-dev.docstar.io/llms.txt
 - **Quickstart page:** https://msg91-quickstart.docstar.io/voice
 - **Quickstart collection:** `msg91 quickstart` (`NPEwf_8joJVu`, org MSG91 internal); the `msg91_dev` skill links every page.
+- **Quickstart rules (from the bugs, approved 10 Dec):** [QUICKSTART.md](QUICKSTART.md), also published on the quickstart page above.
 - **Task log:** [TASKS.md](TASKS.md). **About:** [ABOUT.md](ABOUT.md).
 
 ## Testing so far
@@ -20,7 +21,6 @@ Read-only and safe write paths tested on 9 Dec (17 calls and 9 findings kept aft
 
 - Real send, click-to-call, IVR and template create were not run (they place calls or create data): needs a yes.
 - Dev check of the sip-credentials IDOR flagged in the QA canvas.
-- Write the Voice quickstart rules.
 
 ## How to test
 

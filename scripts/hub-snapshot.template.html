@@ -238,7 +238,7 @@ footer{border-top:10px solid var(--ink);color:var(--grey);font-size:13px}
   const mlabel = p => { const [, , svc, ...r] = p.split('/'), b = r.join('/'); return svcName(svc) + ' · ' + (/^\d{4}-\d{2}-\d{2}\.md$/.test(b) ? 'Slack updates' : title(b)); };
   $('#mcp-updates').innerHTML = (D.files.mcpUpdates || []).map(p => li(`<a href="${esc(/\.html$/i.test(p) ? D.liveUrl + p : gh(p))}">${esc(mlabel(p))}</a>`,
     esc(fmt((p.match(/\d{4}-\d{2}-\d{2}/) || [''])[0])))).join('') || li('No MCP updates yet.');
-  $('#mcp-services').innerHTML = (D.files.services || []).length ? 'Services: ' + D.files.services.map(p => { const k = p.split('/')[2], o = ((D.owners || {}).owners) || {}; let w = 'unassigned'; for (const n in o) if ((o[n].services || []).includes(k)) w = n.split(' ')[0]; return `<a href="${esc(gh(p))}">${esc(svcName(k))}</a> (${esc(w)})`; }).join(' · ') : '';
+  $('#mcp-services').innerHTML = (D.files.services || []).length ? 'Services: ' + D.files.services.map(p => { const k = p.split('/')[2], o = ((D.owners || {}).owners) || {}; let w = (((D.owners||{}).common)||[]).includes(k) ? 'common' : 'unassigned'; for (const n in o) if ((o[n].services || []).includes(k)) w = n.split(' ')[0]; return `<a href="${esc(gh(p))}">${esc(svcName(k))}</a> (${esc(w)})`; }).join(' · ') : '';
 
   // ----- Work -----
   const W = D.work;

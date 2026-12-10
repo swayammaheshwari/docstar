@@ -10,6 +10,7 @@ Details to be added: no public page was found for this service. Its MCP server i
 - **Dev API docs (read these first):** https://app.docstar.io/p/llms.txt?collectionId=n0W-XtQgVwi8
 - **Quickstart page:** https://msg91-quickstart.docstar.io/nameplate
 - **Quickstart collection:** `msg91 quickstart` (`NPEwf_8joJVu`, org MSG91 internal); the `msg91_dev` skill links every page.
+- **Quickstart rules (from the bugs, approved 10 Dec):** [QUICKSTART.md](QUICKSTART.md), also published on the quickstart page above.
 - **Task log:** [TASKS.md](TASKS.md). **About:** [ABOUT.md](ABOUT.md).
 
 ## Testing so far
@@ -20,7 +21,6 @@ No test logged.
 
 - Test the flow in the collection description: Meta capabilities, create inbox, query threads, send.
 - Confirm what the service is and fill in `ABOUT.md`.
-- Write the Nameplate quickstart rules (it uses an authkey header, unlike the Bearer-token services).
 
 ## How to test
 

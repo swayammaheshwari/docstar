@@ -11,6 +11,7 @@ WhatsApp Business API: number onboarding, message templates, two-way conversatio
 - **Dev API docs (read these first):** https://app.docstar.io/p/llms.txt?collectionId=LTWP2myFqoZU
 - **Quickstart page:** https://msg91-quickstart.docstar.io/whatsapp
 - **Quickstart collection:** `msg91 quickstart` (`NPEwf_8joJVu`, org MSG91 internal); the `msg91_dev` skill links every page.
+- **Quickstart rules (from the bugs, approved 10 Dec):** [QUICKSTART.md](QUICKSTART.md), also published on the quickstart page above.
 - **Task log:** [TASKS.md](TASKS.md). **About:** [ABOUT.md](ABOUT.md).
 
 ## Testing so far
@@ -20,7 +21,6 @@ QA canvas findings for WhatsApp synced on 9 Dec (batches 3 and 4).
 ## Still to test
 
 - Re-test against the 9 Dec QA findings (batch 3 file hosting and batch 4 WhatsApp).
-- Write the WhatsApp quickstart rules (template sends need a yes).
 
 ## How to test
 

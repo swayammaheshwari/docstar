@@ -9,6 +9,7 @@
 - **Help center:** https://msg91.com/help
 
 ## In this folder
+- `QUICKSTART.md`: the rules for using this service's API through the MSG91 connector, written from the bugs found in tests (also on the quickstart page).
 - `OVERVIEW.md`: what the service is, where its servers and docs are, and what is left to test.
 - `TASKS.md`: task log for this module, newest date first.
 - `2026-12-09-rcs-bug-check.md`: canvas bug check (MSG91 bugs).

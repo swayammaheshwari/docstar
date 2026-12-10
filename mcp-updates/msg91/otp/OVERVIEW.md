@@ -11,6 +11,7 @@ Simplified OTP verification: verify users over SMS, WhatsApp, email and more thr
 - **Dev API docs (read these first):** https://app.docstar.io/p/llms.txt?collectionId=FAqQhWKbHsnC
 - **Quickstart page:** https://msg91-quickstart.docstar.io/otp-widget
 - **Quickstart collection:** `msg91 quickstart` (`NPEwf_8joJVu`, org MSG91 internal); the `msg91_dev` skill links every page.
+- **Quickstart rules (from the bugs, approved 10 Dec):** [QUICKSTART.md](QUICKSTART.md), also published on the quickstart page above.
 - **Task log:** [TASKS.md](TASKS.md). **About:** [ABOUT.md](ABOUT.md).
 
 ## Testing so far
@@ -21,7 +22,6 @@ QA canvas findings for OTP synced on 9 Dec (batch 1).
 
 - Re-test the widget endpoints against the 9 Dec QA findings.
 - The OTP API itself (not the widget) has no docs link or owner: decide where it lives.
-- Write the OTP widget quickstart rules.
 
 ## How to test
 

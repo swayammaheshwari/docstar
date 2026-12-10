@@ -4,12 +4,18 @@ Provider: MSG91. Owner: Rashi. Newest date first. Rules: [memory/log-every-task-
 
 ## 2026-12-10
 
+- **Canvas status for every OneAPI line** (Done, Claude for Rashi): all OneAPI and Batch 5 OneAPI lines marked fixed (for the AI), dependent on MSG91 or not a bug. Files: [canvas re-check](2026-12-10-one-api-canvas-recheck.md)
+- **A123 SMS (OA-LLM-08)** (Done, Claude for Rashi): the 8 Dec 17:30 SMS is in the log and delivered; a new run of `harshad-one-api` to Rashi's number (with her yes) was delivered and she received it. The "never appears in the SMS log" part of line 7 is not a bug. Files: [canvas re-check](2026-12-10-one-api-canvas-recheck.md)
+- **Fresh-chat test of the quickstart** (Done, Rashi): a run of a slug that doesn't exist was stopped by the AI after a 404, with the real flows listed. The `var1` prompt is still to be reported.
+- **Found: run-list `status` filter now works** (Open follow-up, Claude for Rashi): 13 Error runs against 92 in total. Our quickstart and the "List runs of all OneAPI flows" page still say it is ignored. The refused-runs `requestId` filter is still ignored.
+  - Open: fix the quickstart line and the endpoint page.
 - **Re-check: unknown flow slug** (Done, Claude for Rashi): still 200 "queued", then "Invalid Flow" (404) in the refused-runs list about 2 s later. Get a OneAPI flow returns 404 for the same slug at once. Files: [bug check](2026-12-10-one-api-bug-check.md), [API calls](2026-12-10-one-api-api-calls.md)
   - Open: MSG91 to return 404 from the run call (MSG91 bug #1).
 - **Write the Campaign and OneAPI quickstart** (Done, Claude for Rashi): 10 sections, including "check the flow with Get a OneAPI flow before running" (404 or turned off: do not run) and "queued is not sent"; written into page "campaign and oneapi" (`Y3XI8Sngg3sO`) of collection `NPEwf_8joJVu` and published. The first save was blocked by the sokt.io firewall because the text held a SQL example. Files: [API calls](2026-12-10-one-api-api-calls.md)
 - **Bug sheet for MSG91** (Done, Claude for Rashi): "MSG91 OneAPI bugs" sheet with the 12 MSG91 items from the "One API all bugs" message, each with status, what we saw and the fix. Files: [bug check](2026-12-10-one-api-bug-check.md)
   - Open: send the sheet to the MSG91 OneAPI team.
-
+- **Read-only check of the OneAPI run and flow lists** (Done, Claude for Swayam): 3 GET calls, all pass. The `status` filter on the run list now works (docs say it is ignored), the list is not newest first, and Error runs show no reason. Files: [API calls](2026-12-10-one-api-read-round-api-calls.md), [test report](../campaign/2026-12-10-campaign-read-test-report.md)
+  - Open: update the OneAPI docs for the `status` filter and the list order.
 - **Set the owner to Rashi** (Done, Claude for Swayam): assigned on 10 Dec by Swayam. Updated `data/owners.json`, this folder's `ABOUT.md` and `OVERVIEW.md`, the owners table in `mcp-updates/msg91/ABOUT.md` and `AGENTS.md`.
 - **Add the One API overview page** (Done, Claude for Swayam): [OVERVIEW.md](OVERVIEW.md) with the servers, docs links, quickstart page, test status and what is left to test.
 - **Add the OneAPI (in the Campaign and OneAPI) page to the msg91 quickstart collection** (Done, Claude for Swayam): one-line page linking the dev API docs, published in collection `NPEwf_8joJVu` (org 83451). Files: [quickstart collection log](../general/2026-12-10-quickstart-collection.md)

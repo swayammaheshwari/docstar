@@ -484,12 +484,12 @@
     const docsMd = paths.filter(p => /^docs\/.+\.md$/.test(p));
     const apiDocs = paths.filter(p => /^api-docs\/.+\.(ya?ml|json)$/.test(p) && !/layout\.json$|docstar\.json$/.test(p));
     const guides = paths.filter(p => /^(AGENTS|README|docstar)\.md$/.test(p));
-    const linkedin = paths.filter(p => /^linkedin-posts\/.+\.md$/.test(p) && !/LOG\.md$/.test(p)).sort().reverse();
-    const otherMkt = paths.filter(p => /^(producthunt|reddit-posts)\/.+\.md$/.test(p));
+    const linkedin = paths.filter(p => /^marketing\/linkedin-posts\/.+\.md$/.test(p) && !/LOG\.md$/.test(p)).sort().reverse();
+    const otherMkt = paths.filter(p => /^marketing\/(producthunt|reddit-posts)\/.+\.md$/.test(p));
     const reports = paths.filter(p => /^monthly-reports\/.+\.pdf$/i.test(p)).sort().reverse();
     const SVC = { 'one-api': 'One API', shorturl: 'Short URL', rcs: 'RCS', sms: 'SMS', otp: 'OTP', whatsapp: 'WhatsApp', 'push-notification': 'Push notification' };
     const svcName = k => SVC[k] || k.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
-    const svcOwner = k => { const o = window.__owners && window.__owners.owners || {}; for (const n in o) if ((o[n].services || []).includes(k)) return n.split(' ')[0]; return 'unassigned'; };
+    const svcOwner = k => { const o = window.__owners && window.__owners.owners || {}; for (const n in o) if ((o[n].services || []).includes(k)) return n.split(' ')[0]; return ((window.__owners||{}).common||[]).includes(k) ? 'common' : 'unassigned'; };
     const aboutPaths = paths.filter(p => /^mcp-updates\/[^/]+\/[^/]+\/ABOUT\.md$/.test(p)).sort();
     const mcpUpdates = paths.filter(p => /^mcp-updates\/[^/]+\/[^/]+\/.+\.(html|md)$/i.test(p) && !/\/(ABOUT|README)\.md$/i.test(p))
       .sort((a, b) => (dateFromPath(b) || '').localeCompare(dateFromPath(a) || '') || a.localeCompare(b));
@@ -566,7 +566,7 @@
 
     // Marketing
     $('#mkt-list').innerHTML = `
-      <div class="card"><h3>LinkedIn posts ${paths.includes('linkedin-posts/LOG.md') ? `· ${fileLink('linkedin-posts/LOG.md', 'log')}` : ''}</h3>
+      <div class="card"><h3>LinkedIn posts ${paths.includes('marketing/linkedin-posts/LOG.md') ? `· ${fileLink('marketing/linkedin-posts/LOG.md', 'log')}` : ''}</h3>
         <ul class="list">${linkedin.map(p => li(fileLink(p), esc(fmtDate(dateFromPath(p))))).join('') || li('None')}</ul></div>
       <div class="card"><h3>Launches &amp; community</h3>
         <ul class="list">${otherMkt.map(p => li(fileLink(p), `<code>${esc(p.split('/')[0])}</code>`)).join('') || li('None')}</ul></div>`;

@@ -4,6 +4,10 @@ Provider: MSG91. Module: Reports MCP. Owner: Rashi. Newest date first. Rules: [m
 
 ## 2026-12-10
 
+- **Canvas re-check, Batch 3 Reports** (Done, Claude for Rashi): REP-ANL-02, exports, REP-LOG-01/02 and REP-WHK-02 fixed; timezone and WhatsApp "submitted" counts still MSG91's. Files: [re-check](2026-12-10-reports-recheck.md)
+- **Republish the Reports quickstart** (Done, Rashi): the page was emptied by the 11:49 bulk update; Rashi pasted the Reports docs' Quickstart with a docs link and a timezone rule, published 13:09 (checked live).
+  - Open: the rules in [QUICKSTART.md](QUICKSTART.md) are no longer on the live page; decide whether to add them back.
+- **Write the quickstart rules from the bugs** (Done, Claude for Swayam): rules drafted from the tests and the 9 Dec QA canvas, approved by Swayam, saved as [QUICKSTART.md](QUICKSTART.md) and published on the quickstart page. Open: owner to re-test whether each bug is still present and trim rules that are fixed.
 - **Add the Reports overview page** (Done, Claude for Swayam): [OVERVIEW.md](OVERVIEW.md) with the servers, docs links, quickstart page, test status and what is left to test.
 - **Add the Reports page to the msg91 quickstart collection** (Done, Claude for Swayam): one-line page linking the dev API docs, published in collection `NPEwf_8joJVu` (org 83451). Files: [quickstart collection log](../general/2026-12-10-quickstart-collection.md)
 - **Connector security bug write-up** (Done, Claude for Rashi): the connector let the body `url` of Create Webhook replace the request URL and sent the MSG91 token to an outside host. Written up with the call, impact and fix. Files: [security bug](2026-12-09-connector-url-override-security-bug.md)

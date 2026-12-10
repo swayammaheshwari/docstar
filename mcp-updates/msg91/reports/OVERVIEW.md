@@ -11,6 +11,7 @@ Unified analytics for SMS, WhatsApp, email, voice, OTP, RCS, push and short URL 
 - **Dev API docs (read these first):** https://msg91-reports-dev.docstar.io/llms.txt
 - **Quickstart page:** https://msg91-quickstart.docstar.io/reports
 - **Quickstart collection:** `msg91 quickstart` (`NPEwf_8joJVu`, org MSG91 internal); the `msg91_dev` skill links every page.
+- **Quickstart rules (from the bugs, approved 10 Dec):** [QUICKSTART.md](QUICKSTART.md), also published on the quickstart page above.
 - **Task log:** [TASKS.md](TASKS.md). **About:** [ABOUT.md](ABOUT.md).
 
 ## Testing so far
@@ -21,7 +22,6 @@ The `/api/v5/report/*` calls (report logs, analytics: 6 calls, 8 findings) were 
 
 - Test the other report routes (SMS, WhatsApp, email, OTP, RCS, push, short URL).
 - Fix or confirm the country and timezone mismatches from the 9 Dec test.
-- Write the Reports quickstart rules.
 
 ## How to test
 

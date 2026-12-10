@@ -11,6 +11,7 @@ Event-based marketing automation: build campaign flows, launch them and read cam
 - **Dev API docs (read these first):** https://app.docstar.io/p/llms.txt?collectionId=_U1dv6azr_Di
 - **Quickstart page:** https://msg91-quickstart.docstar.io/campaign-and-oneapi
 - **Quickstart collection:** `msg91 quickstart` (`NPEwf_8joJVu`, org MSG91 internal); the `msg91_dev` skill links every page.
+- **Quickstart rules (from the bugs, approved 10 Dec):** [QUICKSTART.md](QUICKSTART.md), also published on the quickstart page above.
 - **Task log:** [TASKS.md](TASKS.md). **About:** [ABOUT.md](ABOUT.md).
 
 ## Testing so far
@@ -21,7 +22,6 @@ QA reported on 9 Dec that the Campaign APIs could not be used; no own test logge
 
 - Find out why the Campaign APIs could not be used (QA, 9 Dec) and re-test.
 - Check a campaign run's result with its `request_id`: runs answer 200 "queued" even when nothing is sent.
-- Write the Campaign quickstart rules.
 
 ## How to test
 

@@ -25,6 +25,7 @@
     "Swayam Maheshwari": {
       "slack": "U08794ZMV7E",
       "services": [
+        "hello",
         "voice",
         "user",
         "sms",
@@ -34,12 +35,12 @@
       ]
     }
   },
-  "unassigned": [
-    "hello",
+  "unassigned": [],
+  "unassigned_notes": {},
+  "common": [
     "general"
   ],
-  "unassigned_notes": {
-    "hello": "No owner or MCP test yet.",
-    "general": "Core msg91_dev and msg91_internal servers; no owner."
+  "common_notes": {
+    "general": "Common area, not a service: cross-service updates, core msg91_dev and msg91_internal servers. It is never assigned to one person."
   }
 }

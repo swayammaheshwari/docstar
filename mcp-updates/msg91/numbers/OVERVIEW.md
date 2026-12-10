@@ -11,18 +11,19 @@ Virtual numbers and long codes: receive and reply to SMS, missed-call services, 
 - **Dev API docs (read these first):** https://app.docstar.io/p/llms.txt?collectionId=6WdEzKH_x2Bx
 - **Quickstart page:** https://msg91-quickstart.docstar.io/numbers
 - **Quickstart collection:** `msg91 quickstart` (`NPEwf_8joJVu`, org MSG91 internal); the `msg91_dev` skill links every page.
+- **Quickstart rules (from the bugs, approved 10 Dec):** [QUICKSTART.md](QUICKSTART.md), also published on the quickstart page above.
 - **Task log:** [TASKS.md](TASKS.md). **About:** [ABOUT.md](ABOUT.md).
 
 ## Testing so far
 
-Not tested by us yet. QA canvas (9 Dec, batch 2) found 1 medium and 1 low failure plus observations.
+Read endpoints tested on 10 Dec (12 calls, 6 findings): [test report](2026-12-10-numbers-read-test.md), [API calls](2026-12-10-numbers-read-api-calls.md). Write endpoints (integrate, update, delete callbacks) not run yet. QA canvas (9 Dec, batch 2) found 1 medium and 1 low failure plus observations.
 
 ## Still to test
 
 - Re-test the QA findings: setting HELLO inbound without a balance check (NUM-UPD-13), a keyword added with a reused webhook URL (NUM-LLM-03), unmasked callback headers, a callback deleted without confirmation (NUM-DEL-01), the rename response with an empty callbacks list, and the search total mismatch (2 vs 3).
-- Test the list, search, integration, callback and keyword endpoints and save the calls.
+- Write tests: integrate a number, update an integration (name, inbound setting, keywords), delete callbacks. Each needs a yes.
+- Verify dial plan pricing with a real plan or subscription id.
 - Note the gap: no release of integrated numbers.
-- Write the Numbers quickstart rules.
 
 ## How to test
 

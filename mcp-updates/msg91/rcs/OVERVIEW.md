@@ -11,6 +11,7 @@ RCS Business Messaging: branded, rich-media and interactive messages delivered i
 - **Dev API docs (read these first):** https://app.docstar.io/p/llms.txt?collectionId=AmfKlOsEZ0A7
 - **Quickstart page:** https://msg91-quickstart.docstar.io/rcs
 - **Quickstart collection:** `msg91 quickstart` (`NPEwf_8joJVu`, org MSG91 internal); the `msg91_dev` skill links every page.
+- **Quickstart rules (from the bugs, approved 10 Dec):** [QUICKSTART.md](QUICKSTART.md), also published on the quickstart page above.
 - **Task log:** [TASKS.md](TASKS.md). **About:** [ABOUT.md](ABOUT.md).
 
 ## Testing so far
@@ -20,7 +21,6 @@ QA canvas findings for RCS synced on 9 Dec (batch 2).
 ## Still to test
 
 - Re-test the RCS dev endpoints against the 9 Dec QA findings.
-- Write the RCS quickstart rules (base URL, auth, what needs a yes); the page is one line today.
 
 ## How to test
 
