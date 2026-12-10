@@ -98,6 +98,6 @@ Owners: `data/owners.json` says who owns each service (Rashi: Reports, Segmento,
 
 Scheduled Claude tasks keep this repo in step with Slack:
 - **Every hour** (`msg91-mcp-slack-sync`): read new messages in #msg91-mcp-update since `data/slack-mcp-state.json` `lastTs` and append entries to `mcp-updates/msg91/<service>/YYYY-MM-DD.md`. Never commits or pushes. No secret values, ever.
-- **6:30 PM Mon–Sat** (`docstar-daily-work-update`): remind the team in #docstar-internal to add their work update to this repo with Claude; commit and push the day's MCP updates and post a testing summary in #msg91-mcp-update; ask Swayam what he did, write `work-updates/swayam-maheshwari/<date>.md` and push it.
+- **6:30 PM Mon–Sat** (`docstar-daily-work-update`): remind the team in #docstar-internal to add their work update to this repo with Claude; commit and push the day's MCP updates and post a testing summary in #msg91-mcp-update; write Swayam's update automatically (no questions asked), write `work-updates/swayam-maheshwari/<date>.md` and push it.
 
 The entry format, routing rules and skip rules are in the skill.
