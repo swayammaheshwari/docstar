@@ -4,6 +4,7 @@ Provider: MSG91. Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log
 
 ## 2026-12-10
 
+- **Post the owners list in Slack #docstar-internal** (Done, Claude for Swayam): who owns which MSG91 module (Rashi 5, Yogesh 6, Swayam 6, Hello and General unassigned), from `data/owners.json`, with a pointer to the pending-works folder and a request that owners re-test the bugs behind their quickstart rules.
 - **Rebuild the hub snapshot** (Done, Claude for Swayam): ran `scripts/build_hub_snapshot.py` after the restructure; `snapshot/index.html` now reads LinkedIn posts from `marketing/` (15 post and log paths embedded, script passes `node --check`). Republished to the Claude artifact "DocStar for Developers" the same day (new version `1796884510-3a08`).
 - **Review and push Swayam's restructure** (Done, Claude for Swayam): `pending/` moved to `pending-works/msg91/`, and `linkedin-posts/`, `producthunt/` and `reddit-posts/` moved under `marketing/` (pure renames). Fixed the paths that still pointed at the old folders: the hub `index.html`, `scripts/build_hub_snapshot.py`, the `docstar-repo` skill, the pending-works links and the MSG91 `ABOUT.md`.
   - The daily LinkedIn publish task was deleted by Swayam on 10 Dec, so there is nothing to update for it.
