@@ -42,7 +42,7 @@ None.
 ## Fresh-chat test of the quickstart (Rashi)
 
 - Prompt: "Run the OneAPI flow testing-hedwig-wrong-slug to `<phone>` with var1 = Test". The AI looked the flow up, got 404, did not run, listed the real flows and asked before running another. **Pass.**
-- Prompt 2 (ask for `var1` before running `harshad-one-api`): not yet reported.
+- Prompt 2 (run `harshad-one-api`): in another chat the AI checked the flow, asked for `var1` (Rashi gave RASHI) and confirmed the run in the logs. **Pass.** Calls: [read-round and send-round calls](2026-12-10-one-api-read-round-api-calls.md).
 
 ## Calls
 
