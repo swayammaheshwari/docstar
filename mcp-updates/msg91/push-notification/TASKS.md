@@ -4,6 +4,10 @@ Provider: MSG91. Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log
 
 ## 2026-12-10
 
+- **Confirm push logs/analytics/export belong to Reports, add cross-link** (Done, Claude for Yogesh): verified the Push service has no export/widget route (both 404 correctly), and that push analytics, logs, search-logs and export work through the Reports dev MCP (`mybPlJ2kvWd4`). Decided not to duplicate them into the Push collection (they're Reports endpoints, same for every channel); added a cross-link section to [OVERVIEW.md](OVERVIEW.md) and a rule to [QUICKSTART.md](QUICKSTART.md). Files: [API calls](2026-12-10-push-reports-via-reports-mcp-api-calls.md)
+  - Open: Reports **prod** collection (`yalX2a_-KQZ5`) is empty, so prod MCP users can't reach push logs/analytics/export - Reports-repo sync task (owner: Rashi).
+  - Open: push logs recency error wording ("Duration exceeds, allowed limit is 100 days") is misleading - the cap is on how far back the start date may be, not the span. Reports bug, not push.
+  - Not run: Create Push Notification Export (emails a link); held for an explicit yes.
 - **Reproduce the push template XSS triage (template 1179)** (Done, Claude for Yogesh): confirmed Popup accepts and stores raw `<script>`/`onerror` HTML unescaped; found Custom has the same gap (new, not in the 9 Dec note); Message correctly rejects it with a 400. Files: [bug report](2026-12-10-push-notification-xss-bug.md), [API calls](2026-12-10-push-notification-xss-api-calls.md)
   - Open: no bug channel for push-notification in `data/service-channels.json` yet, so not posted to Slack. Owner (Yogesh) to forward to the backend team and add a channel.
   - Open: test templates 1179, 1205, 1206 left in test.msg91.com as evidence (no delete-template endpoint); clean up once fixed.
