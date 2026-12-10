@@ -4,7 +4,7 @@ Folders, file uploads and public file URLs, for hosting the files other services
 
 ## At a glance
 
-- **Owner:** unassigned.
+- **Owner:** Yogesh.
 - **MCP servers:**
   - `msg91_file_hosting_dev` (dev): https://mcp.docstar.io/connector/msg91_file_hosting_dev
 - **Dev API docs (read these first):** https://app.docstar.io/p/llms.txt?collectionId=b2K7-bn_CZK4
@@ -18,7 +18,6 @@ Not tested by us. QA flagged File Hosting as a main issue on 9 Dec (batch 3).
 
 ## Still to test
 
-- Assign an owner.
 - Test folders, uploads and public file URLs.
 - Write the File Hosting quickstart rules.
 

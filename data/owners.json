@@ -7,7 +7,8 @@
         "reports",
         "segmento",
         "campaign",
-        "rcs"
+        "rcs",
+        "one-api"
       ]
     },
     "Yogesh": {
@@ -17,7 +18,8 @@
         "whatsapp",
         "otp",
         "push-notification",
-        "shorturl"
+        "shorturl",
+        "file-hosting"
       ]
     },
     "Swayam Maheshwari": {
@@ -27,20 +29,17 @@
         "user",
         "sms",
         "numbers",
-        "subscription"
+        "subscription",
+        "nameplate"
       ]
     }
   },
   "unassigned": [
     "hello",
-    "one-api",
-    "nameplate",
     "general"
   ],
   "unassigned_notes": {
-    "one-api": "Rashi tested One API on 7 Dec but it is not in her list.",
     "hello": "No owner or MCP test yet.",
-    "nameplate": "No owner; dev MCP only.",
-    "general": "Core msg91_dev and msg91_internal servers; no owner. File Hosting has no MCP tool or folder yet (batch 3 of the 9 Dec bug canvas)."
+    "general": "Core msg91_dev and msg91_internal servers; no owner."
   }
 }

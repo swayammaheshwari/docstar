@@ -81,7 +81,7 @@ Claude artifacts can't make network calls, so the artifact version of the hub is
 
 ## MSG91 MCP updates (`mcp-updates/msg91/<service>/`)
 
-MSG91 is the parent and each service has its own folder (`hello`, `sms`, `voice`, `whatsapp`, `email`, `rcs`, `otp`, `campaign`, `segmento`, `numbers`, `push-notification`, `shorturl`, `reports`, `subscription`, `user`, `nameplate`, `one-api`, `general`). Every folder has an `ABOUT.md` (what the service is, in a few lines, from https://msg91.com/ and https://msg91.com/help). Inside a folder:
+MSG91 is the parent and each service has its own folder (`hello`, `sms`, `voice`, `whatsapp`, `email`, `rcs`, `otp`, `campaign`, `segmento`, `numbers`, `push-notification`, `shorturl`, `reports`, `subscription`, `user`, `nameplate`, `one-api`, `file-hosting`, `general`). Every folder has an `ABOUT.md` (what the service is, in a few lines, from https://msg91.com/ and https://msg91.com/help). Inside a folder:
 - `YYYY-MM-DD.md`: the day's test updates from Slack #msg91-mcp-update, written by the hourly sync.
 - `YYYY-MM-DD-<name>.html` or `.md`: hand-written update pages.
 - `TASKS.md`: the module's task log (what was done, by date, with links). Update it whenever a task is done.
@@ -92,7 +92,7 @@ Task log (compulsory): this repo is memory and logs. **Whenever any task is done
 
 Bug channels: `data/service-channels.json` maps a service to the Slack channel its bugs go to (voice: #voice-dev, `C0BGKLKKA8H`). When asked to send a bug for a service, post to that channel, and save a new channel there when the user gives one.
 
-Owners: `data/owners.json` says who owns each service (Rashi: Reports, Segmento, Campaign, RCS. Yogesh: Email, WhatsApp, OTP widget, Push notification, Short URL. Swayam: Voice, User, SMS dashboard, Numbers, Subscription). Hello, One API, Nameplate and General have no owner yet. Keep `owners.json`, each `ABOUT.md` Owner line and the owners table in `mcp-updates/msg91/ABOUT.md` in step, and name the owner when a bug report is filed for a service.
+Owners: `data/owners.json` says who owns each service (Rashi: Reports, Segmento, Campaign, RCS, One API. Yogesh: Email, WhatsApp, OTP widget, Push notification, Short URL, File Hosting. Swayam: Voice, User, SMS dashboard, Numbers, Subscription, Nameplate). Hello and General have no owner yet. Keep `owners.json`, each `ABOUT.md` Owner line and the owners table in `mcp-updates/msg91/ABOUT.md` in step, and name the owner when a bug report is filed for a service.
 
 ## Slack sync and daily schedule (IST)
 

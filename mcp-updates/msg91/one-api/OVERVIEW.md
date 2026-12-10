@@ -4,7 +4,7 @@ Dynamic multi-channel messaging: switch channels, update templates and set fallb
 
 ## At a glance
 
-- **Owner:** unassigned.
+- **Owner:** Rashi.
 - **MCP servers:**
   - `no own server: the OneAPI module of msg91_campaign_testing` (dev)
 - **Dev API docs (read these first):** https://app.docstar.io/p/llms.txt?collectionId=_U1dv6azr_Di
@@ -18,7 +18,6 @@ Rashi tested One API on 7 Dec (not in her list); no test logged in this repo.
 
 ## Still to test
 
-- Assign an owner.
 - Test the OneAPI module, including "Check the result of a OneAPI run".
 - Decide whether OneAPI gets its own quickstart page (today it shares the Campaign one).
 

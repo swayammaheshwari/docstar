@@ -4,7 +4,7 @@ Details to be added: no public page was found for this service. Its MCP server i
 
 ## At a glance
 
-- **Owner:** unassigned.
+- **Owner:** Swayam Maheshwari.
 - **MCP servers:**
   - `nameplate_api_msg91_proxy_authkey (msg91_nameplate_dev)` (dev)
 - **Dev API docs (read these first):** https://app.docstar.io/p/llms.txt?collectionId=n0W-XtQgVwi8
@@ -18,7 +18,6 @@ No test logged.
 
 ## Still to test
 
-- Assign an owner.
 - Test the flow in the collection description: Meta capabilities, create inbox, query threads, send.
 - Confirm what the service is and fill in `ABOUT.md`.
 - Write the Nameplate quickstart rules (it uses an authkey header, unlike the Bearer-token services).

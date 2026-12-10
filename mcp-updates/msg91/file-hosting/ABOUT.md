@@ -3,7 +3,7 @@
 **MSG91 service.** Folders, file uploads and public file URLs, for hosting the files other services send (media for WhatsApp, voice files and so on).
 
 ## About
-- **Owner:** unassigned.
+- **Owner:** Yogesh.
 - **MCP servers:** `msg91_file_hosting_dev` (dev) at `https://mcp.docstar.io/connector/<slug>`.
 - **Help center:** https://msg91.com/help
 - No product page on msg91.com. This folder follows the MCP module of the same name.

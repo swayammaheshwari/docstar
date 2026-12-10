@@ -13,7 +13,7 @@ This folder tracks those MCP servers and their test updates, with **one subfolde
 | Folder | Owner | What it is | MCP servers |
 | --- | --- | --- | --- |
 | [Hello](hello/ABOUT.md) | unassigned | Customer support and contact-center software: a multichannel inbox for tickets and chat, chatbots (including a voice bot), a knowledge base, and inbox, agent and team settings. | - |
-| [One API](one-api/ABOUT.md) | unassigned | Dynamic multi-channel messaging: switch channels, update templates and set fallback logic from the dashboard in real time, without code changes or redeploying. | - |
+| [One API](one-api/ABOUT.md) | Rashi | Dynamic multi-channel messaging: switch channels, update templates and set fallback logic from the dashboard in real time, without code changes or redeploying. | - |
 | [Campaign](campaign/ABOUT.md) | Rashi | Event-based marketing automation: build campaign flows, launch them and read campaign reports. | `msg91_campaign` (prod), `msg91_campaign_testing` (testing) |
 | [Segmento](segmento/ABOUT.md) | Rashi | Customer segmentation: filter the phonebook by demographics, behaviour and events to target campaigns. | `msg91_segmento` (prod), `msg91_segmento_testing` (testing) |
 | [OTP](otp/ABOUT.md) | Yogesh | Simplified OTP verification: verify users over SMS, WhatsApp, email and more through an OTP widget, with OTP templates and invisible OTP. | `msg91_otp_widget` (prod), `msg91_otp_widget_dev` (dev) |
@@ -28,8 +28,8 @@ This folder tracks those MCP servers and their test updates, with **one subfolde
 | [Reports](reports/ABOUT.md) | Rashi | Unified analytics for SMS, WhatsApp, email, voice, OTP, RCS, push and short URL performance in one dashboard. | `msg91_reports` (prod), `msg91_reports_dev` (dev) |
 | [Subscription](subscription/ABOUT.md) | Swayam | The account's plans, credits and payments: plan purchase, auto-renewal, auto-recharge and payment logs, as exercised in the 7 Dec MCP test. | `msg91_subscription_dev` (dev) |
 | [User](user/ABOUT.md) | Swayam | Account, company and user settings, including IP security and login tokens, as exercised in the 7 Dec MCP test. | `msg91_user_dev` (dev) |
-| [Nameplate](nameplate/ABOUT.md) | unassigned | Details to be added: no public page was found for this service. | `msg91_nameplate_dev` (dev) |
-| [File Hosting](file-hosting/ABOUT.md) | unassigned | Folders, file uploads and public file URLs, for hosting the files other services send. | `msg91_file_hosting_dev` (dev) |
+| [Nameplate](nameplate/ABOUT.md) | Swayam | Details to be added: no public page was found for this service. | `msg91_nameplate_dev` (dev) |
+| [File Hosting](file-hosting/ABOUT.md) | Yogesh | Folders, file uploads and public file URLs, for hosting the files other services send. | `msg91_file_hosting_dev` (dev) |
 | [General](general/ABOUT.md) | unassigned | Updates that cover several services at once, plus the core `msg91_dev` server and the MSG91 Dashboard APIs server (`msg91_internal`). | `msg91_internal` (prod), `msg91_dev` (dev) |
 
 ## Owners
@@ -38,11 +38,11 @@ Source: [`data/owners.json`](../../data/owners.json).
 
 | Owner | Services |
 | --- | --- |
-| Rashi | Reports, Segmento, Campaign, RCS |
-| Yogesh | Email, WhatsApp, OTP widget, Push notification, Short URL |
-| Swayam | Voice, User, SMS dashboard, Numbers, Subscription |
+| Rashi | Reports, Segmento, Campaign, RCS, One API |
+| Yogesh | Email, WhatsApp, OTP widget, Push notification, Short URL, File Hosting |
+| Swayam | Voice, User, SMS dashboard, Numbers, Subscription, Nameplate |
 
-**Not assigned yet:** Hello, One API, Nameplate and General (core `msg91_dev` and `msg91_internal`). Rashi tested One API on 7 Dec but it is not in her list. File Hosting now has a folder (10 Dec) but no owner. The SMS API itself and the OTP API (as opposed to the SMS dashboard and OTP widget) have no named owner.
+**Not assigned yet:** Hello and General (core `msg91_dev` and `msg91_internal`). One API, File Hosting and Nameplate were assigned on 10 Dec (Rashi, Yogesh, Swayam). The SMS API itself and the OTP API (as opposed to the SMS dashboard and OTP widget) have no named owner.
 
 ## Adding to this folder
 
