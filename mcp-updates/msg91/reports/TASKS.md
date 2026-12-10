@@ -4,4 +4,13 @@ Provider: MSG91. Module: Reports MCP. Owner: Rashi. Newest date first. Rules: [m
 
 ## 2026-12-10
 
+- **Connector security bug write-up** (Done, Claude for Rashi): the connector let the body `url` of Create Webhook replace the request URL and sent the MSG91 token to an outside host. Written up with the call, impact and fix. Files: [security bug](2026-12-09-connector-url-override-security-bug.md)
+  - Open: revoke the test.msg91.com token, report in #docstar-internal and to the connector team, warn #msg91-mcp-update, fix in the connector.
 - **Voice report routes: move findings from Voice** (Done, Claude for Swayam): the `/api/v5/report/*` calls (report logs, analytics: 6 calls, 8 findings) moved out of the Voice report into the Reports folder. Files: [test report](2026-12-09-voice-report-endpoints-test.md), [API calls](2026-12-09-voice-report-endpoints-test-api-calls.md)
+
+## 2026-12-09
+
+- **Reports Quickstart fixes** (Done, Rashi with Claude): Reports dev Quickstart updated and published: start/end date required and companyId from the token; webhooks and SFTP; failures via analytics grouped by error; exports by email with status checks; logs need a fields list and counts come from `metadata.total`. Our bugs #1 to #4 re-tested and fixed.
+  - Open: #5 and #6 fresh-chat re-test.
+- **Verify MSG91 Reports bugs** (Done, Claude for Rashi): confirmed timezone (deliveryTime in UTC), WhatsApp submitted larger than total, `hideMobiles` masking wrong, metadata exposes internal table names, List Webhooks returns header values unmasked. The 7 Dec all-500s are fixed; email zeros not reproduced.
+- **Connector security bug found** (Blocked, Claude for Rashi): see the 10 Dec entry. Files: [security bug](2026-12-09-connector-url-override-security-bug.md)
