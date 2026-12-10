@@ -37,3 +37,8 @@ All links are `https://app.docstar.io/p/llms.txt?collectionId=<id>` unless a ful
 ## Notes
 - Not added: Hello, OTP and Subaccount (the quickstart gives no docs link for them); File Hosting has no module folder in this repo, so it is logged here only.
 - Problem seen in the DocStar MCP: `create_page` timed out once with "connector's server isn't responding" and the page was not created. Not reported in Slack yet.
+
+## Part 2: link the quickstart from the msg91_dev skill
+- `GET /orgs/83451/collections/Pfd0Jo-OuiWj/mcp/skill`: read the current skill (`quickstart-dummy-msg91`, customized).
+- `GET https://msg91-quickstart.docstar.io/segmento` and `/llms.txt`: confirmed the published quickstart site serves the pages and the index.
+- `PUT /orgs/83451/collections/Pfd0Jo-OuiWj/mcp/skill`, body `{ content }`: added a "Quickstart for each product" section after "Dev APIs by product" (table of 16 `https://msg91-quickstart.docstar.io/<page>` links, the `/llms.txt` index, and the instruction to read a product's quickstart before calling its endpoints). Nothing else in the skill changed. Result: 200, `customized: true`.
