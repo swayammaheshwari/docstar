@@ -1,6 +1,6 @@
 # Pending: Hello
 
-Owner: unassigned. Folder: [hello](../hello/OVERVIEW.md). Updated 2026-12-10.
+Owner: unassigned. Folder: [hello](../../../mcp-updates/msg91/hello/OVERVIEW.md). Updated 2026-12-10.
 
 Remaining work for this service. Tick an item and move it to the module's `TASKS.md` as a Done bullet when it is finished.
 

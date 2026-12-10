@@ -1,6 +1,6 @@
 # Pending: Segmento
 
-Owner: Rashi. Folder: [segmento](../segmento/OVERVIEW.md). Updated 2026-12-10.
+Owner: Rashi. Folder: [segmento](../../../mcp-updates/msg91/segmento/OVERVIEW.md). Updated 2026-12-10.
 
 Remaining work for this service. Tick an item and move it to the module's `TASKS.md` as a Done bullet when it is finished.
 

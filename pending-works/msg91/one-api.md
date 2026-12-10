@@ -1,6 +1,6 @@
 # Pending: One API
 
-Owner: Rashi. Folder: [one-api](../one-api/OVERVIEW.md). Updated 2026-12-10.
+Owner: Rashi. Folder: [one-api](../../../mcp-updates/msg91/one-api/OVERVIEW.md). Updated 2026-12-10.
 
 Remaining work for this service. Tick an item and move it to the module's `TASKS.md` as a Done bullet when it is finished.
 

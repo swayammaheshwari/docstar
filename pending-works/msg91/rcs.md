@@ -1,6 +1,6 @@
 # Pending: RCS
 
-Owner: Rashi. Folder: [rcs](../rcs/OVERVIEW.md). Updated 2026-12-10.
+Owner: Rashi. Folder: [rcs](../../../mcp-updates/msg91/rcs/OVERVIEW.md). Updated 2026-12-10.
 
 Remaining work for this service. Tick an item and move it to the module's `TASKS.md` as a Done bullet when it is finished.
 

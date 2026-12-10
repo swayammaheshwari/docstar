@@ -1,6 +1,6 @@
-# Pending: Push notification
+# Pending: Short URL
 
-Owner: Yogesh. Folder: [push-notification](../push-notification/OVERVIEW.md). Updated 2026-12-10.
+Owner: Yogesh. Folder: [shorturl](../../../mcp-updates/msg91/shorturl/OVERVIEW.md). Updated 2026-12-10.
 
 Remaining work for this service. Tick an item and move it to the module's `TASKS.md` as a Done bullet when it is finished.
 

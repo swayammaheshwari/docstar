@@ -34,7 +34,8 @@ Read `memory/README.md` at the start of every task; its files are standing rules
 | `work-updates/<person>/YYYY-MM-DD.md` | Daily work updates, one file per person per day | Each person with Claude, 6:30 PM task |
 | `requirements/*.md` | Bugs and gaps written up as requirements | Agents when a gap is found |
 | `docs/`, `api-docs/` | Markdown pages and OpenAPI specs synced to DocStar | See `docstar.md` |
-| `linkedin-posts/`, `producthunt/`, `reddit-posts/` | Marketing drafts and published posts | Marketing tasks |
+| `marketing/linkedin-posts/`, `marketing/producthunt/`, `marketing/reddit-posts/` | Marketing drafts and published posts | Marketing tasks |
+| `pending-works/<provider>/` | One file per service with the work still open (for example `pending-works/msg91/sms.md`). Tick items and log them in the module's `TASKS.md` when done | Planning, finishing a task |
 | `monthly-reports/DocStar-<Month>-<Year>-Work.pdf` | Monthly work report | Monthly |
 | `scripts/` | `build_hub_snapshot.py` and the snapshot template | Rarely edited |
 | `snapshot/index.html` | Self-contained hub snapshot (generated) | `build_hub_snapshot.py` only |
