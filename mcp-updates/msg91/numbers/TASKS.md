@@ -2,6 +2,10 @@
 
 Provider: MSG91. Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
+## 2026-12-11
+
+- **Add the 11 Dec canvas gaps to the pending list** (Done, Claude for Swayam): reviewed #msg91-mcp-update and the QA canvas; three Numbers items from "Issues faced" (hard to find, assigning incoming calls, webhooks and events) are now in [numbers.md](../../../planning/pending-works/msg91/numbers.md). Nothing else new for Numbers.
+
 ## 2026-12-10
 
 - **Republish the numbers quickstart page** (Done, Claude for Swayam): the published page body was empty (the earlier `ydoc` write never persisted). Wrote rules from QUICKSTART.md with `PUT /orgs/83451/pages/c-Li12P_qPUl` and published with `PATCH .../state` (live at https://msg91-quickstart.docstar.io/numbers).

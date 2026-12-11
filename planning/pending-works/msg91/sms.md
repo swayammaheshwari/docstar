@@ -14,3 +14,4 @@ Remaining work for this service. Tick an item and move it to the module's `TASKS
 - [x] Document the other ~59 endpoints from tests.
 - [x] Save the SMS bug channel in `mcp-updates/data/service-channels.json` and post the bugs once Lalit Patidar answers (no dedicated channel exists; #msg91-sms-workupdate is the fallback).
 - [x] Fix the code-level bugs from the [bug index](../../../mcp-updates/msg91/sms/2026-12-09-sms-bugs-index.md) (routes, 500s, auth gate): API and backend teams.
+- [ ] Reopened 11 Dec: the canvas "Issues faced - SMS" list is still open and was not covered by the 25 dashboard endpoints added on 11 Dec (only `getSenderIds` of it was). Check each against the SMS collection: archived templates (and searching an archived name returns "does not exist"), CSV upload and bulk send, fallback template, duplicate template, export template, template count (MCP says 84, actual 182), manual send without a template, SMS stuck in pending, add a sender id.
