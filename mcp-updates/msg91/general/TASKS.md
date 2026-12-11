@@ -4,6 +4,9 @@ Provider: MSG91. Owner: none (common area, see `data/owners.json`). Newest date 
 
 ## 2026-12-11
 
+- **Replace the quickstart collection with each collection's own Overview page, and delete it** (Done, Claude for Swayam): the 16 "Overview and quickstart" pages no longer link to `msg91-quickstart.docstar.io`; their API index link is now the collection's subdomain `https://<slug>.docstar.io/llms.txt` (not `app.docstar.io/p/llms.txt?collectionId=...`), republished. The `quickstart-msg91-dev` skill of `Pfd0Jo-OuiWj` now lists the subdomain llms.txt links and has an "Overview and quickstart for each product" section in place of the quickstart-site table. Then the `msg91 quickstart` collection (`NPEwf_8joJVu`) was soft-deleted (restorable about 3 months).
+  - Old `QUICKSTART.md` files and notes in this repo still mention the quickstart site; they are history.
+  - Used `PUT /pages/{id}` with `contents` again (ydoc write still leaves pages empty).
 - **Add an "Overview and quickstart" page to every dev collection and point the description at it** (Done, Claude for Swayam): 16 collections of org 83451 (sms dashboard, whatsapp, numbers, short url, user, voice, subscription, file hosting, nameplate, email, otp widget, push notification, rcs, campaign testing, reports dev, segmento testing) each got a published top-level page `overview-and-quickstart` (what the collection covers, links to the quickstart page, llms.txt and MCP URL, the rules from the quickstart page, a checklist), and their description now ends with "Read the Overview and quickstart page before starting." (voice dev and reports dev had no description, so they got a short one). Checked each public `/overview-and-quickstart.md` has content.
   - Left out on purpose: the prod collections, "Msg91 dev" (`Pfd0Jo-OuiWj`) and the quickstart collection itself.
   - User and file hosting pages carry only the general rules, since those services are not tested yet.
