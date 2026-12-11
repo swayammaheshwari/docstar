@@ -4,6 +4,7 @@ Provider: MSG91. Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log
 
 ## 2026-12-11
 
+- **Publish the dial plan rule** (Done, Claude for Swayam): added to the live Numbers "Overview and quickstart" page (jhUIHBo2m66G, published version 4): https://msg91-numbers-dev.docstar.io/overview-and-quickstart
 - **Verify dial plan pricing and close the Numbers list** (Done, Claude for Swayam): `client-panel-dialplan` passes with `subscription_id` 24369 (dial plan 257, pricing 4.7654) and with `dial_plan_id=257`; 404 for a plan without a dial plan; two small findings (different success and error shapes, no unit on `pricing`). [Report](2026-12-11-numbers-dialplan-test.md). Added a dial plan rule to [QUICKSTART.md](QUICKSTART.md); the published page is not updated yet. Lalit's reply (10 Dec): no AI-sent messages, so the report stays in the repo.
 - **Check the canvas Numbers gaps** (Done, Claude for Swayam): Numbers is missing from the connector's docs list; call routing is a Voice endpoint; callbacks readable, no events list. Reported in [the SMS check](../sms/2026-12-11-canvas-gaps-check.md).
 - **Add the 11 Dec canvas gaps to the pending list** (Done, Claude for Swayam): reviewed #msg91-mcp-update and the QA canvas; three Numbers items from "Issues faced" (hard to find, assigning incoming calls, webhooks and events) are now in [numbers.md](../../../planning/pending-works/msg91/numbers.md). Nothing else new for Numbers.
