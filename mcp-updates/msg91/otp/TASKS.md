@@ -2,6 +2,11 @@
 
 Provider: MSG91. Owner: Yogesh. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
+## 2026-12-11
+
+- **Test token create and list for Segmento** (Done, Claude for Rashi): `getAllTokens` listed 91 tokens; `generateNewToken` created token 834 "TestingHedwig" (enabled). There is no delete endpoint, only disable via `updateToken`. Files: [API calls](2026-12-11-otp-tokens-api-calls.md), [Segmento report](../segmento/2026-12-11-segmento-endpoint-gaps-test-report.md)
+  - Open: disable token 834 when it is no longer needed.
+
 ## 2026-12-10
 
 - **Re-test "OTP sends not processed" (P1)** (Done, Claude for Yogesh): sent a widget OTP and a template OTP through the msg91 dev MCP. The widget's SMS step failed with "Template not found" on the default template and was delivered once the step used its own template, so the earlier non-delivery was the default template.
