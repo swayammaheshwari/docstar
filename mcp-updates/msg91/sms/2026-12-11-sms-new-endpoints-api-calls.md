@@ -87,6 +87,20 @@ Request (body taken from the dashboard's "Add client" form, `clients.component.t
 Response: connector error "refused the request as unauthorized (401)". No account was created.
 Verdict: fail (401), same as the reseller GETs: this account is not a reseller or lacks permission.
 
+## Block-number calls (SMS-BLK-02, confirmed by the user before sending)
+
+`POST https://test.msg91.com/api/v5/sms/addBlockedNumbers`, headers `Authorization: Bearer <token>`, `content-type: application/json`. Body field names taken from the dashboard code (`IAddBlacklistNumbersRequest`).
+
+### 15. Body `{countryCode, mobileNums}`
+Request: `{ "countryCode": 91, "mobileNums": "<phone>" }`
+Response 200: `{"data":[],"status":"error","hasError":true,"errors":"Reason Missing or length should be less than 50"}`
+Verdict: field names accepted (no more "Mobile Numbers Missing"); `reason` is required. Nothing blocked.
+
+### 16. Body plus `reason`
+Request: `{ "countryCode": 91, "mobileNums": "<phone>", "reason": "docstar api test" }`
+Response 200: `{"data":[],"status":"error","hasError":true,"errors":"Type Missing/Invalid"}`
+Verdict: `type` is required too; its allowed values are not in the dashboard code or the docs. Nothing blocked. Delete (`deleteBlockedNumbers`) was not run because nothing was blocked.
+
 ## Not run
 The other 12 POST endpoints: addClientByReseller, updateUserAccountStatus, enableDisableDoubleDecode, enableDisableIP, insertIp, addBalanceToClient, resellerMobileNoChange, changeDemoStatus, updateUserRole, changeUserPassword, updatePricing, editUserProfile. Reasons: they all act on an existing client `userId` (this account has no clients), they change reseller accounts (balance, password, pricing, status, mobile number, IP security), the collection has no request bodies for them yet (they were added without), and the three reseller GETs above already answer 401. Waiting for the user's yes and a body for each.
 
