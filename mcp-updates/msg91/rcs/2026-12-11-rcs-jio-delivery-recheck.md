@@ -27,3 +27,5 @@ No new sends on either agent since 10 Dec. The only send today was a `Promo_prom
 ## Next step
 
 A fresh text send on each of the two agents, then a log read, to get a current result. Waiting for approval (sends a real RCS message).
+
+**Done at 16:50 IST:** the fresh sends reproduced the bug on both agents. See [2026-12-11-rcs-jio-delivery-retest.md](2026-12-11-rcs-jio-delivery-retest.md).

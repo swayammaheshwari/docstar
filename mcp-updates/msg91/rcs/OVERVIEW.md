@@ -18,6 +18,8 @@ RCS Business Messaging: branded, rich-media and interactive messages delivered i
 
 QA canvas findings for RCS synced on 9 Dec (batch 2).
 
+- 11 Dec: Jio delivery cases RCS-SNT-01, RCS-SNT-04 and RCS-SNR-01 re-tested with fresh sends: still failing on `Trans_testrscfirstsanity` ("Unauthorized") and `iPromo_NewChange` ("Failed to fetch token from jio parent"). [Report](2026-12-11-rcs-jio-delivery-retest.md).
+
 ## Still to test
 
 - Re-test the RCS dev endpoints against the 9 Dec QA findings.
