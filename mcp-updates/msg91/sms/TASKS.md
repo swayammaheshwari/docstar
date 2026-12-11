@@ -2,6 +2,11 @@
 
 Provider: MSG91. Module: SMS dashboard MCP (`msg91_sms_dashboard`). Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
+## 2026-12-11
+
+- **Add the missing dashboard endpoints to the SMS collection** (Done, Claude for Swayam): compared `libs/urls/sms/src/index.ts` in the msg91 dashboard code (94 URLs) with collection `-eQnIaZJiRoC` (org 83451, 67 endpoints) and added and published the 25 that were missing: `getSenderIds`; 15 reseller endpoints (`getUserClient`, `getUserInfo`, `addClientByReseller`, `updateUserAccountStatus`, `enableDisableDoubleDecode`, `enableDisableIP`, `insertIp`, `addBalanceToClient`, `resellerMobileNoChange`, `changeDemoStatus`, `updateUserRole`, `changeUserPassword`, `updatePricing`, `editUserProfile`, `getAllUserSenderWiseConsumption`); 3 phonebook (`phonebookGroup`, `phonebookContact`, `getContactMoreFields`); 6 virtual number (`keyword`, `longcode`, `callbackUrl`, `replyMessage`, `email`, `getInbox`). `enableMember` and `disableMember` were skipped because they share a path with `enableMemberUrl` and `disableUser`. None of the new endpoints were called.
+  - Open: the multi-method endpoints (`phonebookGroup`, `phonebookContact`, `keyword`, `callbackUrl`, `replyMessage`, `email`, `longcode`) are one page each with the other methods in the description; bodies and sample responses are not written; the other `libs/urls` files of the dashboard were not compared.
+
 ## 2026-12-10
 
 - **Republish the sms quickstart page** (Done, Claude for Swayam): the published page body was empty (the earlier `ydoc` write never persisted). Wrote rules from QUICKSTART.md with `PUT /orgs/83451/pages/5qwPLjLqvMou` and published with `PATCH .../state` (live at https://msg91-quickstart.docstar.io/sms).
