@@ -2,6 +2,11 @@
 
 Provider: MSG91. Owner: Rashi. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
+## 2026-12-11
+
+- **Re-test missing variables (OA-VAR) and malformed email (OA-EML)** (Done, Claude for Rashi): two approved runs of `yestemailotp`. With 6 of 7 variables missing, the API answered "queued", the run was Completed and the email was Submitted with blanks: the API still accepts it ("fixed" only on our side, quickstart section 3). With `boss@`, the API answered "queued", then the request failed "Not a valid Email Address" (plus a 404 "No Data Found" request) while the run shows Completed: still open. Files: [report](2026-12-11-oneapi-variables-email-retest.md), [API calls](2026-12-11-oneapi-variables-email-retest-api-calls.md)
+  - Open: add a quickstart line for valid email addresses; send both to MSG91 (check variables and emails at request time).
+
 ## 2026-12-10
 
 - **Run the harshad-one-api flow to one mobile** (Done, Claude for Rashi): checked the flow first (on, one SMS step SMS_1, template Mahender, variable `var1`), ran it with `var1` = RASHI, then confirmed in the run logs: the run Completed with no failed requests and the SMS was Submitted (delivery not reported yet at check time). 7 calls; one read call (List the requests of a run step) crashed with a 502 from the connector and passed on retry. Files: [API calls, send round](2026-12-10-one-api-api-calls.md)
