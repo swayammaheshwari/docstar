@@ -4,6 +4,7 @@ Provider: MSG91. Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log
 
 ## 2026-12-11
 
+- **Check the canvas Numbers gaps** (Done, Claude for Swayam): Numbers is missing from the connector's docs list; call routing is a Voice endpoint; callbacks readable, no events list. Reported in [the SMS check](../sms/2026-12-11-canvas-gaps-check.md).
 - **Add the 11 Dec canvas gaps to the pending list** (Done, Claude for Swayam): reviewed #msg91-mcp-update and the QA canvas; three Numbers items from "Issues faced" (hard to find, assigning incoming calls, webhooks and events) are now in [numbers.md](../../../planning/pending-works/msg91/numbers.md). Nothing else new for Numbers.
 
 ## 2026-12-10
