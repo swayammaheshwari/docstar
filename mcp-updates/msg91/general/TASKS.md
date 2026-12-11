@@ -4,6 +4,8 @@ Provider: MSG91. Owner: none (common area, see `data/owners.json`). Newest date 
 
 ## 2026-12-11
 
+- **Reuse an existing quickstart page instead of adding a second one** (Done, Claude for Swayam): checked the `llms.txt` of all 16 dev collections; only Reports dev already had one (`/quickstart`, same content as the page I had added). Deleted my duplicate `overview-and-quickstart` page there (soft delete) and set the collection description to "Read the "Quickstart" page before starting." The other 15 had none, so their Overview pages stay.
+  - Open: the `quickstart-msg91-dev` skill still says every product has an "Overview and quickstart" page; Reports' is called "Quickstart".
 - **Replace the quickstart collection with each collection's own Overview page, and delete it** (Done, Claude for Swayam): the 16 "Overview and quickstart" pages no longer link to `msg91-quickstart.docstar.io`; their API index link is now the collection's subdomain `https://<slug>.docstar.io/llms.txt` (not `app.docstar.io/p/llms.txt?collectionId=...`), republished. The `quickstart-msg91-dev` skill of `Pfd0Jo-OuiWj` now lists the subdomain llms.txt links and has an "Overview and quickstart for each product" section in place of the quickstart-site table. Then the `msg91 quickstart` collection (`NPEwf_8joJVu`) was soft-deleted (restorable about 3 months).
   - Old `QUICKSTART.md` files and notes in this repo still mention the quickstart site; they are history.
   - Used `PUT /pages/{id}` with `contents` again (ydoc write still leaves pages empty).
