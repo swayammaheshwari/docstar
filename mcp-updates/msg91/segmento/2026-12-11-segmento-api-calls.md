@@ -95,3 +95,25 @@ Verdict: pass. With a user token this is saved as the caller's own column settin
 ## Not run
 
 - **Import contacts from CSV** (`POST /api/v5/segmentoStage/api/phonebooks/{phonebook}/contacts/import`, item 3): documented, but it takes `multipart/form-data` with a file. The connector's call tool only sends a JSON body, so it cannot be called through the MCP. Nearest JSON route: Save contacts in bulk (up to 1000 per call).
+
+## Re-check at 11:15 IST: plan name on Segmento's own phonebook endpoints
+
+### 8. Get plan features of phonebook 864 (again)
+`GET https://test.msg91.com/api/v5/segmentoStage/api/v1/phonebooks/864/getSubscriptionDetails`
+Headers: `Authorization: Bearer <token>`
+
+Response: **200**
+```json
+{"data":{"features":["automations","import_contacts","export_contacts","campaigns","segmentation","user_activity","contact_directory","10"],"subscription":true},"status":"success","hasError":false,"errors":[],"response-time":26.17}
+```
+Verdict: confirmed, no plan name. Stray `"10"` still in `features`.
+
+### 9. Get a phonebook (legacy `/api`), 864
+`GET https://test.msg91.com/api/v5/segmentoStage/api/phonebooks/864`
+Headers: `Authorization: Bearer <token>`
+
+Response: **200**
+```json
+{"data":{"id":864,"company_id":"<company-id>","name":"msg91testwhatsapp","collection_name":"pb_<company-id>_864","deleted_at":null,"created_at":"2023-06-13T07:34:12.000000Z","updated_at":"2026-11-25T11:17:30.000000Z","meta":{"known_expiry":5,"anonymous_expiry":"6"},"is_default_phonebook":1,"cdp_configuration":{"cdpEnabled":true},"parent_id":null,"is_contact_exists":true,"permanently_deleted_on":null},"status":"success","hasError":false,"errors":[],"response-time":32.95}
+```
+Verdict: confirmed, no plan or subscription field at all. Segmento has no endpoint that returns a phonebook's plan name; it comes from Subscription (see the Subscription calls file, calls 6 and 7).

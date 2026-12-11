@@ -76,3 +76,25 @@ Response: **200** (trimmed)
 {"data":[{"id":"<company-plan-id>","is_active":1,"renewal_date":"2027-01-01 00:00:00","meta":{"phonebook_id":3983,"phonebook_name":"Testing Hedwig"},"plan_amount":{"plan":{"name":"freesegmento","microservice":{"name":"Segmento"}}}}],"hasError":false}
 ```
 Verdict: mismatch. The plan is right (freesegmento, active), but `meta.phonebook_name` still says "Testing Hedwig" after the phonebook was renamed to "Testing Hedwig L2". The plan keeps the old name.
+
+## Re-check at 11:15 IST: active plan name per phonebook
+
+### 6. Active plan of phonebook 864
+`GET https://test.msg91.com/api/v5/subscriptions/companyPlans?ms_id=2&search=864&is_active=1&per_page=5`
+Headers: `Authorization: Bearer <token>`
+
+Response: **200** (trimmed)
+```json
+{"data":[{"id":"<company-plan-id>","is_active":1,"meta":{"phonebook_id":864,"phonebook_name":"msg91testwhatsapp"},"plan_amount":{"plan_amount":50,"plan_type":{"name":"Monthly"},"plan":{"name":"Cruiser","slug":"cruiser","microservice":{"name":"Segmento"}}}}],"hasError":false}
+```
+Verdict: pass. With `is_active=1` there is exactly one row; the plan name is `data[0].plan_amount.plan.name` = **Cruiser** (₹50 monthly).
+
+### 7. Active plan of phonebook 3983
+`GET https://test.msg91.com/api/v5/subscriptions/companyPlans?ms_id=2&search=3983&is_active=1&per_page=5`
+Headers: `Authorization: Bearer <token>`
+
+Response: **200** (trimmed)
+```json
+{"data":[{"id":"<company-plan-id>","is_active":1,"meta":{"phonebook_id":3983,"phonebook_name":"Testing Hedwig"},"plan_amount":{"plan_amount":2,"plan_type":{"name":"Monthly"},"plan":{"name":"freesegmento","slug":"freesegmento","microservice":{"name":"Segmento"}}}}],"hasError":false}
+```
+Verdict: pass for the plan name (**freesegmento**). `meta.phonebook_name` is still the old name after the rename to "Testing Hedwig L2".
