@@ -2,6 +2,10 @@
 
 Provider: MSG91. Module: Voice MCP (`msg91_voice_dev`). Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
+## 2026-12-11
+
+- **Report the Voice items to Tanishka** (Done, Claude for Swayam): DM on 11 Dec with the possible IDOR on sip-credentials, the SIP password changing on every GET, the blank IVR screen from the QA canvas, and the missing buy-number and teams endpoints, with a link to the [re-check report](2026-12-10-voice-recheck.md). Waiting for her reply.
+
 ## 2026-12-10
 
 - **Re-check the open Voice canvas items** (Done, Claude for Swayam): 5 calls plus docs review. The P1 "no create-flow / add-flow-step / create-voice-file / update-template" claim is out of date (docs now have them), so a quickstart rule is stale; no-buy-number and no-teams gaps still true; SIP-credentials IDOR still unproven (fake agent refused with 404). Files: [report](2026-12-10-voice-recheck.md), [API calls](2026-12-10-voice-recheck-api-calls.md)

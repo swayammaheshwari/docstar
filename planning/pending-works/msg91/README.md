@@ -23,7 +23,7 @@ One file per service with what is still open, so anyone can see what is remainin
 | SMS | Swayam Maheshwari (SMS dashboard) | 1 (reopened 2026-12-11: canvas list) | [sms.md](sms.md) |
 | Subscription | Swayam Maheshwari | 4 | [subscription.md](subscription.md) |
 | User | Swayam Maheshwari | 4 | [user.md](user.md) |
-| Voice | Swayam Maheshwari | 4 | [voice.md](voice.md) |
+| Voice | Swayam Maheshwari | 3 | [voice.md](voice.md) |
 | WhatsApp | Yogesh | 1 | [whatsapp.md](whatsapp.md) |
 
-Total open items: 44.
+Total open items: 43.
