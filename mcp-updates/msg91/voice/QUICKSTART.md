@@ -14,7 +14,7 @@ Docs: https://msg91-voice-dev.docstar.io/llms.txt
 
 * **Calls need a yes.** Ask before any call, click-to-call or IVR run: they place real calls and cost money.
 
-* **Credentials and privacy:** don't fetch sip-credentials or VPN credentials: each SIP call issues a new password for the agent, and a cross-company access check is under review (possible IDOR). Don't show agents' usernames (emails) unless asked.
+* **Credentials and privacy:** don't fetch sip-credentials or VPN credentials: each SIP call issues a new password for the agent. They are scoped to your company by the authkey, so another company's agent can't be read. Don't show agents' usernames (emails) unless asked.
 
 * **Test account:** calls to +91 numbers may fail with "Outbound restricted due to blocked prefixes (91)". That is account configuration, not an API bug.
 
@@ -22,7 +22,7 @@ Docs: https://msg91-voice-dev.docstar.io/llms.txt
 
 * **Incoming calls:** change where a number's calls go with Change where a number's calls go (`type`: `direct`, `team`, `divert`, `flow` or `hello`). Confirm first.
 
-* **Not possible:** there is no endpoint to buy or add a number (you can only list the numbers available to buy) and none to list or create teams. Say so instead of guessing a route.
+* **Numbers and teams live in other modules.** For any question about numbers (buy, add, subscribe, search, release, callbacks), use the Numbers module of the MSG91 connector, not this collection. Number purchasing is handled by the Subscription service, and a subscribed number is added to Voice automatically. This collection only lists your voice numbers and changes where their calls go. Listing and creating teams is handled by Hello, so use the Hello module. Don't guess a Voice route for these.
 
 * **Empty or bad bodies** return a generic 400 without field names: check the required fields yourself first.
 

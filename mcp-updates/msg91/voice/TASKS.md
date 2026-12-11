@@ -4,6 +4,7 @@ Provider: MSG91. Module: Voice MCP (`msg91_voice_dev`). Owner: Swayam Maheshwari
 
 ## 2026-12-11
 
+- **Add the numbers and teams rule to the Voice quickstart** (Done, Claude for Swayam): Tanishka replied on 11 Dec: sip-credentials IDOR not an issue (company from the authkey, agent checked against it), SIP password on GET not an issue for now, blank IVR screen is a UI issue, number buying is the Subscription service (a subscribed number is added to Voice) and teams are Hello's. Quickstart changed: any number question goes to the Numbers module, teams to Hello, and the IDOR wording removed. Live on the Voice overview page (version 4) and in [QUICKSTART.md](QUICKSTART.md).
 - **Send the blank IVR screen correction to #voice-dev** (Done, Claude for Swayam): replied in the thread under our earlier message (11 Dec) with the short finding and a link to the [detailed report](2026-12-11-voice-ivr-blank-screen-check.md). Tanishka's DM was not corrected.
 - **Check the blank IVR screen in the panel** (Done, Claude for Swayam): reproduced on flows 2139 and 2135; the flow API returns full data but the editor throws `Cannot read properties of null (reading 'filter')` in `topLevelNodes`, so the canvas is empty for any flow. A panel front-end bug, not API-specific. [Report](2026-12-11-voice-ivr-blank-screen-check.md). Not yet told to the Voice team.
 - **Post the Voice items in #voice-dev** (Done, Claude for Swayam): short message on 11 Dec with the IDOR check, SIP password on GET, blank IVR screen and the buy-number and teams gaps (same items as the DM to Tanishka).
