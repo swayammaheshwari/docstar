@@ -15,7 +15,16 @@ Asked by Swayam ("call me"), yes given for both writes. Env: test.msg91.com via 
 6. `POST /api/v5/voice/call/` body `{"template":"msg91_hello","caller_id":"917314848010","client_number":"917724884259"}`: 201 "Request queued", id `82695ad6333f4ecaacdc0a32e973ec4d`.
 7. `GET /api/v5/voice/call-logs/?page_size=2&page_num=1`: the row is `failed`, `Outbound restricted due to blocked prefixes (91)`, charged 0, same reason "destination country blocked on this number".
 
-## Result
+## Tanishka's answer and the fix (11 Dec)
+
+She said: 8585478547 is not a valid DID (made for testing); on test a DID starting 917314848... is allowed; a number needs balance and a plan; the API can say "queued" while the log shows the failure; numbers can be unblocked via the API.
+
+8. `GET /api/v5/voice/blocked-prefix/?did_number_id=432&prefix=91`: 200, prefix 91 (India) `isBlocked: true` for 917314848010.
+9. `POST /api/v5/voice/blocked-prefix/` (Swayam said yes) body `{"did_number_id":432,"rules":[{"prefix":"91","is_blocked":false,"reason":"Allow India for test calls"}]}`: 200 `{"status":"success","data":{"affected_companies":[279417],"affected_numbers":["917314848010"]}}`.
+10. `POST /api/v5/voice/call/` same body as call 6: 201 queued, id `ef49b015bfdc445489f6af081b47cec2`.
+11. `GET /api/v5/voice/call-logs/?page_size=1&page_num=1` twice: first `queued`, then `completed`, no failure reason, duration 1s, charged 0.1, billed 6/6. The call went through.
+
+## Result (first two tries)
 
 The call did not ring. The API says 201 "queued" but the call fails a moment later because caller id 8585478547 (number 548) may not dial +91. The success response hides this: only the call log shows it.
 
@@ -25,4 +34,4 @@ Send Voice SMS returns 201 "Request queued" even when the call is then refused f
 
 ## Next
 
-Both caller ids tried (548 and 432) are blocked for +91. Needs the Voice team to say which number may dial India, or to unblock +91 on one of them.
+Done: +91 unblocked on number 432 and the call completed. To undo, POST the same body with `is_blocked: true`. Open: add a quickstart rule that a failed call with a blocked prefix is fixed with the blocked-prefix endpoint, and that a caller id must be a real DID with balance and a plan (8585478547 is a test number and invalid).
