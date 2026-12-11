@@ -74,8 +74,21 @@ Verdict: crashed (empty body).
 Response 200 (`text/html`): `{"data":{"data":[],"headers":[{"key":"keyword",...},{"key":"from",...},{"key":"message",...},{"key":"receive_time",...}]},"status":"success","hasError":true,"errors":[]}`
 Verdict: works (empty inbox), `hasError: true` on success.
 
+## Write call (confirmed by the user before sending)
+
+### 14. addClientByReseller **401**
+`POST https://test.msg91.com/api/v5/reseller/addClientByReseller`
+Headers: `Authorization: Bearer <token>`, `content-type: application/json`
+
+Request (body taken from the dashboard's "Add client" form, `clients.component.ts`; user's own number, placeholder email, `is_mail: "0"`):
+```json
+{ "sub_acc_flag": "", "user_full_name": "DocStar Test Client", "user_name": "docstar_test_client", "user_country_code": "91", "user_mobile_number": "<phone>", "user_email": "<email>", "user_company_name": "DocStar Test", "user_unique_name": "docstar_test_client", "user_industry": "IT", "personel": "organization", "new_signup": "0", "is_mail": "0" }
+```
+Response: connector error "refused the request as unauthorized (401)". No account was created.
+Verdict: fail (401), same as the reseller GETs: this account is not a reseller or lacks permission.
+
 ## Not run
-The 13 POST endpoints: addClientByReseller, updateUserAccountStatus, enableDisableDoubleDecode, enableDisableIP, insertIp, addBalanceToClient, resellerMobileNoChange, changeDemoStatus, updateUserRole, changeUserPassword, updatePricing, editUserProfile. Reasons: they change reseller accounts (balance, password, pricing, status, mobile number, IP security), the collection has no request bodies for them yet (they were added without), and the three reseller GETs above already answer 401. Waiting for the user's yes and a body for each.
+The other 12 POST endpoints: addClientByReseller, updateUserAccountStatus, enableDisableDoubleDecode, enableDisableIP, insertIp, addBalanceToClient, resellerMobileNoChange, changeDemoStatus, updateUserRole, changeUserPassword, updatePricing, editUserProfile. Reasons: they all act on an existing client `userId` (this account has no clients), they change reseller accounts (balance, password, pricing, status, mobile number, IP security), the collection has no request bodies for them yet (they were added without), and the three reseller GETs above already answer 401. Waiting for the user's yes and a body for each.
 
 ## Findings
 - Reseller endpoints answer 401 for this account.
