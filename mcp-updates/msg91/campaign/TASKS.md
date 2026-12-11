@@ -2,6 +2,11 @@
 
 Provider: MSG91. Owner: Rashi. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
+## 2026-12-11
+
+- **Check the "inconsistent campaign counts" bug (4,717 / 4,148 / 4,147)** (Done, Claude for Rashi): 13 read calls on `GET /campaigns`. Not an API bug: the default list counts only complete and active campaigns (4,149 today), `getAll=true` counts every campaign (4,721); the parts add up (4,149 + 18 inactive + 554 drafts). Totals are stable on repeat and paging the full list gave 4,149 unique ids with no repeats. The chats reported different filters without saying so. Files: [report](2026-12-11-campaign-count-check.md), [API calls](2026-12-11-campaign-count-check-api-calls.md)
+  - Open: add a Campaign quickstart rule: count with `getAll=true`, report `totalEntityCount` and say what it includes.
+
 ## 2026-12-10
 
 - **Re-test of the 26 Campaign bugs and the security note** (Done, Claude for Rashi): 65 calls, 3 crashed. 4 fixed or not reproduced (LST-09, DOC-05, CHN-03, template 9046), 2 partly fixed (FLW-06, FLW-11), 18 still open, 3 gaps still open, security note still open with more detail. Also found a late write after a 502, `+` stripped from script code and `hasError: false` on failed scripts. Test campaigns archived. Files: [re-test report](2026-12-10-campaign-retest-report.md), [API calls](2026-12-10-campaign-retest-api-calls.md)
