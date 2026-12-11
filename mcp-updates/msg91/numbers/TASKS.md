@@ -4,6 +4,7 @@ Provider: MSG91. Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log
 
 ## 2026-12-11
 
+- **Tag Yogesh on the Numbers items sent to Lalit in the BUGS canvas** (Done, Claude for Swayam): in canvas F0CQQEND2AH (Report - BUGS of MCP), Batch 2 row, added a mention of Yogesh after the 5 items marked reported to Lalit: NUM-UPD-13, callback header values not masked, empty callbacks after rename, search total mismatch, and no release of integrated numbers. No other text changed except trailing spaces before a few line breaks.
 - **Pass the empty-callbacks-after-rename bug to Yogesh** (Done, Claude for Swayam): sent a second Slack DM with a link to [the write test](2026-12-10-numbers-write-test.md) (call 3: rename returns `callbacks: []` while the callback stays attached). Not re-run on 11 Dec.
 - **Pass the unmasked callback header bug to Yogesh** (Done, Claude for Swayam): re-ran the integration list on 11 Dec, the header value for integration 1187 still comes back in clear text (test data, not a real secret). Sent Yogesh a short Slack DM with a link to [the read test](2026-12-10-numbers-read-test.md) so he can add it to the msg91 artifact.
 
