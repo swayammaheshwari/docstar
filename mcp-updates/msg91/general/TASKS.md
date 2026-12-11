@@ -2,6 +2,13 @@
 
 Provider: MSG91. Owner: none (common area, see `data/owners.json`). Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
+## 2026-12-11
+
+- **Add an "Overview and quickstart" page to every dev collection and point the description at it** (Done, Claude for Swayam): 16 collections of org 83451 (sms dashboard, whatsapp, numbers, short url, user, voice, subscription, file hosting, nameplate, email, otp widget, push notification, rcs, campaign testing, reports dev, segmento testing) each got a published top-level page `overview-and-quickstart` (what the collection covers, links to the quickstart page, llms.txt and MCP URL, the rules from the quickstart page, a checklist), and their description now ends with "Read the Overview and quickstart page before starting." (voice dev and reports dev had no description, so they got a short one). Checked each public `/overview-and-quickstart.md` has content.
+  - Left out on purpose: the prod collections, "Msg91 dev" (`Pfd0Jo-OuiWj`) and the quickstart collection itself.
+  - User and file hosting pages carry only the general rules, since those services are not tested yet.
+  - Problem found: `POST /pages/{id}/ydoc` returned the full content but the published page stayed empty (the known ydoc bug, see 2026-12-10). Workaround used: `PUT /orgs/{org}/pages/{id}` with `contents`, then publish again.
+
 ## 2026-12-10
 
 - **Add a Subscription section to the msg91 dev skill** (Done, Claude for Yogesh): "Things that come with a plan: use Subscription" in `quickstart-dummy-msg91`: Subscribe to a plan is the only way to create a Segmento phonebook, an Invisible OTP widget, a Numbers longcode, a Voice DID or extra Hello inboxes, and it charges the wallet, so it needs a yes. Checked by loading the skill through the MCP.
