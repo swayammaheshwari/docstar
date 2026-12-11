@@ -47,3 +47,8 @@ The parts add up exactly, so the API is consistent.
 - **Problem:** the publish replaced the whole page. It now holds only the new rule; the base URL, auth, flow checks, "queued is not sent", "sends need a yes" and the checklist are gone. The page has to be restored with the rule added as its own section.
 - The `msg91-quickstart.docstar.io` pages (`campaign-and-oneapi.md`, `llms.txt`) return 404, so the quickstart links in the `msg91_dev` skill do not work.
 - A real fresh-chat check still has to be done in a new chat (this chat already knew the answer).
+
+## Page restored (17:27 IST)
+
+- Rashi restored the "Overview and quickstart" page and published it (11:57 UTC). The saved and the published copies match: sections 1 to 7 are back, the count rule is section 8 with the full URL, and the checklist has a "Campaign counts say what they include" item.
+- Left to fix: the page description was regenerated from the rule alone ("Learn how campaign counts are determined via the API ..."), and that is what the collection `llms.txt` shows next to the page. Small things: the page title is plain text, not a heading, and the section headings are now level 4.
