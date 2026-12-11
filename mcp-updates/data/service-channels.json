@@ -5,7 +5,7 @@
       "channelId": "C0BGKLKKA8H",
       "channelName": "voice-dev",
       "purpose": "Voice dev team channel: send Voice MCP bugs here",
-      "lastBugReport": "2026-12-09 (message ts 1796811231.268109)",
+      "lastBugReport": "2026-12-11 (message ts 1796970076.882449)",
       "reportFormat": "Bold title with date and environment, then P2 bugs numbered, then P3/docs bullets, then 'Needs a decision', then links to the repo report and api-calls files. No secrets."
     }
   }

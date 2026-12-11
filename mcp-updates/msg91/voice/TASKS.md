@@ -4,6 +4,7 @@ Provider: MSG91. Module: Voice MCP (`msg91_voice_dev`). Owner: Swayam Maheshwari
 
 ## 2026-12-11
 
+- **Post the Voice items in #voice-dev** (Done, Claude for Swayam): short message on 11 Dec with the IDOR check, SIP password on GET, blank IVR screen and the buy-number and teams gaps (same items as the DM to Tanishka).
 - **Report the Voice items to Tanishka** (Done, Claude for Swayam): DM on 11 Dec with the possible IDOR on sip-credentials, the SIP password changing on every GET, the blank IVR screen from the QA canvas, and the missing buy-number and teams endpoints, with a link to the [re-check report](2026-12-10-voice-recheck.md). Waiting for her reply.
 
 ## 2026-12-10
