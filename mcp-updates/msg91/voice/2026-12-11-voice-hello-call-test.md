@@ -24,6 +24,12 @@ She said: 8585478547 is not a valid DID (made for testing); on test a DID starti
 10. `POST /api/v5/voice/call/` same body as call 6: 201 queued, id `ef49b015bfdc445489f6af081b47cec2`.
 11. `GET /api/v5/voice/call-logs/?page_size=1&page_num=1` twice: first `queued`, then `completed`, no failure reason, duration 1s, charged 0.1, billed 6/6. The call went through.
 
+## Second message: "from the MSG91 testing team" (11 Dec)
+
+12. `POST /api/v5/voice/templates/` (Swayam said yes) body `{"name":"msg91_testing_team","voice_name":"en-IN-Standard-A","has_variable":false,"structure":[{"type":"text","value":"Hello. This call is from the MSG91 testing team."}]}`: 201, template id 11612.
+13. `POST /api/v5/voice/call/` body `{"template":"msg91_testing_team","caller_id":"917314848010","client_number":"917724884259"}`: 201 queued, id `b17459d4dd1b4775a6264f30fd10b792`.
+14. `GET /api/v5/voice/call-logs/?page_size=1&page_num=1` about 25 s later: `completed`, no failure reason, duration 1s, charged 0.1.
+
 ## Result (first two tries)
 
 The call did not ring. The API says 201 "queued" but the call fails a moment later because caller id 8585478547 (number 548) may not dial +91. The success response hides this: only the call log shows it.
