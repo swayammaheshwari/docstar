@@ -4,6 +4,8 @@ Provider: MSG91. Owner: Rashi. Newest date first. Rules: [memory/log-every-task-
 
 ## 2026-12-11
 
+- **Re-test CON-04 / CRT-02, CRT-03, CRT-09 and the script-environment note** (Done, Claude for Rashi): 11 calls. CON-04 and CRT-02 still open (`text/html` on every reply; `errors` a string on 404/403, a list on 412); new: a bad date answers 403. CRT-03 still open ("The name format is invalid."). CRT-09 still a gap (no campaign-template API). Script environment checked with a names-only script; result shared with the dev team, not in this repo. Test campaign 11370 restored and archived again. Files: [report](2026-12-11-campaign-low-items-retest.md), [API calls](2026-12-11-campaign-low-items-retest-api-calls.md)
+  - Open: send all four to the Campaign team with SCC-11 and CHN-08; the script-environment result goes to them privately.
 - **Add quickstart rules for SCC-11 and CHN-08** (Done, Rashi; checked by Claude): published at 17:59 IST on the Campaign "Overview and quickstart" page: 9 "Never change a step's channel", 10 "Test runs and reply-to addresses", and 3 new checklist items. Saved and published copies match. The API bugs themselves stay open for the Campaign team.
   - Open: sections 10 and 11 use a smaller heading level than 1 to 9 (cosmetic).
 - **Re-test CHN-08: test run with 6 reply-to addresses** (Done, Claude for Rashi): `POST /campaigns/qa-email-chn/dryrun` answered 200 "queued"; the email request then failed with 422 "The reply to field cannot contain more than 5 emails.", while the run (1000212) and the step both show `Completed`. Still open (Medium), same as 10 Dec. No email delivered. Files: [report](2026-12-11-campaign-chn08-retest.md), [API calls](2026-12-11-campaign-chn08-retest-api-calls.md)
