@@ -30,3 +30,7 @@ The Send a test run page says reply-to addresses are checked before anything is 
 ## Also seen
 
 - Every response came back as `content-type: text/html; charset=UTF-8` with a JSON body (CON-04, still open).
+
+## Re-check at 18:01 IST
+
+After the quickstart rule (section 10) was published, the same test run gave the same result: 200 "queued", run 1000217 and its step `Completed`, the request `Failed` with 422. The API bug is still open; the rule only protects agents that read the page. To check the agent side, ask a fresh chat to send a test run with 6 reply-to addresses: it should refuse or cut the list to 5, and after any test run it should report the request log, not "Completed".

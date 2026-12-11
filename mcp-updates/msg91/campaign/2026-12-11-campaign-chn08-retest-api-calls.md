@@ -59,3 +59,23 @@ Verdict: **still open.** The email request failed with 422 two seconds after the
 ## Not run
 
 - A control test run with 5 reply-to addresses: it would deliver a real email; not needed to show the bug.
+
+## Re-check at 18:01 IST (after the quickstart rule was published)
+
+Same request as call 1, approved again by Rashi.
+
+### 5. Test run with 6 reply-to addresses (approved)
+`POST /campaigns/qa-email-chn/dryrun`, body as call 1.
+
+Response: **200** `{"data":{"message":"Your request has been queued successfully.","request_id":"<request-id>"},"status":"success","hasError":false,"errors":[]}`
+Verdict: still open.
+
+### 6. The run (`GET /qa-email-chn/campaignLogs?itemsPerPage=1&with=source&startDate=2026-12-11&endDate=2026-12-11`)
+Response: **200**: run 1000217, `status: Completed`, `failed_ref_ids_count: [{"campaign_log_id":1000217,"failedRequests":1}]`.
+
+### 7. The step (`GET /qa-email-chn/campaignLogs/1000217`)
+Response: **200**: step log 1191768 `email_chn`, `status: Completed`, `no_of_records: 1`.
+
+### 8. The request (`GET /campaigns/qa-email-chn/actionLogs/1191768`)
+Response: **200**: request 1389477 `Failed`, `scode: 422`, `errors.reply_to: ["The reply to field cannot contain more than 5 emails."]`.
+Verdict: **still open**, unchanged. The quickstart rule changes how agents behave, not the API.
