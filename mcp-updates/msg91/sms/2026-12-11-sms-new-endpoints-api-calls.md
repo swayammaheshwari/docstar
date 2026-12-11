@@ -101,6 +101,27 @@ Request: `{ "countryCode": 91, "mobileNums": "<phone>", "reason": "docstar api t
 Response 200: `{"data":[],"status":"error","hasError":true,"errors":"Type Missing/Invalid"}`
 Verdict: `type` is required too; its allowed values are not in the dashboard code or the docs. Nothing blocked. Delete (`deleteBlockedNumbers`) was not run because nothing was blocked.
 
+### 17. Block on the panel route (works)
+`POST https://test.msg91.com/api/v5/panel/addBlockedNumbers`
+Request: `{ "countryCode": 91, "mobileNums": "<phone>" }`
+Response 200: `{"data":{"msg":"Numbers blocked successfully"},"status":"success","hasError":false,"errors":[]}`
+Verdict: pass. Same body as the dashboard; no `reason` or `type` needed.
+
+### 18. List blocked numbers (panel route)
+`POST https://test.msg91.com/api/v5/panel/getBlockedNumbers`, request `{ "page": 1, "limit": 10 }`
+Response 200: `{"data":{"blocked_numbers":["<phone>", ... 10 items],"count":10,"total_count":"24","page":1,"last_page":3},"status":"success","hasError":false,"errors":[]}`
+Verdict: pass. Total 24 after the block.
+
+### 19. Unblock on the panel route (works)
+`POST https://test.msg91.com/api/v5/panel/deleteBlockedNumbers`
+Request: `{ "deleteAll": 0, "mobileNums": "<phone>" }`
+Response 200: `{"data":{"msg":"Number Removed Successfully"},"status":"success","hasError":false,"errors":[]}`
+Verdict: pass.
+
+### 20. List again (check)
+Same as 18 with `limit: 1`: `total_count` is "23". The number is removed.
+Verdict: pass. Block and unblock work end to end on the `/api/v5/panel/` routes; the `/api/v5/sms/` routes are the ones that fail (SMS-BLK-02 and SMS-BLK-04).
+
 ## Not run
 The other 12 POST endpoints: addClientByReseller, updateUserAccountStatus, enableDisableDoubleDecode, enableDisableIP, insertIp, addBalanceToClient, resellerMobileNoChange, changeDemoStatus, updateUserRole, changeUserPassword, updatePricing, editUserProfile. Reasons: they all act on an existing client `userId` (this account has no clients), they change reseller accounts (balance, password, pricing, status, mobile number, IP security), the collection has no request bodies for them yet (they were added without), and the three reseller GETs above already answer 401. Waiting for the user's yes and a body for each.
 
