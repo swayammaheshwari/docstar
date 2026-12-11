@@ -1,0 +1,83 @@
+# SMS dashboard: new endpoints, read-only test (11 Dec 2026)
+
+Tested the 12 GET endpoints among the 25 added to the `msg91 sms dashboard` collection today, through the msg91 dev MCP (`call_any_read_api_of_msg91_dev`), signed-in user's token, `Authorization: Bearer <token>`. Base `https://test.msg91.com`.
+
+## Crashed APIs
+- `GET /api/v5/virtual-number/callbackurl` : HTTP 200 with an empty body (also with `longcode`).
+- `GET /api/v5/virtual-number/replymessage` : HTTP 200 with an empty body (also with `longcode`).
+- `GET /api/v5/virtual-number/email` : HTTP 200 with an empty body (also with `longcode`).
+
+## Calls
+
+### 1. getSenderIds
+`GET /api/v5/panel/getSenderIds`
+Response 200: `{ "data": ["12121", "1222565756", ... ], "status": "success", "hasError": false, "errors": [] }` (about 170 sender IDs, only the first two shown).
+Verdict: pass.
+
+### 2. getUserClient
+`GET /api/v5/reseller/getUserClient`
+Response: connector error "refused the request as unauthorized (401)". The user is signed in. The account probably is not a reseller.
+Verdict: fail (401). Not known whether the API or the connector returned it.
+
+### 3. getUserInfo
+`GET /api/v5/reseller/getUserInfo`
+Response: same 401 as call 2.
+Verdict: fail (401).
+
+### 4. getAllUserSenderWiseConsumption
+`GET /api/v5/reseller/getAllUserSenderWiseConsumption`
+Response: same 401 as call 2.
+Verdict: fail (401).
+
+### 5. phonebookGroup
+`GET /api/v5/phonebook/group`
+Response 200 (`content-type: text/html`, body is a JSON string): `{"data":{"msg_type":"error","msg":"No group."},"status":"success","hasError":true,"errors":[]}`
+Verdict: pass for an account with no groups, but `status` says success while `hasError` is true, and the content type is `text/html`.
+
+### 6. getContactMoreFields
+`GET /api/v5/phonebook/getContactMoreFields`
+Response 200 (`text/html`): `{"data":{"contactMoreFields":null,"allMoreFields":[]},"status":"success","hasError":true,"errors":[]}`
+Verdict: mismatch: success data with `hasError: true`.
+
+### 7. phonebookContact (no group)
+`GET /api/v5/phonebook/contact` (no `group`)
+Response 200 (`text/html`): `{"data":[],"status":"error","hasError":true,"errors":["Please select at least one group."]}`
+Verdict: pass (the `group` query is required). The test account has no groups, so a call with a real group was not possible.
+
+### 8. keyword
+`GET /api/v5/virtual-number/keyword`
+Response 200 (`text/html`): `{"data":{"data":[{"key_id":..., "longcode":"<longcode>", "keyword":"qwdsadasd", ...}], "headers":[...], "metadata":{"total":"1"}},"status":"success","hasError":true,"errors":[]}` (1 row).
+Verdict: works, but `hasError: true` on a successful list. Row also holds `user_pid` (internal id, not copied).
+
+### 9. longcode
+`GET /api/v5/virtual-number/longcode`
+Response 200 (`text/html`): `{"data":["<longcode>","<longcode>"],"status":"success","hasError":true,"errors":[]}`
+Verdict: works, `hasError: true` on success.
+
+### 10. callbackUrl **CRASHED**
+`GET /api/v5/virtual-number/callbackurl`, then again with query `longcode=<longcode>`
+Response: HTTP 200, `content-type: text/html`, empty body, both times.
+Verdict: crashed (empty body). The docs list no parameters, so the right ones are unknown.
+
+### 11. replyMessage **CRASHED**
+`GET /api/v5/virtual-number/replymessage`, then with `longcode=<longcode>`
+Response: HTTP 200, empty body, both times.
+Verdict: crashed (empty body).
+
+### 12. email **CRASHED**
+`GET /api/v5/virtual-number/email`, then with `longcode=<longcode>`
+Response: HTTP 200, empty body, both times.
+Verdict: crashed (empty body).
+
+### 13. getInbox
+`GET /api/v5/virtual-number/getInbox`
+Response 200 (`text/html`): `{"data":{"data":[],"headers":[{"key":"keyword",...},{"key":"from",...},{"key":"message",...},{"key":"receive_time",...}]},"status":"success","hasError":true,"errors":[]}`
+Verdict: works (empty inbox), `hasError: true` on success.
+
+## Not run
+The 13 POST endpoints: addClientByReseller, updateUserAccountStatus, enableDisableDoubleDecode, enableDisableIP, insertIp, addBalanceToClient, resellerMobileNoChange, changeDemoStatus, updateUserRole, changeUserPassword, updatePricing, editUserProfile. Reasons: they change reseller accounts (balance, password, pricing, status, mobile number, IP security), the collection has no request bodies for them yet (they were added without), and the three reseller GETs above already answer 401. Waiting for the user's yes and a body for each.
+
+## Findings
+- Reseller endpoints answer 401 for this account.
+- Several virtual-number and phonebook GETs return `hasError: true` with `status: success` and a `text/html` content type.
+- callbackurl, replymessage and email return an empty 200.
