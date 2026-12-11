@@ -89,3 +89,29 @@ Responses: **200** each, 1,000 / 1,000 / 1,000 / 149 items (left out), `totalEnt
 
 Across calls 7 and 10 to 13: 4,149 rows, 4,149 unique ids, 0 duplicates, all `is_complete: true` and `is_active: true`.
 Verdict: pass. Paging matches `totalEntityCount` exactly; no repeats or skips (LST-09 not reproduced).
+
+## Re-test after the quickstart rule was published (17:24 IST)
+
+### 14. Campaign overview page (does the rule reach an agent?)
+`GET https://msg91-campaign-testing.docstar.io/overview-and-quickstart.md`
+
+Response: **200**, page updated 2026-12-11 11:53 UTC. The body is only the new rule ("Say what a campaign count includes ..."). Everything else on the page (base URL and auth, flow checks, variables, run body, "queued is not sent", sends need a yes, checklist) is gone.
+Verdict: the rule is published and reachable, but **the publish overwrote the rest of the page**. Restore needed.
+
+### 15. Quickstart collection page for Campaign and OneAPI
+`GET https://msg91-quickstart.docstar.io/campaign-and-oneapi.md`
+
+Response: **404** `Collection not found`. `GET https://msg91-quickstart.docstar.io/llms.txt` also returned **404** `Failed to generate llms.txt`.
+Verdict: fail. The quickstart links the `msg91_dev` skill gives do not open (same as the RCS and Reports pages earlier today).
+
+### 16. Count campaigns as the rule says
+Query: `getAll=true&itemsPerPage=1`
+
+Response: **200**, `totalEntityCount` 4,721.
+Verdict: pass. Same as calls 2 and 8: all campaigns, drafts and inactive included.
+
+### 17. Archived campaigns, counted separately
+Query: `getArchived=true&itemsPerPage=1`
+
+Response: **200**, `totalEntityCount` 12.
+Verdict: pass. Same as call 6.

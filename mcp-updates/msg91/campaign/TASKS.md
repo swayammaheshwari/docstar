@@ -4,8 +4,12 @@ Provider: MSG91. Owner: Rashi. Newest date first. Rules: [memory/log-every-task-
 
 ## 2026-12-11
 
+- **Add the campaign count rule to the quickstart and re-test** (Partly done, Rashi with Claude): Rashi published the rule on the Campaign "Overview and quickstart" page; following it gives 4,721 (all, drafts included) plus 12 archived, the same as before. The publish overwrote the rest of that page. Files: [report](2026-12-11-campaign-count-check.md), [API calls](2026-12-11-campaign-count-check-api-calls.md)
+  - Open: restore the Campaign "Overview and quickstart" page (sections 1 to 8) with the count rule as its own section.
+  - Open: ask "how many campaigns do I have?" in two fresh chats and check both say 4,7xx with drafts included.
+  - Open: `msg91-quickstart.docstar.io` pages return 404 (Campaign, RCS, Reports, llms.txt).
 - **Check the "inconsistent campaign counts" bug (4,717 / 4,148 / 4,147)** (Done, Claude for Rashi): 13 read calls on `GET /campaigns`. Not an API bug: the default list counts only complete and active campaigns (4,149 today), `getAll=true` counts every campaign (4,721); the parts add up (4,149 + 18 inactive + 554 drafts). Totals are stable on repeat and paging the full list gave 4,149 unique ids with no repeats. The chats reported different filters without saying so. Files: [report](2026-12-11-campaign-count-check.md), [API calls](2026-12-11-campaign-count-check-api-calls.md)
-  - Open: add a Campaign quickstart rule: count with `getAll=true`, report `totalEntityCount` and say what it includes.
+  - Done: count rule published on the quickstart page (bullet above).
 
 ## 2026-12-10
 

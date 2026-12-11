@@ -39,3 +39,11 @@ The parts add up exactly, so the API is consistent.
 
 - The archived campaign "QA Retest Bogus 10 Dec" still shows `is_active: true` in the archived list (LST-03, still open).
 - Every response came back as `content-type: text/html; charset=UTF-8` with a JSON body (CON-04, still open).
+
+## Re-test after the rule was published (17:24 IST)
+
+- Rashi published the rule on the Campaign collection's "Overview and quickstart" page. An agent reaches it: the collection index says to read that page first.
+- Following the rule gives **4,721 campaigns (drafts and inactive included, archived not)**, with 12 archived counted separately: the same as at 17:15.
+- **Problem:** the publish replaced the whole page. It now holds only the new rule; the base URL, auth, flow checks, "queued is not sent", "sends need a yes" and the checklist are gone. The page has to be restored with the rule added as its own section.
+- The `msg91-quickstart.docstar.io` pages (`campaign-and-oneapi.md`, `llms.txt`) return 404, so the quickstart links in the `msg91_dev` skill do not work.
+- A real fresh-chat check still has to be done in a new chat (this chat already knew the answer).
