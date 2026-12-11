@@ -2,6 +2,10 @@
 
 Provider: MSG91. Module: Reports MCP. Owner: Rashi. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
+## 2026-12-11
+
+- **RCS logs and analytics for the Jio delivery re-check** (Done, Claude for Rashi): `GET /report/logs/rcs` (by agent and all) and `GET /report/analytics/rcs` (by date) all returned 200 and matched each other. Files: [Reports calls](2026-12-11-rcs-jio-delivery-recheck-api-calls.md), [RCS report](../rcs/2026-12-11-rcs-jio-delivery-recheck.md)
+
 ## 2026-12-10
 
 - **Write the quickstart rules from the bugs** (Done, Claude for Swayam): rules drafted from the tests and the 9 Dec QA canvas, approved by Swayam, saved as [QUICKSTART.md](QUICKSTART.md) and published on the quickstart page. Open: owner to re-test whether each bug is still present and trim rules that are fixed.

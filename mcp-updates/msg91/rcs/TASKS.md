@@ -2,6 +2,11 @@
 
 Provider: MSG91. Owner: Rashi. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
+## 2026-12-11
+
+- **Re-check Jio delivery failures RCS-SNT-01, RCS-SNT-04, RCS-SNR-01** (Partly done, Claude for Rashi): logs for 9 to 11 Dec show the bug is still present: `Trans_testrscfirstsanity` 9 of 9 failed with "Unauthorized", `iPromo_NewChange` 1 of 1 failed with "Failed to fetch token from jio parent", while `Promo_promo` delivered 9; both broken agents still show `integrated`. 7-day analytics: 12 of 56 delivered. Files: [report](2026-12-11-rcs-jio-delivery-recheck.md), [RCS calls](2026-12-11-rcs-jio-delivery-recheck-api-calls.md), [Reports calls](../reports/2026-12-11-rcs-jio-delivery-recheck-api-calls.md)
+  - Open: fresh send on both agents to get an 11 Dec result (waiting for approval).
+
 ## 2026-12-10
 
 - **Check the four RCS routes that returned 404** (Done, Claude for Yogesh): none of them exist in the docs, the msg91 dev MCP or the msg91-RCS code. They came from an agent that read the small RCS module instead of the full `msg91_rcs_dev` collection. Template content can't be edited (delete and re-create); `POST /rcs-client-panel/template-default-variables/` exists on master only and isn't documented yet (msg91-ui doesn't call it).
