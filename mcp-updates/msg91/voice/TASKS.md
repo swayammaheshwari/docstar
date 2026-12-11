@@ -4,6 +4,7 @@ Provider: MSG91. Module: Voice MCP (`msg91_voice_dev`). Owner: Swayam Maheshwari
 
 ## 2026-12-11
 
+- **Send the blank IVR screen correction to #voice-dev** (Done, Claude for Swayam): replied in the thread under our earlier message (11 Dec) with the short finding and a link to the [detailed report](2026-12-11-voice-ivr-blank-screen-check.md). Tanishka's DM was not corrected.
 - **Check the blank IVR screen in the panel** (Done, Claude for Swayam): reproduced on flows 2139 and 2135; the flow API returns full data but the editor throws `Cannot read properties of null (reading 'filter')` in `topLevelNodes`, so the canvas is empty for any flow. A panel front-end bug, not API-specific. [Report](2026-12-11-voice-ivr-blank-screen-check.md). Not yet told to the Voice team.
 - **Post the Voice items in #voice-dev** (Done, Claude for Swayam): short message on 11 Dec with the IDOR check, SIP password on GET, blank IVR screen and the buy-number and teams gaps (same items as the DM to Tanishka).
 - **Report the Voice items to Tanishka** (Done, Claude for Swayam): DM on 11 Dec with the possible IDOR on sip-credentials, the SIP password changing on every GET, the blank IVR screen from the QA canvas, and the missing buy-number and teams endpoints, with a link to the [re-check report](2026-12-10-voice-recheck.md). Waiting for her reply.
