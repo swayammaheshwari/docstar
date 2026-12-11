@@ -52,3 +52,31 @@ Response: **200**, 21 rows. Grouped (rows not copied because they hold phone num
 | iPromo_NewChange | failed | Failed to fetch token from jio parent. | 1 |
 
 Verdict: pass. Only the two agents in the bug fail on auth; `Promo_promo` delivers to the same test phone that read the messages.
+
+## Re-check at 16:31 IST
+
+### 5. All RCS logs, 9 to 11 Dec (again)
+`GET https://test.msg91.com/api/v5/report/logs/rcs`
+Query: `companyId=<company-id>&startDate=2026-12-09&endDate=2026-12-11&timeZone=+05:30&fields=submittedAt,status,clientName,projectId,failureReason,templateName,messageType,requestId,customerNumber&isMcpRequest=true`
+
+Response: **200**, 22 rows (one more than at 12:40). Grouped:
+
+| clientName | status | failureReason | rows |
+|---|---|---|---|
+| Promo_promo | read | Read by the user | 9 |
+| Promo_promo | failed | Unreachable number | 3 |
+| Trans_testrscfirstsanity | failed | Unauthorized: The request requires user authentication. | 9 |
+| iPromo_NewChange | failed | Failed to fetch token from jio parent. | 1 |
+
+The only new row is a `Promo_promo` rich card at 11 Dec 12:41 IST to another number, failed `Unreachable number`.
+Verdict: no new sends on `Trans_testrscfirstsanity` or `iPromo_NewChange` since 10 Dec; their last results are still the auth failures.
+
+### 6. RCS analytics by date, 5 to 11 Dec (again)
+`GET https://test.msg91.com/api/v5/report/analytics/rcs`
+Query: as call 3
+
+Response: **200** (`metadata` left out)
+```json
+{"total":{"total":57,"delivered":12,"read":12,"failed":45},"data":[{"date":"2026-12-05","total":16,"delivered":0,"failed":16},{"date":"2026-12-07","total":13,"delivered":2,"failed":11},{"date":"2026-12-08","total":6,"delivered":1,"failed":5},{"date":"2026-12-09","total":8,"delivered":0,"failed":8},{"date":"2026-12-10","total":13,"delivered":9,"failed":4},{"date":"2026-12-11","total":1,"delivered":0,"failed":1}]}
+```
+Verdict: pass; matches the logs (one send today, failed).

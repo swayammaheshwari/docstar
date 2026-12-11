@@ -20,6 +20,10 @@ Re-checked by Claude for Rashi through the `msg9-test` connector (MSG91 dev). Ca
 
 56 submitted, 12 delivered (all read), 44 failed. The canvas figure "3 of 218" was from an earlier window; the delivered share is still low, and the 9 delivered on 10 Dec all came from `Promo_promo`.
 
+## Re-check at 16:31 IST
+
+No new sends on either agent since 10 Dec. The only send today was a `Promo_promo` rich card (failed: unreachable number). Both agents still `integrated`. Status unchanged: still failing on the last data; a fresh send is needed to confirm today.
+
 ## Next step
 
 A fresh text send on each of the two agents, then a log read, to get a current result. Waiting for approval (sends a real RCS message).

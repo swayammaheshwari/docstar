@@ -21,3 +21,9 @@ Verdict: pass, but both failing agents are listed as `integrated`, with no sign 
 ## Not run yet
 
 - **Fresh send on `Trans_testrscfirstsanity` and `iPromo_NewChange`** (`POST /api/v5/rcs/send-rcs-message/bulk/`, `function_name: text_message`): sends a real RCS message, waiting for approval.
+
+### 2. List the company's non-disabled agents (re-check at 16:31 IST)
+`GET https://test.msg91.com/api/v5/rcs/check-rcs-integration/`
+
+Response: **200**, unchanged: `Trans_testrscfirstsanity`, `iPromo_NewChange` and `Promo_promo` all `integrated`.
+Verdict: no change.
