@@ -122,6 +122,14 @@ Verdict: pass.
 Same as 18 with `limit: 1`: `total_count` is "23". The number is removed.
 Verdict: pass. Block and unblock work end to end on the `/api/v5/panel/` routes; the `/api/v5/sms/` routes are the ones that fail (SMS-BLK-02 and SMS-BLK-04).
 
+### 21. Reproduce SMS-BLK-02 and SMS-BLK-04 on the old `/api/v5/sms/` routes
+`POST https://test.msg91.com/api/v5/sms/addBlockedNumbers`
+- Request `{ "mobile": "<phone>" }`: 200, `{"data":[],"status":"error","hasError":true,"errors":"Mobile Numbers Missing"}`. Verdict: reproduced.
+- Request `{ "mobiles": "<phone>" }`: same answer. Verdict: reproduced.
+
+`POST https://test.msg91.com/api/v5/sms/deleteBlockedNumbers`, request `{ "deleteAll": 0, "mobileNums": "<phone>" }`: 404, `{"type":"error","msg":"Route Missing"}`. Verdict: reproduced.
+Nothing was blocked by these calls.
+
 ## Not run
 The other 12 POST endpoints: addClientByReseller, updateUserAccountStatus, enableDisableDoubleDecode, enableDisableIP, insertIp, addBalanceToClient, resellerMobileNoChange, changeDemoStatus, updateUserRole, changeUserPassword, updatePricing, editUserProfile. Reasons: they all act on an existing client `userId` (this account has no clients), they change reseller accounts (balance, password, pricing, status, mobile number, IP security), the collection has no request bodies for them yet (they were added without), and the three reseller GETs above already answer 401. Waiting for the user's yes and a body for each.
 
