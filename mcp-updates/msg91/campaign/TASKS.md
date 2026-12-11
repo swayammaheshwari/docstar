@@ -4,6 +4,8 @@ Provider: MSG91. Owner: Rashi. Newest date first. Rules: [memory/log-every-task-
 
 ## 2026-12-11
 
+- **Re-test SCC-11: SMS step changed to WhatsApp** (Done, Claude for Rashi): on a clean SMS campaign (id 11566), `PUT /{slug}/flowActions/{id}` with `{"channel_id":3}` returned 200; the step became WhatsApp with SMS settings and no number, stayed completed, and the campaign stayed complete and active. The start type still says SMS and the launch form asks only for mobiles. Still open (High). Test campaign archived. Files: [report](2026-12-11-campaign-scc11-retest.md), [API calls](2026-12-11-campaign-scc11-retest-api-calls.md)
+  - Open: send to the Campaign team: reject or ignore a channel change on a node, or validate the new channel and recalculate completeness.
 - **Add the campaign count rule to the quickstart and re-test** (Partly done, Rashi with Claude): Rashi published the rule on the Campaign "Overview and quickstart" page; following it gives 4,721 (all, drafts included) plus 12 archived, the same as before. The publish overwrote the rest of that page. Files: [report](2026-12-11-campaign-count-check.md), [API calls](2026-12-11-campaign-count-check-api-calls.md)
   - Done (17:27 IST, Rashi): page restored and published with sections 1 to 9, the count rule as section 8 with the full URL, and a checklist item.
   - Open: the page description was regenerated and now only talks about campaign counts (it shows in the collection `llms.txt`); set it back to a general overview description.
