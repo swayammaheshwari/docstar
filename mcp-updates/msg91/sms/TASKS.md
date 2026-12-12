@@ -2,6 +2,10 @@
 
 Provider: MSG91. Module: SMS dashboard MCP (`msg91_sms_dashboard`). Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
+## 2026-12-12
+
+- **Ask Yogesh about SMS-CON-03 in the BUGS canvas** (Done, Claude for Swayam): sent Yogesh a Slack DM with the SMS-CON-03 bug (`GET /api/v5/flows` rejects the Bearer token) and asked whether it is in the canvas. Link to [SMS-B03](2026-12-09-sms-bugs-index.md). Waiting for his answer.
+
 ## 2026-12-11
 
 - **List missing endpoints for Lalit** (Done, Claude for Swayam): checked the SMS dashboard, Reports and Numbers collections. 9 SMS endpoints are missing (archived list, CSV bulk send, fallback, duplicate, export, manual send, add sender id, delete webhook, edit blocked-number scopes); unblock and message decoding exist. [List](2026-12-11-missing-endpoints-for-lalit.md). Not sent to anyone.
