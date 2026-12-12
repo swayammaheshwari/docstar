@@ -6,7 +6,7 @@
 
 If you see a problem in the DocStar MCP itself (the DocStar connector, `mcp.docstar.io/connector/<slug>` servers, or the DocStar tools such as `list_collections`, `get_mcp_server`, `create_page`, `publish_pages`, `call_any_api_of_docstar`), report it in Slack **#docstar-internal** (`C08QNJNSA2D`, private). Do this in the same task, even if the problem is not what you were asked to look at.
 
-This is about DocStar's own tooling. A bug in an MSG91 service found while testing goes to that service's bug channel instead (see `data/service-channels.json`).
+This is about DocStar's own tooling. A bug in an MSG91 service found while testing goes to that service's bug channel instead (see `mcp-updates/data/service-channels.json`).
 
 ## Why
 

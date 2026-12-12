@@ -15,7 +15,7 @@ Hierarchy: `provider > service (module) > date > task`. The log file sits in the
 - Link the detail files (test report, API calls, bug index, fix plans). Link by relative path.
 - Put follow-ups that came out of a task under it as a sub-bullet marked `Open:`; when one is finished, move it to its own Done bullet.
 - Work that spans services gets one bullet in each service log it touched.
-- Repo-wide work that belongs to no service (hub, registry, memory, schedules) goes to `work-updates/` as usual.
+- Repo-wide work that belongs to no service (hub, registry, memory, schedules) goes to `reports/work-updates/` as usual.
 - Same redaction rules as everywhere: no tokens, phone numbers, emails or internal ids.
 - Keep the module's `ABOUT.md` "In this folder" list correct (it should mention `TASKS.md`).
-- The daily work update (`work-updates/<name>/YYYY-MM-DD.md`) includes a "Done in the docstar repo (task logs)" section built from today's `TASKS.md` entries, so keep them accurate.
+- The daily work update (`reports/work-updates/<name>/YYYY-MM-DD.md`) includes a "Done in the docstar repo (task logs)" section built from today's `TASKS.md` entries, so keep them accurate.

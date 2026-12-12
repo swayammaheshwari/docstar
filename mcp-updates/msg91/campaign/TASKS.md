@@ -1,8 +1,5 @@
 # Campaign and OneAPI: task log
 
-<<<<<<< HEAD
-Provider: MSG91. Module: Campaign MCP. Owner: Rashi. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
-=======
 Provider: MSG91. Owner: Rashi. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
 ## 2026-12-11
@@ -24,7 +21,6 @@ Provider: MSG91. Owner: Rashi. Newest date first. Rules: [memory/log-every-task-
   - Open: `msg91-quickstart.docstar.io` pages return 404 (Campaign, RCS, Reports, llms.txt).
 - **Check the "inconsistent campaign counts" bug (4,717 / 4,148 / 4,147)** (Done, Claude for Rashi): 13 read calls on `GET /campaigns`. Not an API bug: the default list counts only complete and active campaigns (4,149 today), `getAll=true` counts every campaign (4,721); the parts add up (4,149 + 18 inactive + 554 drafts). Totals are stable on repeat and paging the full list gave 4,149 unique ids with no repeats. The chats reported different filters without saying so. Files: [report](2026-12-11-campaign-count-check.md), [API calls](2026-12-11-campaign-count-check-api-calls.md)
   - Done: count rule published on the quickstart page (bullet above).
->>>>>>> origin/main
 
 ## 2026-12-10
 
