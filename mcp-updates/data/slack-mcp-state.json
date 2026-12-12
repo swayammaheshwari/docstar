@@ -1,13 +1,13 @@
 {
   "channelId": "C0CQ99TDQKW",
-  "lastTs": "1796996684.381239",
+  "lastTs": "1797077688.606909",
   "canvasId": "F0CQQEND2AH",
-  "canvasHash": "d83204eb4ab41ae5d114912d6f8ae3abd4a4edc6ecfece816e0a0f63c6a33aa7",
+  "canvasHash": "f2eafef0ae0d2499cfdfbde0c0f0ed1af81ecd2af79cfb8c4d735d34662aad9a",
   "extraCanvases": [
     {
       "canvasId": "F0CRM4BFC82",
       "title": "MCP issues by side (11 Dec)",
-      "lastCheckedNote": "synced 2026-12-11; no hash stored yet"
+      "lastCheckedNote": "checked 2026-12-12; hash not computed, content matches 11 Dec sync"
     }
   ]
 }
