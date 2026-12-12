@@ -2,6 +2,10 @@
 
 Provider: MSG91. Owner: Rashi. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
+## 2026-12-12
+
+- **Archived segments** (Done, Claude for Rashi): list archived with `onlyTrashed=true` (87 in the default phonebook); restore documented (legacy PATCH), not run; possible MSG91 bug: a segment past its `permanently_deleted_on` date is still listed. Files: [check](2026-12-12-segmento-archived-segments.md)
+
 ## 2026-12-11
 
 - **Check the 8 reported missing Segmento endpoints** (Done, Claude for Rashi): 6 exist and were run (create phonebook via Subscription, edit phonebook, column masking and visibility, token create/list via OTP tokens, plan name via Subscription `companyPlans`); CSV import is documented but needs a file upload, which the MCP cannot send; tokens have no delete. Found a P1: the edit-phonebook response leaks the account authkey. Created phonebook 3983 "Testing Hedwig L2" (freesegmento, ₹1.26). Files: [test report](2026-12-11-segmento-endpoint-gaps-test-report.md), [API calls](2026-12-11-segmento-api-calls.md)
