@@ -2,6 +2,12 @@
 
 Provider: MSG91. Module: Voice MCP (`msg91_voice_dev`). Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
+## 2026-12-12
+
+- **Create IVR flow `qa_user_test_flow` with playback step `qa_user_test_play`** (Done, Claude for Rashi): through the msg9-test connector, after Rashi's yes, `POST /api/v5/voice/flow/` created flow 2141 (`module_type: flow`, time zone Asia/Kolkata), and a second `POST /api/v5/voice/flow/` with `module_type: playback` and `flow_id: 2141` added playback step 2378. A read-back with `GET /api/v5/voice/flow/2141` shows the step in the flow. Five calls, no crashes. [API calls](2026-12-12-voice-ivr-flow-create-api-calls.md)
+  - Open: the step has no audio file and the flow has no start step, so both show `is_completed: 0` and the flow can't run a call yet. Needs a voice file chosen by Rashi and a yes for the `PUT /api/v5/voice/flow/` update.
+  - Open: the Voice quickstart page named in the `quickstart-msg91-dev` skill (`msg91-quickstart.docstar.io/voice.md`) could not be fetched (client error); the Voice overview page was used instead.
+
 ## 2026-12-11
 
 - **Close the Voice items on the Report canvas** (Done, Claude for Swayam): VOICE block in the issues callout now shows add number, teams and the blank IVR editor as closed with Tanishka's replies, and the +91 fix. Quickstart links use the GitHub Pages URL.
