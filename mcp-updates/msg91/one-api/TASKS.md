@@ -1,9 +1,21 @@
 # OneAPI: task log
 
 Provider: MSG91. Owner: Rashi. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
+<<<<<<< HEAD
+=======
+
+## 2026-12-11
+
+- **Re-test object `sendTo` (OA-ERR-08) and the SQL-looking value block (OA-BRK-07)** (Done, Claude for Rashi): object `sendTo` still answers "queued" and is then dropped with no run and no refused-run entry (no SMS sent): still open (MSG91). A normal apostrophe (`D'Souza`) goes through. A SQL-looking name gets a 403 Cloudflare HTML page from **sokt.io**, the connector's host, not from MSG91: a connector-side problem. A123 part not re-run (already delivered, not a bug). Files: [report](2026-12-11-oneapi-sendto-firewall-retest.md), [API calls](2026-12-11-oneapi-sendto-firewall-retest-api-calls.md)
+  - Open: report the sokt.io firewall block in #docstar-internal (waiting for Rashi's yes).
+  - Open: send object `sendTo` to MSG91 (reject with 412 or log it as refused).
+- **Re-test missing variables (OA-VAR) and malformed email (OA-EML)** (Done, Claude for Rashi): two approved runs of `yestemailotp`. With 6 of 7 variables missing, the API answered "queued", the run was Completed and the email was Submitted with blanks: the API still accepts it ("fixed" only on our side, quickstart section 3). With `boss@`, the API answered "queued", then the request failed "Not a valid Email Address" (plus a 404 "No Data Found" request) while the run shows Completed: still open. Files: [report](2026-12-11-oneapi-variables-email-retest.md), [API calls](2026-12-11-oneapi-variables-email-retest-api-calls.md)
+  - Open: add a quickstart line for valid email addresses; send both to MSG91 (check variables and emails at request time).
+>>>>>>> origin/main
 
 ## 2026-12-10
 
+- **Push step "No data Found!"** (Done, Claude for Rashi): reproduced on `hedwig-push-test` to Rashi's number: run Completed, step request Failed "No data Found!" (no registered device). MSG91: wrong Completed status, unclear message; docs: push recipient field missing. Files: [test](2026-12-10-push-no-data-found-test.md)
 - **Canvas status for every OneAPI line** (Done, Claude for Rashi): all OneAPI and Batch 5 OneAPI lines marked fixed (for the AI), dependent on MSG91 or not a bug. Files: [canvas re-check](2026-12-10-one-api-canvas-recheck.md)
 - **A123 SMS (OA-LLM-08)** (Done, Claude for Rashi): the 8 Dec 17:30 SMS is in the log and delivered; a new run of `harshad-one-api` to Rashi's number (with her yes) was delivered and she received it. The "never appears in the SMS log" part of line 7 is not a bug. Files: [canvas re-check](2026-12-10-one-api-canvas-recheck.md)
 - **Fresh-chat test of the quickstart** (Done, Rashi): a run of a slug that doesn't exist was stopped by the AI after a 404, with the real flows listed; in another chat the AI asked for `var1` before running `harshad-one-api`. Both pass.

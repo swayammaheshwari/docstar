@@ -16,12 +16,11 @@ Virtual numbers and long codes: receive and reply to SMS, missed-call services, 
 
 ## Testing so far
 
-Read endpoints tested on 10 Dec (12 calls, 6 findings): [test report](2026-12-10-numbers-read-test.md), [API calls](2026-12-10-numbers-read-api-calls.md). Write endpoints (integrate, update, delete callbacks) not run yet. QA canvas (9 Dec, batch 2) found 1 medium and 1 low failure plus observations.
+Read endpoints tested on 10 Dec (12 calls, 6 findings): [test report](2026-12-10-numbers-read-test.md), [API calls](2026-12-10-numbers-read-api-calls.md). Write endpoints tested the same day (7 calls, 5 findings, 1 crash): [test report](2026-12-10-numbers-write-test.md), [API calls](2026-12-10-numbers-write-api-calls.md). QA canvas (9 Dec, batch 2) found 1 medium and 1 low failure plus observations.
 
 ## Still to test
 
 - Re-test the QA findings: setting HELLO inbound without a balance check (NUM-UPD-13), a keyword added with a reused webhook URL (NUM-LLM-03), unmasked callback headers, a callback deleted without confirmation (NUM-DEL-01), the rename response with an empty callbacks list, and the search total mismatch (2 vs 3).
-- Write tests: integrate a number, update an integration (name, inbound setting, keywords), delete callbacks. Each needs a yes.
 - Verify dial plan pricing with a real plan or subscription id.
 - Note the gap: no release of integrated numbers.
 

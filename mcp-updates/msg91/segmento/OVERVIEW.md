@@ -15,7 +15,7 @@ Customer segmentation: filter the phonebook by demographics, behaviour and event
 
 ## Testing so far
 
-Quickstart written and published; no endpoint test is logged in this repo.
+Quickstart written and published. 2026-12-11: endpoint-gap check of create/edit phonebook, CSV import, column masking and visibility, tokens and plan name ([report](2026-12-11-segmento-endpoint-gaps-test-report.md)).
 
 ## Still to test
 

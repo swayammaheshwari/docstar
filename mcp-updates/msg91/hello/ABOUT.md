@@ -4,10 +4,10 @@
 
 ## About
 - **Owner:** Swayam Maheshwari (assigned 2026-12-10).
-- **MCP servers:** none listed in `data/mcps.json`.
+- **MCP servers:** none listed in `mcp-updates/data/mcps.json`.
 - **Product page:** https://msg91.com/hello
 - **Help center:** https://msg91.com/help
-- The Hello MCP is at https://mcp.msg91.com/ (a white-labelled `https://hello-mcp.msg91.com` is planned). API reference: https://hello.docstar.io/. It is not in `data/mcps.json`, which lists a different DocStar org.
+- The Hello MCP is at https://mcp.msg91.com/ (a white-labelled `https://hello-mcp.msg91.com` is planned). API reference: https://hello.docstar.io/. It is not in `mcp-updates/data/mcps.json`, which lists a different DocStar org.
 - Update page: [2026-12-09-hello-mcp.html](2026-12-09-hello-mcp.html).
 
 ## In this folder

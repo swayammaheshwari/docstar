@@ -2,6 +2,11 @@
 
 Provider: MSG91. Module: Reports MCP. Owner: Rashi. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
+## 2026-12-11
+
+- **RCS logs and analytics for the Jio delivery fresh-send re-test** (Done, Claude for Rashi): `GET /report/logs/rcs` (by agent, by request id, today) and `GET /report/analytics/rcs` (by date) all returned 200 and matched each other; the logs show all 5 new messages failed and the variables filled in correctly. Files: [Reports calls](2026-12-11-rcs-jio-delivery-retest-api-calls.md), [RCS report](../rcs/2026-12-11-rcs-jio-delivery-retest.md)
+- **RCS logs and analytics for the Jio delivery re-check** (Done, Claude for Rashi): `GET /report/logs/rcs` (by agent and all) and `GET /report/analytics/rcs` (by date) all returned 200 and matched each other. Files: [Reports calls](2026-12-11-rcs-jio-delivery-recheck-api-calls.md), [RCS report](../rcs/2026-12-11-rcs-jio-delivery-recheck.md)
+
 ## 2026-12-10
 
 - **Canvas re-check, Batch 3 Reports** (Done, Claude for Rashi): REP-ANL-02, exports, REP-LOG-01/02 and REP-WHK-02 fixed; timezone and WhatsApp "submitted" counts still MSG91's. Files: [re-check](2026-12-10-reports-recheck.md)

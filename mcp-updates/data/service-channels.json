@@ -1,0 +1,12 @@
+{
+  "_note": "Slack channel where bugs for each MSG91 service are sent. Keys match mcp-updates/msg91/<service>. To send a bug for a service, post to its channelId (slack_send_message). Add a service here when its dev channel is known.",
+  "msg91": {
+    "voice": {
+      "channelId": "C0BGKLKKA8H",
+      "channelName": "voice-dev",
+      "purpose": "Voice dev team channel: send Voice MCP bugs here",
+      "lastBugReport": "2026-12-11 (message ts 1796970076.882449)",
+      "reportFormat": "Bold title with date and environment, then P2 bugs numbered, then P3/docs bullets, then 'Needs a decision', then links to the repo report and api-calls files. No secrets."
+    }
+  }
+}

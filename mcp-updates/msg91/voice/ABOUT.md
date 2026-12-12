@@ -3,7 +3,7 @@
 **MSG91 service.** Voice API: calls, click-to-call and call masking, IVR flows, call monitoring, bulk voice messages and browser calling.
 
 ## About
-- **Bug channel:** Slack #voice-dev (`C0BGKLKKA8H`). Send Voice bugs there (saved in [`data/service-channels.json`](../../../data/service-channels.json)).
+- **Bug channel:** Slack #voice-dev (`C0BGKLKKA8H`). Send Voice bugs there (saved in [`mcp-updates/data/service-channels.json`](../../data/service-channels.json)).
 - **Owner:** Swayam Maheshwari.
 - **MCP servers:** `msg91_voice_dev` (dev) at `https://mcp.docstar.io/connector/<slug>`.
 - **Product page:** https://msg91.com/voice

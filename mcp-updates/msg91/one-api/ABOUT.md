@@ -4,10 +4,10 @@
 
 ## About
 - **Owner:** Rashi.
-- **MCP servers:** none listed in `data/mcps.json`.
+- **MCP servers:** none listed in `mcp-updates/data/mcps.json`.
 - **Product page:** https://msg91.com/one-api
 - **Help center:** https://msg91.com/help
-- No dedicated server in `data/mcps.json`. It was tested as the OneAPI module of the MSG91 test connector.
+- No dedicated server in `mcp-updates/data/mcps.json`. It was tested as the OneAPI module of the MSG91 test connector.
 
 ## In this folder
 - `OVERVIEW.md`: what the service is, where its servers and docs are, and what is left to test.

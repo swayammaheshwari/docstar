@@ -14,6 +14,8 @@ Docs: https://app.docstar.io/p/llms.txt?collectionId=6WdEzKH_x2Bx
 
 * **Totals can disagree with rows.** A search can return fewer numbers than its total says: show both and say so.
 
+* **Dial plan pricing** needs a `subscription_id` (the company plan id of a Numbers plan, from the subscriptions company plans list) or a real `dial_plan_id`. Small ids like 1 to 3 return 404, and a plan with no dial plan returns 404 "dial plan not found": say so, don't retry. `pricing` has no currency or unit, so don't guess one.
+
 * **Not possible:** integrated numbers can't be released through the API.
 
 ### Checklist

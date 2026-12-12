@@ -2,6 +2,10 @@
 
 Provider: MSG91. Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
+## 2026-12-11
+
+- **Create a Segmento phonebook and read its plan name** (Done, Claude for Rashi): previewed and ran Subscribe to a plan (freesegmento, ₹1.26) with `phonebook_data`, which created phonebook 3983; `companyPlans?ms_id=2&search=<phonebook>` gives the plan name (864 is on Cruiser). Mismatches: subscribe answers 201 (docs: 200), and the plan keeps the old phonebook name after a rename. Files: [API calls](2026-12-11-subscription-api-calls.md), [Segmento report](../segmento/2026-12-11-segmento-endpoint-gaps-test-report.md)
+
 ## 2026-12-10
 
 - **Add the Subscription overview page** (Done, Claude for Swayam): [OVERVIEW.md](OVERVIEW.md) with the servers, docs links, quickstart page, test status and what is left to test.
