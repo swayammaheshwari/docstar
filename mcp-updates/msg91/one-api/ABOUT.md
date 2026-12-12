@@ -12,5 +12,6 @@
 ## In this folder
 - `OVERVIEW.md`: what the service is, where its servers and docs are, and what is left to test.
 - `TASKS.md`: task log for this module, newest date first.
+- `2026-12-10-one-api-bug-check.md` and `2026-12-10-one-api-api-calls.md`: bug check (8 to 10 Dec: our bugs and MSG91 bugs) and every call behind it.
 - `YYYY-MM-DD.md`: one file per day with the MCP test updates posted in Slack #msg91-mcp-update for this service, written by the hourly sync.
 - Update pages: `YYYY-MM-DD-<name>.html` or `.md`, added by hand.

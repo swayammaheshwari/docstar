@@ -2,7 +2,7 @@
 
 Run by Claude for Swayam through the msg9-test connector (MSG91 dev, `mcp.docstar.io/connector/msg91_dev`), base `https://test.msg91.com/api/v5/campaign/api` (OneAPI: `/api/v5/oneapi/api`), Bearer auth filled in by the connector. Only GET calls; nothing was created, changed or sent.
 
-API calls with payloads and responses: [Campaign](2026-12-10-campaign-api-calls.md), [OneAPI](../one-api/2026-12-10-one-api-api-calls.md).
+API calls with payloads and responses: [Campaign](2026-12-10-campaign-api-calls.md), [OneAPI](../one-api/2026-12-10-one-api-read-round-api-calls.md).
 
 ## Result
 

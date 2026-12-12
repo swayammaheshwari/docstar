@@ -20,6 +20,10 @@ Provider: MSG91. Owner: none (common area, see `data/owners.json`). Newest date 
 
 ## 2026-12-10
 
+- **Found: DocStar's page-content API empties pages** (Open follow-up, Claude for Rashi): `POST /pages/{id}/ydoc` answers success but the page is saved empty; this caused the 11:49 wipe and the campaign and segmento wipes. Corrects the earlier "open editor tab" and "bulk update" notes. Files: [bug](2026-12-10-docstar-ydoc-empties-pages.md)
+  - Open: report in #docstar-internal.
+- **Found: 11 quickstart pages emptied at 11:49 IST** (Open follow-up, Claude for Rashi): one bulk update at 11:49:15 IST (same second as the "Add quickstart rules from bugs for 12 MSG91 services" commit) left rcs, sms, email, whatsapp, numbers, voice, reports, push notification, nameplate, otp widget and short url published empty. Campaign and OneAPI, RCS and Reports were republished by Rashi; subscription was republished separately.
+  - Open: republish the other empty pages from each module's `QUICKSTART.md`.
 - **Add a Subscription section to the msg91 dev skill** (Done, Claude for Yogesh): "Things that come with a plan: use Subscription" in `quickstart-dummy-msg91`: Subscribe to a plan is the only way to create a Segmento phonebook, an Invisible OTP widget, a Numbers longcode, a Voice DID or extra Hello inboxes, and it charges the wallet, so it needs a yes. Checked by loading the skill through the MCP.
 - **Re-check the Batch 1 bugs on the msg91 dev MCP** (Done, Claude for Yogesh): Email reports endpoints still return zeros, OTP sends fixed, `/api/v5/flows` still an auth error inside a 200, push template XSS still stored. Details in each module's log.
 - **Re-check the connector body-`url` bug** (Done, Claude for Yogesh): still live. A call whose JSON body has a `url` key is sent to that URL with the user's token. Security issue reported (details kept in Slack).
