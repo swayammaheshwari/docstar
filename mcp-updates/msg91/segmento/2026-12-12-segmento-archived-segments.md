@@ -22,3 +22,10 @@ Possible MSG91 bug: segment "time track" was archived on 5 Sep 2026 with `perman
 1. `GET /v1/phonebooks/<default>/segments?onlyTrashed=true&itemsPerPage=5&include_fields=name,deleted_at,permanently_deleted_on,updated_at` → **200**, 5 of 87 (`totalEntityCount` 87). Newest: `pathOperator_testing` archived 17 Nov, purge 2027-02-15. Oldest on page: `time track` archived 5 Sep, purge 2026-12-04. `query` comes back `null` for archived segments.
 2. Same with `onlyTrashed=1` → **200**, same 87.
 3. Docs read: Segments module listing, "List segments", "Restore a segment (legacy `/api`)".
+
+## Follow-up: archive a real segment (with Rashi's yes)
+
+4. `DELETE /v1/phonebooks/<default>/segments/6722` (`pathOperator_testing_2`: 0 contacts, 0 automations, never used) → **200** `{"errors":"This action is unauthorized.","hasError":true,"status":"fail"}`.
+5. `GET /v1/phonebooks/<default>/segments?search=pathOperator_testing_2&withTrashed=true` → **200**, the segment is still live (`deleted_at: null`). Nothing changed.
+
+Result: **Batch 5 #8 "DELETE segment returns unauthorized" is still open (MSG91).** The 10 Dec "likely fixed" was wrong: a delete on a missing id returns "Segment Not Found" because the segment is looked up before the permission check. The signed-in user lacks the **Segment delete/restore** permission, or the permission check is broken; MSG91 to say which. Restore could not be tested either (same permission).

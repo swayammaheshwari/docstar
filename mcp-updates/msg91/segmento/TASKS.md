@@ -4,7 +4,7 @@ Provider: MSG91. Owner: Rashi. Newest date first. Rules: [memory/log-every-task-
 
 ## 2026-12-12
 
-- **Archived segments** (Done, Claude for Rashi): list archived with `onlyTrashed=true` (87 in the default phonebook); restore documented (legacy PATCH), not run; possible MSG91 bug: a segment past its `permanently_deleted_on` date is still listed. Files: [check](2026-12-12-segmento-archived-segments.md)
+- **Archived segments** (Done, Claude for Rashi): list archived with `onlyTrashed=true` (87 in the default phonebook); restore documented (legacy PATCH), not run; possible MSG91 bug: a segment past its `permanently_deleted_on` date is still listed. Archiving a real segment (with Rashi's yes) returned "This action is unauthorized.": Batch 5 #8 still open. Files: [check](2026-12-12-segmento-archived-segments.md)
 
 ## 2026-12-11
 

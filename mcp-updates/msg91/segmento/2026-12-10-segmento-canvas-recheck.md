@@ -22,7 +22,7 @@ None.
 | Restore is by whole day | By design. Fixed for the AI: quickstart section 6 warns first |
 | Restore log lag (DIR-04) | Not reproduced: deleted-contacts log answered in 2.2 s |
 | LLM corrected itself | Not a bug |
-| Batch 5 #8: DELETE segment "unauthorized" | Likely fixed: a delete on a missing segment answers "Segment Not Found", not "unauthorized" (no real segment archived; the default phonebook is at the 50-segment limit) |
+| Batch 5 #8: DELETE segment "unauthorized" | Still open (MSG91): a real delete on 12 Dec returned "This action is unauthorized." See 2026-12-12-segmento-archived-segments.md |
 | Batch 5 #8: event type lookup "unauthorized" | Fixed: works. New MSG91 bug: `itemsPerPage` breaks it ("invalid argument to $limit") |
 | Batch 5 #8: errors as HTTP 200 | MSG91 (same as line 1) |
 | Batch 5 #2: Segmento DEL-01 deleted without asking | Fixed for the AI: quickstart section 6; not yet tried in a fresh chat |
