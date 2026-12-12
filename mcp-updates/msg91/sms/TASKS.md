@@ -4,6 +4,7 @@ Provider: MSG91. Module: SMS dashboard MCP (`msg91_sms_dashboard`). Owner: Swaya
 
 ## 2026-12-12
 
+- **Re-run SMS-BLK-02 and SMS-BLK-04 on the panel routes** (Done, Claude for Swayam): with Swayam's yes, blocked and then unblocked his number; both pass and the list matches. The list route is POST, and a GET returns "Invalid Request". [Calls 22 to 26](2026-12-11-sms-new-endpoints-api-calls.md)
 - **Ask Yogesh about SMS-CON-03 in the BUGS canvas** (Done, Claude for Swayam): sent Yogesh a Slack DM with the SMS-CON-03 bug (`GET /api/v5/flows` rejects the Bearer token) and asked whether it is in the canvas. Link to [SMS-B03](2026-12-09-sms-bugs-index.md). Waiting for his answer.
 
 ## 2026-12-11

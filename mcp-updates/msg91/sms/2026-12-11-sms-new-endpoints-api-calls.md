@@ -137,3 +137,26 @@ The other 12 POST endpoints: addClientByReseller, updateUserAccountStatus, enabl
 - Reseller endpoints answer 401 for this account.
 - Several virtual-number and phonebook GETs return `hasError: true` with `status: success` and a `text/html` content type.
 - callbackurl, replymessage and email return an empty 200.
+
+## Re-run on 12 Dec 2026 (SMS-BLK-02 and SMS-BLK-04 on the panel routes)
+
+### 22. Block (panel route)
+`POST https://test.msg91.com/api/v5/panel/addBlockedNumbers`, request `{ "countryCode": 91, "mobileNums": "<phone>" }`
+Response 200: `{"data":{"msg":"Numbers blocked successfully"},"status":"success","hasError":false,"errors":[]}`
+Verdict: pass.
+
+### 23. List with GET (wrong method)
+`GET https://test.msg91.com/api/v5/panel/getBlockedNumbers` returns 200 with `status: error`, `errors: ["Invalid Request"]`. The list is a POST route (call 18). Docs should say POST.
+Verdict: gap, not a crash.
+
+### 24. List after block
+`POST .../getBlockedNumbers` with `{ "page": 1, "limit": 50 }`: `total_count` "25", the number is in the list.
+Verdict: pass.
+
+### 25. Unblock
+`POST .../deleteBlockedNumbers`, request `{ "deleteAll": 0, "mobileNums": "<phone>" }`. Response 200: "Number Removed Successfully".
+Verdict: pass.
+
+### 26. List after unblock
+Same as call 24: `total_count` "24", the number is gone. The total was 23 on 11 Dec and 24 before this block, so one other number was added to the account in between (not by this test).
+Verdict: pass. Block, list and unblock still work end to end on the panel routes.
