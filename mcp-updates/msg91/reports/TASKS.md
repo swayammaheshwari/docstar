@@ -2,6 +2,11 @@
 
 Provider: MSG91. Module: Reports MCP. Owner: Rashi. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
+## 2026-12-12
+
+- **Re-test REP-LOG-15, log time zones** (Done, still failing; Claude for Rashi): 4 read-only calls to `GET /report/logs/sms` and `GET /report/logs/otp` (10 to 12 Dec, default zone and `timeZone=+00:00`). SMS: `deliveryTime` is 5h30 behind on all Delivered rows, while most Failed rows show it equal to `sentDateTime`, so the column mixes two zones. OTP is worse: `sentDateTime` is 11h after `requestDate` and `deliveryTime` 5h30 after it, so the log shows times later than the moment of the call. `timeZone` moves every column by the same amount, so the wrong values are stored, not converted. [API calls](2026-12-12-rep-log-15-timezone-retest-api-calls.md)
+  - Open: tell the MSG91 dev who has REP-LOG-15 about the OTP `sentDateTime` (+11h) and `deliveryTime` (+5h30) errors, which the canvas doesn't mention yet.
+
 ## 2026-12-11
 
 - **RCS logs and analytics for the Jio delivery fresh-send re-test** (Done, Claude for Rashi): `GET /report/logs/rcs` (by agent, by request id, today) and `GET /report/analytics/rcs` (by date) all returned 200 and matched each other; the logs show all 5 new messages failed and the variables filled in correctly. Files: [Reports calls](2026-12-11-rcs-jio-delivery-retest-api-calls.md), [RCS report](../rcs/2026-12-11-rcs-jio-delivery-retest.md)
