@@ -4,7 +4,7 @@ Provider: MSG91. Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log
 
 ## 2026-12-14
 
-- **Test every Nameplate API** (Blocked, Claude for Rashi): 89 endpoints in the OpenAPI file. 4 of 20 reads passed and 16 returned 403 `insufficient_scope`, because the owner account has every Nameplate permission at 0. 69 write endpoints were not run. Files: [test report](2026-12-14-nameplate-test-report.md), [API calls](2026-12-14-nameplate-api-calls.md)
+- **Test every Nameplate API** (In progress, Claude for Rashi): run 1 was blocked because the owner had every Nameplate permission at 0. Run 2, after access was granted, passed 38 of 38 read and search calls, with 1 mismatch (List messages shows the wrong `content_expires_at`) and 4 smaller findings. The 67 write endpoints are not run yet. Files: [test report](2026-12-14-nameplate-test-report.md), [API calls](2026-12-14-nameplate-api-calls.md)
 
 ## 2026-12-10
 
