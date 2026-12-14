@@ -1315,3 +1315,13 @@ Request:
 ```
 Response: **200**, `content-type: text/html; charset=UTF-8`, body empty (`""`).
 Verdict: **fail (confirmed)**: no JSON envelope (`status`, `data`, `hasError`) as every other endpoint returns, so a client cannot tell what happened. The endpoint is also missing from the server's OpenAPI.
+
+### 116-117. List inbox 2 messages twice in a row (does expiry change per call?)
+`GET https://test.msg91.com/api/v5/namePlate/v1/inboxes/<inbox_np2>/messages` at 09:03:48 and at 09:03:52 UTC, with no new mail in between.
+Response: **200** both times, with identical values. Rows, newest first: sequence 4 = occurred_at +0 days, sequence 3 = +1 day, sequence 1 = +2 days.
+Verdict: the value does **not** change from calling again. It changes only when new mail moves rows down the list. At 08:16 UTC, sequence 1 was the only row and showed +0 days (equal to its time). Now it is the 3rd row and shows +2 days.
+
+### 118. Read the same message
+`GET https://test.msg91.com/api/v5/namePlate/v1/messages/<msg_in>`
+Response: **200**, `content_expires_at` 2027-01-13T08:16:20Z (+30 days, correct). Also `"in_reply_to": "0"` on a mail that is not a reply; it should be null.
+Verdict: the list value is wrong and the single read is right. **New:** `in_reply_to` is the string "0" instead of null.

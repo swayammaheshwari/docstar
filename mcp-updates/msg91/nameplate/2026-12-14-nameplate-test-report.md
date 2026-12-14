@@ -42,13 +42,13 @@ Test data: agent `testing-hedwig-np-renamed`, inboxes `testing-hedwig-np@` and `
 | Bug | Result |
 | --- | --- |
 | Phantom thread | **Confirmed.** Every new inbound conversation makes 2 threads: the real one and an empty one (`message_count` 1, `messages` []). A hidden message row leaves gaps in the sequence numbers (qa-support: 3 and 6) and inflates `message_count` (inbox 1 reply thread: 3, but holds 2). Seen in qa-support@, both of our test inboxes and agent-divyanshu@ (18 Nov). |
-| Drifting expiry | **Confirmed, root cause found.** List messages sets `content_expires_at` = occurred_at + (row position) days, newest first. The top row always equals the send time, and every new mail pushes the others one day later. Same as finding 1. |
+| Drifting expiry | **Confirmed, root cause found.** Two list calls in a row return the same values, so it does not grow per call. It grows when new mail pushes a row down. List messages sets `content_expires_at` = occurred_at + (row position) days, newest first. The top row always equals the send time, and every new mail pushes the others one day later. Same as finding 1. |
 | 502 on bad name | **Not reproduced.** `local_part` "bad name!!" returns a clean 400 `validation_failed` with a clear message, and no inbox is made. Ask QA which field held the bad name. |
 | Grant response format | **Confirmed.** `POST /v1/inboxes/{id}/grants` returns 200 with an empty `text/html` body, not the JSON envelope. It is also missing from the server's OpenAPI. |
 | Auth docs | **Confirmed.** This is our side; see "Our side" item 3. |
 | Plan renewal date | **Confirmed.** Still 2026-12-01 on an active plan. Credits are now 4992. |
 
-Also seen: after a revise, the thread keeps the old subject.
+Also seen: after a revise, the thread keeps the old subject. A mail that is not a reply shows `in_reply_to: "0"` instead of null.
 
 ## What works well
 
