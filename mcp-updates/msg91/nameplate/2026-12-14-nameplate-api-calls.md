@@ -609,3 +609,638 @@ Verdict: pass
 
 - 67 endpoints that create, change, send or delete (agents, keys, inboxes, sending, webhooks, labels, read state, leases, conversations, policy, approvals, domains, aliases, exports, retention, opt-outs, suppressions). Each needs the user's yes first.
 - Attachment download and link: no message in the test inbox has an attachment.
+
+---
+
+# Run 3 - create, update, send and state calls (13:45 IST, user said go)
+
+Two new test inboxes on the house domain; all mail went only between them. Placeholders: `<agent_np>`, `<inbox_np>` (testing-hedwig-np@), `<inbox_np2>` (testing-hedwig-np2@), `<msg_in>` = the mail inbox 2 received.
+
+### 59. Create an agent
+`POST https://test.msg91.com/api/v5/namePlate/v1/agents`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"name":"testing-hedwig-np","metadata":{"purpose":"API test 14 Dec"}}
+```
+Response: **201**
+```json
+{"data":{"id":"<agent_np>","name":"testing-hedwig-np","status":"active"}}
+```
+Verdict: pass
+
+### 60. Create inbox 1
+`POST https://test.msg91.com/api/v5/namePlate/v1/inboxes`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"agent_id":"<agent_np>","local_part":"testing-hedwig-np","domain":"nameplate.taskb.in","display_name":"Testing Hedwig NP"}
+```
+Response: **201**
+```json
+{"data":{"id":"<inbox_np>","address":"testing-hedwig-np@nameplate.taskb.in","status":"active","agent_ids":["<agent_np>"]}}
+```
+Verdict: pass
+
+### 61. Update an agent
+`PATCH https://test.msg91.com/api/v5/namePlate/v1/agents/<agent_np>`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"name":"testing-hedwig-np-renamed","metadata":{"purpose":"API test 14 Dec","patched":true}}
+```
+Response: **200**
+```json
+{"data":{"name":"testing-hedwig-np-renamed","metadata":{"patched":true,"purpose":"API test 14 Dec"}}}
+```
+Verdict: pass
+
+### 62. Create inbox 2
+`POST https://test.msg91.com/api/v5/namePlate/v1/inboxes`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"agent_id":"<agent_np>","local_part":"testing-hedwig-np2","domain":"nameplate.taskb.in","display_name":"Testing Hedwig NP2"}
+```
+Response: **201**
+```json
+{"data":{"id":"<inbox_np2>","address":"testing-hedwig-np2@nameplate.taskb.in","status":"active"}}
+```
+Verdict: pass
+
+### 63. Add an alias
+`POST https://test.msg91.com/api/v5/namePlate/v1/inboxes/<inbox_np>/aliases`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"local_part":"testing-hedwig-np-alias","domain":"nameplate.taskb.in"}
+```
+Response: **201**
+```json
+{"data":{"id":"<alias_id>","address":"testing-hedwig-np-alias@nameplate.taskb.in","kind":"alias"}}
+```
+Verdict: pass
+
+### 64. Create a label
+`POST https://test.msg91.com/api/v5/namePlate/v1/labels`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"name":"test:hedwig-np"}
+```
+Response: **201**
+```json
+{"data":{"id":"<label_id>","name":"test:hedwig-np","color":null}}
+```
+Verdict: pass
+
+### 65. Pause an agent
+`POST https://test.msg91.com/api/v5/namePlate/v1/agents/<agent_np>/pause`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{}
+```
+Response: **200**
+```json
+{"data":{"status":"paused"}}
+```
+Verdict: pass
+
+### 66. Set inbox policy
+`PUT https://test.msg91.com/api/v5/namePlate/v1/inboxes/<inbox_np>/policy`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"thread_outbound_limit":5}
+```
+Response: **200**
+```json
+{"data":{"effective":{"thread_outbound_limit":5,"sources":{"thread_outbound_limit":"inbox"}}}}
+```
+Verdict: pass
+
+### 67. Pause inbox (controls)
+`POST https://test.msg91.com/api/v5/namePlate/v1/inboxes/<inbox_np>/controls`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"status":"paused"}
+```
+Response: **200**
+```json
+{"data":{"status":"paused","sending_enabled":true,"receiving_enabled":true}}
+```
+Verdict: pass
+
+### 68. Preview a send while the inbox is paused
+`POST https://test.msg91.com/api/v5/namePlate/v1/inboxes/<inbox_np>/messages/preview`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"kind":"send","message_type":"follow_up","to":[{"address":"testing-hedwig-np2@nameplate.taskb.in"}],"subject":"Hedwig NP test","text":"Test mail from the API test, 14 Dec"}
+```
+Response: **200**
+```json
+{"data":{"from":{"address":"testing-hedwig-np@nameplate.taskb.in"},"to":[{"address":"testing-hedwig-np2@nameplate.taskb.in"}],"subject":"Hedwig NP test","thread_id":null}}
+```
+Verdict: **mismatch**: preview says nothing about the inbox being paused or the agent being paused
+
+### 69. Resume an agent
+`POST https://test.msg91.com/api/v5/namePlate/v1/agents/<agent_np>/resume`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{}
+```
+Response: **200**
+```json
+{"data":{"status":"active"}}
+```
+Verdict: pass
+
+### 70. Resume inbox (controls)
+`POST https://test.msg91.com/api/v5/namePlate/v1/inboxes/<inbox_np>/controls`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"status":"active"}
+```
+Response: **200**
+```json
+{"data":{"status":"active"}}
+```
+Verdict: pass
+
+### 71. Clear inbox policy field
+`PUT https://test.msg91.com/api/v5/namePlate/v1/inboxes/<inbox_np>/policy`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"thread_outbound_limit":null}
+```
+Response: **200**
+```json
+{"data":{"effective":{"thread_outbound_limit":10,"sources":{"thread_outbound_limit":"default"}}}}
+```
+Verdict: pass, null inherits the default
+
+### 72. Send a mail inbox 1 -> inbox 2
+`POST https://test.msg91.com/api/v5/namePlate/v1/inboxes/<inbox_np>/messages`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"kind":"send","message_type":"follow_up","idempotency_key":"hedwig-np-send-1412-a","to":[{"address":"testing-hedwig-np2@nameplate.taskb.in"}],"subject":"Hedwig NP test","text":"Test mail from the API test, 14 Dec"}
+```
+Response: **202**
+```json
+{"data":{"id":"<op_1>","state":"queued","next_action":"Poll GET /v1/operations/{id}; dispatch is in progress"}}
+```
+Verdict: pass
+
+### 73. Send again with the same idempotency key (duplicate check)
+`POST https://test.msg91.com/api/v5/namePlate/v1/inboxes/<inbox_np>/messages`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+(same body as above)
+```
+Response: **202**
+```json
+{"data":{"id":"<op_1>","state":"submitted"}}
+```
+Verdict: pass, same operation returned, no second mail
+
+### 74. Reconcile the send
+`GET https://test.msg91.com/api/v5/namePlate/v1/operations/<op_1>`
+Headers: `Authorization: Bearer <token>`
+
+Response: **200**
+```json
+{"data":{"state":"submitted","next_action":"Accepted by MSG91; wait for delivered/bounced events"}} -> later {"state":"delivered","recipients":[{"state":"delivered","smtp_code":"250"}]}
+```
+Verdict: pass, delivered in about 1 minute
+
+### 75. Inbox 2 receives the mail
+`GET https://test.msg91.com/api/v5/namePlate/v1/inboxes/<inbox_np2>/messages`
+Headers: `Authorization: Bearer <token>`
+
+Response: **200**
+```json
+{"data":{"items":[{"direction":"inbound","subject":"Hedwig NP test","occurred_at":"2026-12-14T08:16:20.000Z","content_expires_at":"2026-12-14T08:16:20.000Z"}]}}
+```
+Verdict: pass for delivery; content_expires_at wrong again (finding 1)
+
+### 76. Reply from inbox 2
+`POST https://test.msg91.com/api/v5/namePlate/v1/inboxes/<inbox_np2>/messages`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"kind":"reply","message_type":"follow_up","idempotency_key":"hedwig-np-reply-1412-a","reply_to_message_id":"<msg_in>","text":"Got it"}
+```
+Response: **202**
+```json
+{"data":{"id":"<op_2>","kind":"reply","state":"queued","policy":{"thread_outbound_in_window":0}}}
+```
+Verdict: pass, reply arrived in inbox 1 in the same thread
+
+### 77. Add a label to a message
+`POST https://test.msg91.com/api/v5/namePlate/v1/messages/<msg_in>/labels`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"add":["test:hedwig-np"]}
+```
+Response: **200**
+```json
+{"data":{"labels":[{"name":"category:primary"},{"name":"test:hedwig-np"}]}}
+```
+Verdict: pass
+
+### 78. Mark a message read
+`POST https://test.msg91.com/api/v5/namePlate/v1/messages/<msg_in>/read`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{}
+```
+Response: **200**
+```json
+{"data":{"updated":1}}
+```
+Verdict: pass
+
+### 79. Acquire a lease
+`POST https://test.msg91.com/api/v5/namePlate/v1/messages/<msg_in>/lease`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"ttl_seconds":120}
+```
+Response: **200**
+```json
+{"data":{"lease_token":"<lease_token>","fence":1,"expires_at":"2026-12-14T08:19:16.316Z"}}
+```
+Verdict: pass
+
+### 80. Create a conversation group
+`POST https://test.msg91.com/api/v5/namePlate/v1/inboxes/<inbox_np2>/conversation-groups`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"name":"Hedwig NP group","thread_ids":["<thread>"]}
+```
+Response: **201**
+```json
+{"data":{"id":"<group_id>","name":"Hedwig NP group","thread_ids":["<thread>"]}}
+```
+Verdict: pass
+
+### 81. Mint a raw link
+`POST https://test.msg91.com/api/v5/namePlate/v1/messages/<msg_in>/raw/link`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{}
+```
+Response: **201**
+```json
+{"data":{"url":"https://nameplate.elitevysya.com/api/v1/files/<signed-token>","expires_in":900}}
+```
+Verdict: pass; the link host is nameplate.elitevysya.com, not a Nameplate or MSG91 domain (finding)
+
+### 82. Request an inbox export
+`POST https://test.msg91.com/api/v5/namePlate/v1/inboxes/<inbox_np>/exports`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{}
+```
+Response: **202**
+```json
+{"data":{"id":"<export_id>","status":"queued","next_action":"Poll GET /v1/exports/{id} until status is ready (usually under a minute)"}}
+```
+Verdict: pass
+
+### 83. Record processing without the lease token (bad input)
+`POST https://test.msg91.com/api/v5/namePlate/v1/messages/<msg_in>/processing`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"status":"processing","note":"API test"}
+```
+Response: **409**
+```json
+{"message":"A live lease exists; pass its token","code":"lease_invalid","next_action":"Stop working on this message; acquire a new lease if you must continue"}
+```
+Verdict: pass, fencing works
+
+### 84. Mark a message unread
+`POST https://test.msg91.com/api/v5/namePlate/v1/messages/<msg_in>/unread`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{}
+```
+Response: **200**
+```json
+{"data":{"updated":1}}
+```
+Verdict: pass
+
+### 85. Mark a thread read
+`POST https://test.msg91.com/api/v5/namePlate/v1/threads/<thread>/read`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{}
+```
+Response: **200**
+```json
+{"data":{"updated":2}}
+```
+Verdict: pass
+
+### 86. Unlink a thread from the group
+`DELETE https://test.msg91.com/api/v5/namePlate/v1/conversation-groups/<group_id>/threads/<thread>`
+Headers: `Authorization: Bearer <token>`
+
+Response: **200**
+```json
+{"data":{"thread_ids":[]}}
+```
+Verdict: pass
+
+### 87. Record processing done with the lease token
+`POST https://test.msg91.com/api/v5/namePlate/v1/messages/<msg_in>/processing`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"status":"done","lease_token":"<lease_token>","note":"API test"}
+```
+Response: **200**
+```json
+{"data":{"status":"done","lease_expires_at":null,"fence":1}}
+```
+Verdict: pass, also ends the lease
+
+### 88. Mark a thread unread
+`POST https://test.msg91.com/api/v5/namePlate/v1/threads/<thread>/unread`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{}
+```
+Response: **200**
+```json
+{"data":{"updated":2}}
+```
+Verdict: pass
+
+### 89. Link a thread into the group
+`POST https://test.msg91.com/api/v5/namePlate/v1/conversation-groups/<group_id>/threads`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"thread_id":"<thread>"}
+```
+Response: **200**
+```json
+{"data":{"thread_ids":["<thread>"],"updated_at":"2026-12-14T08:17:33.660Z"}}
+```
+Verdict: pass; updated_at did not change on link (still the unlink time)
+
+### 90. Remove a label from a message
+`POST https://test.msg91.com/api/v5/namePlate/v1/messages/<msg_in>/labels`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"remove":["test:hedwig-np"]}
+```
+Response: **200**
+```json
+{"data":{"labels":[{"name":"category:primary"}],"processing":{"status":"done"}}}
+```
+Verdict: pass
+
+### 91. Export status
+`GET https://test.msg91.com/api/v5/namePlate/v1/exports/<export_id>`
+Headers: `Authorization: Bearer <token>`
+
+Response: **200**
+```json
+{"data":{"status":"ready","message_count":2,"size":4421,"download_url":"https://nameplate.elitevysya.com/api/v1/files/<signed-token>","expires_at":"2026-12-21T08:17:30.232Z"}}
+```
+Verdict: pass, ready in 10 s
+
+### 92. Acquire a lease again
+`POST https://test.msg91.com/api/v5/namePlate/v1/messages/<msg_in>/lease`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"ttl_seconds":60}
+```
+Response: **200**
+```json
+{"data":{"lease_token":"<lease_token_2>","fence":2}}
+```
+Verdict: pass, fence went up
+
+### 93. Set inbox send_mode to approval
+`PUT https://test.msg91.com/api/v5/namePlate/v1/inboxes/<inbox_np>/policy`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"send_mode":"approval"}
+```
+Response: **200**
+```json
+{"data":{"effective":{"send_mode":"approval","sources":{"send_mode":"inbox"}}}}
+```
+Verdict: pass
+
+### 94. Release a lease
+`DELETE https://test.msg91.com/api/v5/namePlate/v1/messages/<msg_in>/lease`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"lease_token":"<lease_token_2>"}
+```
+Response: **200**
+```json
+{"data":{"ok":true}}
+```
+Verdict: pass
+
+### 95. Send while approval is required
+`POST https://test.msg91.com/api/v5/namePlate/v1/inboxes/<inbox_np>/messages`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"kind":"send","message_type":"follow_up","idempotency_key":"hedwig-np-approval-1412-a","to":[{"address":"testing-hedwig-np2@nameplate.taskb.in"}],"subject":"Hedwig NP approval test","text":"Draft for approval, API test 14 Dec"}
+```
+Response: **202**
+```json
+{"data":{"id":"<op_3>","state":"awaiting_approval","approval_id":"<approval_r1>","revision":1}}
+```
+Verdict: pass, held
+
+### 96. Revise the held draft
+`POST https://test.msg91.com/api/v5/namePlate/v1/operations/<op_3>/revise`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"subject":"Hedwig NP approval test (revised)","text":"Revised draft for approval, API test 14 Dec"}
+```
+Response: **200**
+```json
+{"data":{"state":"awaiting_approval","approval_id":"<approval_r2>","revision":2}}
+```
+Verdict: pass
+
+### 97. Get the new approval
+`GET https://test.msg91.com/api/v5/namePlate/v1/approvals/<approval_r2>`
+Headers: `Authorization: Bearer <token>`
+
+Response: **200**
+```json
+{"data":{"approval":{"status":"pending","revision":2,"draft_hash":"<hash>"},"draft":{"subject":"Hedwig NP approval test (revised)"}}}
+```
+Verdict: pass
+
+### 98. Approve the superseded revision (bad input)
+`POST https://test.msg91.com/api/v5/namePlate/v1/approvals/<approval_r1>/approve`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"reason":"approving superseded revision (should fail)"}
+```
+Response: **409**
+```json
+{"message":"Approval is already superseded","code":"conflict","details":{"status":"superseded"}}
+```
+Verdict: pass
+
+### 99. Approve with a wrong draft_hash (bad input)
+`POST https://test.msg91.com/api/v5/namePlate/v1/approvals/<approval_r2>/approve`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"draft_hash":"0000...0000","reason":"wrong hash (should fail)"}
+```
+Response: **409**
+```json
+{"message":"The draft changed since it was reviewed","code":"draft_changed","details":{"expected":"<hash>","current":"<hash>"}}
+```
+Verdict: **mismatch**: refused (good), but the message says the draft changed when it did not, and details shows the real hash as both expected and current instead of the hash that was sent
+
+### 100. Approve with the correct draft_hash
+`POST https://test.msg91.com/api/v5/namePlate/v1/approvals/<approval_r2>/approve`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"draft_hash":"<hash>","reason":"API test approve"}
+```
+Response: **200**
+```json
+{"data":{"state":"authorized","next_action":"Approved; dispatch is in progress"}}
+```
+Verdict: pass; later state submitted
+
+### 101. Send a second held draft
+`POST https://test.msg91.com/api/v5/namePlate/v1/inboxes/<inbox_np>/messages`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"kind":"send","message_type":"follow_up","idempotency_key":"hedwig-np-reject-1412-a","to":[{"address":"testing-hedwig-np2@nameplate.taskb.in"}],"subject":"Hedwig NP reject test","text":"Draft to be rejected, API test 14 Dec"}
+```
+Response: **202**
+```json
+{"data":{"id":"<op_4>","state":"awaiting_approval"}}
+```
+Verdict: pass
+
+### 102. Reject the draft
+`POST https://test.msg91.com/api/v5/namePlate/v1/approvals/<approval_4>/reject`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"reason":"API test reject"}
+```
+Response: **200**
+```json
+{"data":{"state":"failed","recipients":[{"state":"queued"}],"error":{"code":"approval_rejected","message":"API test reject"}}}
+```
+Verdict: **mismatch**: operation is failed but the recipient still says queued
+
+### 103. Reset send_mode
+`PUT https://test.msg91.com/api/v5/namePlate/v1/inboxes/<inbox_np>/policy`
+Headers: `Authorization: Bearer <token>`
+
+Request:
+```json
+{"send_mode":null}
+```
+Response: **200**
+```json
+{"data":{"effective":{"send_mode":"auto","sources":{"send_mode":"default"}}}}
+```
+Verdict: pass
+
+### 104. List inbox 1 messages after the flow
+`GET https://test.msg91.com/api/v5/namePlate/v1/inboxes/<inbox_np>/messages`
+Headers: `Authorization: Bearer <token>`
+
+Response: **200**
+```json
+{"data":{"items":[{"sequence":5,"state":"rejected","occurred_at":"2026-12-14T08:18:28.642Z","content_expires_at":"2026-12-14T08:18:28.642Z"},{"sequence":4,"state":"submitted","content_expires_at":"+1 day"},{"sequence":2,"direction":"inbound","snippet":"Got itOn 2026-12-14T08:16:20.000Z, testing-hedwig-np@nameplate.taskb.in wrote:> Test mail...","content_expires_at":"+2 days"},{"sequence":1,"state":"delivered","content_expires_at":"+3 days"}]}}
+```
+Verdict: **mismatch**: content_expires_at = occurred_at + (row position) days; reply text runs into the quoted line
+
+## Not run yet (run 3)
+
+- Deletes and cleanup: delete label, delete conversation group, soft-delete a message, remove alias, archive both test inboxes. Need a yes per item.
+- Webhooks (create, test, pause, resume, replay, disable): need a target URL from the user.
+- Workspace-wide: `PUT /v1/policy`, `PUT /v1/workspace/retention`. Change every inbox; need a yes.
+- Domains (add, verify, remove): need a real domain from the user.
+- Suppressions and opt-outs delete: both lists are empty.
+- Attachment download and link: no test mail has an attachment.

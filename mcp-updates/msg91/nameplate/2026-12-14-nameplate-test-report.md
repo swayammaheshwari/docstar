@@ -1,29 +1,50 @@
 # Nameplate API test - 14 Dec 2026
 
-Run by Claude for Rashi Khandelwal through the `msg9-test` connector (test.msg91.com). Every call: [2026-12-14-nameplate-api-calls.md](2026-12-14-nameplate-api-calls.md).
+Run by Claude for Rashi Khandelwal through the `msg9-test` connector (test.msg91.com). Every call, with payload and response: [2026-12-14-nameplate-api-calls.md](2026-12-14-nameplate-api-calls.md).
 
-**Verdict: read APIs PASS with 1 mismatch. No security bugs found. The 67 write APIs are still to be tested** (each needs a yes).
+**Verdict: PASS with 5 API mismatches. No security bugs. No crashed APIs.** Sending, threading, idempotency, leases, approvals and exports all work end to end. Deletes, webhooks, domains and workspace-wide settings are still to run (each needs a yes or input).
 
 ## Runs
 
-| Run | When (IST) | Result |
-| --- | --- | --- |
-| 1 | 13:15 | Blocked: the owner had every Nameplate permission at 0, so 16 of 20 reads returned 403 `insufficient_scope`. |
-| 2 | 13:26 | Permissions granted. 38 of 38 calls ran with the expected result: 22 reads that need an ID, 14 reads that need none, 2 search POSTs, and a 404 check. One field mismatch (finding 1). |
+| Run | When (IST) | Calls | Result |
+| --- | --- | --- | --- |
+| 1 | 13:15 | 20 reads | Blocked: the owner had every Nameplate permission at 0, so 16 returned 403 `insufficient_scope` |
+| 2 | 13:26 | 38 reads and searches | All as expected after access was granted |
+| 3 | 13:45 | 46 creates, updates, sends and state changes | 41 pass, 5 mismatch (expected errors on bad input counted as pass) |
 
-The OpenAPI file (`/v1/openapi`) lists 89 endpoints. Read coverage: every GET except the attachment download, because no test message has an attachment.
+Test data: agent `testing-hedwig-np-renamed`, inboxes `testing-hedwig-np@` and `testing-hedwig-np2@nameplate.taskb.in`, label `test:hedwig-np`, group `Hedwig NP group`. 4 mails were sent between the two inboxes: send, reply, the approved draft and 1 rejected (not sent).
 
-## Findings
+## Our side (DocStar docs and the msg9-test connector)
 
-1. **Mismatch: List messages shows the wrong `content_expires_at`.** For the same message, `GET /v1/inboxes/{id}/messages` returns `content_expires_at` equal to `occurred_at` (outbound) or +1/+2 days (inbound). Read a message, Thread and Query all return +30 days, which matches the 30-day retention. An agent that trusts the list would treat content as already expired.
-2. **List threads cannot page.** `limit=3` returned 3 threads with no `next_cursor` or `has_more`. List messages and both query endpoints do return a cursor.
-3. **Body text has the unsubscribe footer merged in.** `text`, `extracted_new_text` and `snippet` end in `...got this?Unsubscribe`, with no space or newline. An agent reading the text sees the footer as part of the message.
-4. **Subscription renewal date is in the past.** `/v1/subscription` shows the FreeNamePlate plan as active with `renewal_date` 2026-12-01.
-5. **Webhook deliveries stay `pending` after the webhook is disabled.** Deliveries show `status: pending` with `next_attempt_at: null`, but the webhook is disabled, so nothing will retry them.
-6. **Docs: auth.** The collection overview says Nameplate takes an `authkey` header, not Bearer. Bearer works through the connector (`called_by: session`).
-7. **Docs: wrong collection.** `docs_url` in capabilities points to collection `M9919MZPDZaP`, but the quickstart uses `n0W-XtQgVwi8`.
-8. **Good:** the 403 and 404 errors carry `code`, `retryable` and a useful `next_action`. The webhook reads never return the signing secret.
+1. **AI-generated description failed on 2 modules.** In the Nameplate `llms.txt`, the `keys` and `policy` modules show a placeholder instead of a description ("Please provide the public web page content..." / "I can't generate SEO metadata..."). The SEO metadata generation never got the page content.
+2. **The docs list modules that the API does not have.** The `keys`, `onboarding` and `oauth` modules and billing "Subscribe" are in the docs collection, but the API's own `/v1/openapi` (89 endpoints) has none of them. The collection needs a resync from the OpenAPI file, or those pages are for a version that is not deployed.
+3. **The docs give the wrong auth.** The overview page says Nameplate takes an `authkey` header, not Bearer. Bearer works through the connector (`called_by: session`), and the connector's own rules say Bearer only.
+4. **The quickstart link is blocked by the connector.** The `quickstart-msg91-dev` skill tells agents to read `https://msg91-quickstart.docstar.io/nameplate.md`, but `call_any_read_api_of_msg91_dev` refuses that host (not on its allowlist). Agents cannot read the rules they are told to read first.
 
-## Still to test (needs a yes per call)
+## Their side (MSG91 Nameplate API)
 
-Agents (create, update, pause, resume), keys, inboxes (create, grant, aliases, archive), sending (preview, send, reply, reconcile), labels, read state, leases and processing, conversation groups, policy and controls, approvals, webhooks (create, test, pause, resume, replay, disable), domains (add, verify, remove), exports, retention, and the delete endpoints.
+1. **List messages returns the wrong `content_expires_at`.** `GET /v1/inboxes/{id}/messages` gives occurred_at + 0, 1, 2, 3 days by row position. The same message in Read a message, Thread and Query shows +30 days, which is correct. Seen in 3 inboxes. An agent would think the content already expired.
+2. **Approve with a wrong `draft_hash` gives a misleading error.** It is refused (good), but the message says "The draft changed since it was reviewed" when it did not, and `details` shows the real hash as both `expected` and `current` instead of the hash that was sent.
+3. **A rejected operation keeps its recipient `queued`.** After reject, the operation is `failed` (`approval_rejected`) but `recipients[0].state` still says `queued`.
+4. **Preview ignores a paused inbox.** Preview on a paused inbox returns 200 with no warning, so an agent cannot tell that the send will not go out.
+5. **List threads has no paging.** `limit=3` returns 3 threads with no `next_cursor` or `has_more`. The other lists and both query endpoints do return a cursor.
+6. **Text runs together.** The unsubscribe footer ("this?Unsubscribe") and the quoted reply header ("Got itOn 2026-12-14...") are joined to the body with no space or newline in `text`, `extracted_new_text` and `snippet`.
+7. **Smaller issues:**
+   - Linking a thread into a group does not update the group's `updated_at`.
+   - `/v1/subscription` shows the active free plan with a `renewal_date` that has passed (2026-12-01).
+   - Deliveries of a disabled webhook stay `pending` with no next attempt.
+   - `docs_url` in capabilities points to collection `M9919MZPDZaP`, not the dev collection `n0W-XtQgVwi8`.
+8. **To confirm with the team:** the raw-mail and export download links are signed URLs on `nameplate.elitevysya.com`, and the domain tracking CNAMEs point to `emails.elitevysya.com`. Neither is a Nameplate or MSG91 domain, so check that this is the intended host.
+9. **Fixed during the test (setup):** the owner had every Nameplate permission at 0 until an admin granted access.
+
+## What works well
+
+Clear 403, 404 and 409 errors with `code`, `retryable` and `next_action`. The idempotency key returns the same operation. Lease fencing refuses work without the token. A superseded approval is refused. Policy `null` inherits the default. The export was ready in 10 s. Webhook reads never return the secret.
+
+## Still to run
+
+- **Deletes:** label, group, a test message, the alias, and archiving both test inboxes.
+- **Webhooks:** need a target URL.
+- **Workspace-wide settings:** `PUT /v1/policy` and `/v1/workspace/retention`.
+- **Domains:** need a real domain.
+- **Attachments:** no test mail has one.
