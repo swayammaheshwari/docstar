@@ -2,6 +2,10 @@
 
 Provider: MSG91. Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
+## 2026-12-14
+
+- **Test every Nameplate API** (Blocked, Claude for Rashi): 89 endpoints in the OpenAPI file. 4 of 20 reads passed and 16 returned 403 `insufficient_scope`, because the owner account has every Nameplate permission at 0. 69 write endpoints were not run. Files: [test report](2026-12-14-nameplate-test-report.md), [API calls](2026-12-14-nameplate-api-calls.md)
+
 ## 2026-12-10
 
 - **Republish the nameplate quickstart page** (Done, Claude for Swayam): the published page body was empty (the earlier `ydoc` write never persisted). Wrote rules from QUICKSTART.md with `PUT /orgs/83451/pages/FE5MbSxSgAtL` and published with `PATCH .../state` (live at https://msg91-quickstart.docstar.io/nameplate).
