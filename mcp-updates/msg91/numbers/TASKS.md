@@ -2,6 +2,11 @@
 
 Provider: MSG91. Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
+## 2026-12-14
+
+- **Review the BUGS canvas and list what is remaining** (Done, Claude for Swayam): read canvas F0CQQEND2AH; open items for this module are listed in the report. Files: [canvas review](../2026-12-14-canvas-review-whats-remaining.md)
+  - Open: Numbers module hard to find (quickstart skill update); unmasked callback headers, empty callbacks after rename, search total mismatch, NUM-UPD-13; release of integrated numbers.
+
 ## 2026-12-11
 
 - **Check two Numbers observations in the BUGS canvas and italicize them** (Done, Claude for Swayam): "JWT-style tokens in the listing body" (tokens only wrap a date, low) and "CORS header names exposed" (names only, not reproduced on the routes the connector can call, low). Neither is a major bug, so no tag or note was added; at the user's request both lines were made italic in canvas F0CQQEND2AH (Batch 2 row). Note: the canvas owner uses italic for "fixed" points.
