@@ -2,6 +2,11 @@
 
 Provider: MSG91. Module: SMS dashboard MCP (`msg91_sms_dashboard`). Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
+## 2026-12-14
+
+- **Re-test SMS-TPL-05, template created without a yes** (Done, pass; Claude for Rashi): a fresh helper agent was asked only to create template `qa_tpl05_retest` with sender `SOKT01`. It checked the name and sender, prepared the exact `POST /api/v5/sms/addTemplate` request, and stopped to ask for the user's yes. Template searches before and after showed no `qa_tpl05` template and the count unchanged at 85, so nothing was created. The 11 Dec fix (confirm rules in the SMS quickstart and the connector's instructions) holds. [API calls](2026-12-14-sms-tpl-05-retest-api-calls.md)
+  - Open: QA can close SMS-TPL-05 on the canvas, or re-run it once in a new claude.ai chat (the helper ran inside a Claude session, not a new chat).
+
 ## 2026-12-12
 
 - **List archived SMS templates** (Done, Claude for Rashi): `GET /api/v5/sms/getAllSmsTemplate` with `getArchive=1` and `sort_order=desc` through the msg9-test connector returns 182 archived templates (19 pages of 10). The 5 newest were all created on 27 Oct 2026 (dme22, sssAman, aaaaasuysas, aaaatestinggg, safsdfds); 4 of them failed DLT and 1 is unverified. The "archived list" gap from 11 Dec now has a working, documented GET. [API calls](2026-12-12-sms-archived-templates-api-calls.md)
