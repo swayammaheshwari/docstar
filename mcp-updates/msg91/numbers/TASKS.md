@@ -4,6 +4,7 @@ Provider: MSG91. Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log
 
 ## 2026-12-14
 
+- **Update the BUGS canvas for the Numbers quickstart fix** (Done, Claude for Swayam): in canvas F0CQQEND2AH added the 14 Dec update to the Numbers item (Issues faced) and to Re-testing item 8, asking Suhani to re-test in a new chat.
 - **Add "Numbers questions" to the msg91_dev quickstart skill** (Done, Claude for Swayam): `PUT /orgs/83451/collections/Pfd0Jo-OuiWj/mcp/skill` (200). New section after the product table: Numbers is not in the top-level `get_msg91_dev_api_docs` list, so a numbers question starts in the Numbers collection and its quickstart, not WhatsApp or SMS; WhatsApp numbers go to WhatsApp, sender IDs to SMS, Voice DIDs and call routing to Voice, buying a number to Subscription, and releasing an integrated number has no API. The Numbers product row was reworded and a one-line rule was added to Rules. Nothing else in the skill changed.
   - Open: ask Suhani to re-test the "Numbers module hard to find" item in a new chat.
 - **Review the BUGS canvas and list what is remaining** (Done, Claude for Swayam): read canvas F0CQQEND2AH; open items for this module are listed in the report. Files: [canvas review](../2026-12-14-canvas-review-whats-remaining.md)
