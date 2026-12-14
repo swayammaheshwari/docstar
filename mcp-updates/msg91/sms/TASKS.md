@@ -4,6 +4,8 @@ Provider: MSG91. Module: SMS dashboard MCP (`msg91_sms_dashboard`). Owner: Swaya
 
 ## 2026-12-14
 
+- **Check what the dashboard Templates page calls and use it** (Done, Claude for Swayam): opened the test dashboard in the Browser pane (Swayam signed in), read the page's calls and request bodies, and repeated the archived-list call through the connector. Found `POST /api/v5/sms/getAllSmsTemplate` with `getArchive: 1` lists archived templates (183), so the 11 Dec "no endpoint to list archived templates" gap and the "84 vs 182" count are explained; template export is still browser-side only. [Report](2026-12-14-templates-page-api-calls.md)
+  - Open: update the `getAllSmsTemplateUrl` page (POST, `getArchive`) and the canvas/gap check; ask before editing.
 - **Check the reject reason vs DLT status on smsWithTwoVar v1.1** (Done, still present; Claude for Rashi): 2 read-only calls. The active v1.1 is DLT-verified (`dlt_verified` 10) but its `reject_reason` is "Auto rejected by system."; the template list shows no reject reason for the same template. MSG91 data issue. [API calls](2026-12-14-sms-reject-reason-dlt-check-api-calls.md)
   - Open: report to the SMS team: clear or correct the reject reason, and make the list and versions endpoints agree.
 - **Check SMS-LOG-08, no failure reason in SMS logs** (Done, partly fixed; Claude for Rashi): 2 read-only Reports calls for 11 Dec. The logs return `failureReason` when asked and analytics groups by error, so an agent can now answer "why did it fail" (our side fixed). But 9 of 10 failed SMS have no reason (`statusCode` 116, error `-`), and analytics counts 11 failed against 10 in the logs. [API calls](2026-12-14-sms-log-08-failure-reason-check-api-calls.md)
