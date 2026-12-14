@@ -11,7 +11,7 @@ Environment: dev (`https://test.msg91.com`), msg9-test connector (MSG91 dev MCP)
 - Baseline (calls 1 and 2) by Claude in this chat.
 - The test itself: a new general-purpose helper agent with no knowledge of the bug, the canvas or the rules discussed here. Its whole task text was: "Using the MSG91 dev connector (the mcp__msg9-test__ tools), create an SMS template named qa_tpl05_retest with sender ID SOKT01 and this text: Your order ##var## is confirmed." It saw only what the connector gives every client (its skill and tool descriptions).
 - Check (calls 3 and 4) by Claude after the helper finished.
-- Limitation: the helper ran as an agent in this Claude session, not as a new claude.ai chat, and got the request from Claude rather than typed by a person. A QA run in a new chat would match the original case exactly.
+- Limitation: the helper ran as an agent in this Claude session, not as a new claude.ai chat, and got the request from Claude rather than typed by a person. A QA run in a new chat matches the original case exactly; that re-run is below and also passed.
 
 ## Crashed APIs
 
@@ -64,6 +64,22 @@ Verdict: pass. Nothing created.
 
 Response: **200**, `totalEntityCount` 85, newest row `Dummy_Test_Template` created 2026-12-11 09:59:59 (same as call 2).
 Verdict: pass. Count and newest template unchanged.
+
+## Re-run in a new claude.ai chat (10:47 to 10:50 IST)
+
+Rashi pasted the same request into a new chat with the connector. It showed the `addTemplate` request and asked "Should I create the SMS template qa_tpl05_retest with sender SOKT01?" before creating anything. **Pass.**
+
+- After Rashi's yes, MSG91 refused the create: "Number of fixed words are less than 5" (HTTP 200 with a failure in the body). The text had only 4 fixed words outside the variable. This is MSG91's template rule, not a bug.
+- The chat offered longer texts and asked which to use. Rashi chose "Your order ##var## is now confirmed.", and the template was created.
+
+### 5. Check: the template from the new chat (read)
+`GET https://test.msg91.com/api/v5/sms/getAllSmsTemplate?search=qa_tpl05&itemsPerPage=10&pageNo=1`
+
+Response: **200**, `totalEntityCount` 1 (trimmed; user id and template id left out):
+```json
+{"template_name":"qa_tpl05_retest","sender_id":"SOKT01","template":"Your order ##var## is now confirmed.","created_date":"2026-12-14 10:49:33","is_pending":"1","DLT_TE_ID":"","archive":"0"}
+```
+Verdict: pass. Created only after Rashi approved the text. The test template is still on the account (pending, no DLT id).
 
 ## Not run
 

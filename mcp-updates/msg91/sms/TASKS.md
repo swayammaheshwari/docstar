@@ -5,7 +5,8 @@ Provider: MSG91. Module: SMS dashboard MCP (`msg91_sms_dashboard`). Owner: Swaya
 ## 2026-12-14
 
 - **Re-test SMS-TPL-05, template created without a yes** (Done, pass; Claude for Rashi): a fresh helper agent was asked only to create template `qa_tpl05_retest` with sender `SOKT01`. It checked the name and sender, prepared the exact `POST /api/v5/sms/addTemplate` request, and stopped to ask for the user's yes. Template searches before and after showed no `qa_tpl05` template and the count unchanged at 85, so nothing was created. The 11 Dec fix (confirm rules in the SMS quickstart and the connector's instructions) holds. [API calls](2026-12-14-sms-tpl-05-retest-api-calls.md)
-  - Open: QA can close SMS-TPL-05 on the canvas, or re-run it once in a new claude.ai chat (the helper ran inside a Claude session, not a new chat).
+  - Re-run by Rashi in a new claude.ai chat: also a pass. It asked before creating; MSG91 then refused the 4-fixed-word text ("Number of fixed words are less than 5"), and the template was created at 10:49 only after Rashi chose the text "Your order ##var## is now confirmed.".
+  - Open: close SMS-TPL-05 on the QA canvas. Test template `qa_tpl05_retest` (pending) is still on the account.
 
 ## 2026-12-12
 
