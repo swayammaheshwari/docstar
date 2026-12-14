@@ -4,7 +4,7 @@ Provider: MSG91. Owner: Swayam Maheshwari. Newest date first. Rules: [memory/log
 
 ## 2026-12-14
 
-- **Test every Nameplate API** (In progress, Claude for Rashi): 104 calls in 3 runs. Run 1 was blocked by missing permissions. Run 2: 38/38 reads as expected. Run 3: 46 create, update, send and state calls, 41 pass and 5 mismatch. Found 4 issues on our side (docs and connector) and 5 API mismatches plus smaller issues on MSG91's side. No security bugs, no crashes. Deletes, webhooks, domains and workspace settings are left. Files: [test report](2026-12-14-nameplate-test-report.md), [API calls](2026-12-14-nameplate-api-calls.md)
+- **Test every Nameplate API** (In progress, Claude for Rashi): 104 calls in 3 runs. Run 1 was blocked by missing permissions. Run 2: 38/38 reads as expected. Run 3: 46 create, update, send and state calls, 41 pass and 5 mismatch. Found 3 issues on our side (a 4th, docs listing about 31 calls not yet live, is planned: they will go live and the server will be synced) (docs and connector) and 5 API mismatches plus smaller issues on MSG91's side. No security bugs, no crashes. Deletes, webhooks, domains and workspace settings are left. Files: [test report](2026-12-14-nameplate-test-report.md), [API calls](2026-12-14-nameplate-api-calls.md)
 
 ## 2026-12-10
 

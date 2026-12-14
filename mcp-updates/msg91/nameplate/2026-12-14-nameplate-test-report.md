@@ -17,7 +17,7 @@ Test data: agent `testing-hedwig-np-renamed`, inboxes `testing-hedwig-np@` and `
 ## Our side (DocStar docs and the msg9-test connector)
 
 1. **AI-generated description failed on 2 modules.** In the Nameplate `llms.txt`, the `keys` and `policy` modules show a placeholder instead of a description ("Please provide the public web page content..." / "I can't generate SEO metadata..."). The SEO metadata generation never got the page content.
-2. **The docs list modules that the API does not have.** The `keys`, `onboarding` and `oauth` modules and billing "Subscribe" are in the docs collection, but the API's own `/v1/openapi` (89 endpoints) has none of them. The collection needs a resync from the OpenAPI file, or those pages are for a version that is not deployed.
+2. ~~The docs list modules that the API does not have.~~ **Not a bug: planned.** About 31 documented calls are not on the live server yet: all of Keys, Onboarding and OAuth, 2 Billing calls, 3 Identity calls and Lifecycle "Delete the workspace". Rashi confirmed on 14 Dec that these will go live and the server will be synced to the docs. Re-test them once they are live.
 3. **The docs give the wrong auth.** The overview page says Nameplate takes an `authkey` header, not Bearer. Bearer works through the connector (`called_by: session`), and the connector's own rules say Bearer only.
 4. **The quickstart link is blocked by the connector.** The `quickstart-msg91-dev` skill tells agents to read `https://msg91-quickstart.docstar.io/nameplate.md`, but `call_any_read_api_of_msg91_dev` refuses that host (not on its allowlist). Agents cannot read the rules they are told to read first.
 
