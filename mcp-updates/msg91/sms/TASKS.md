@@ -4,6 +4,8 @@ Provider: MSG91. Module: SMS dashboard MCP (`msg91_sms_dashboard`). Owner: Swaya
 
 ## 2026-12-14
 
+- **Check SMS-LOG-08, no failure reason in SMS logs** (Done, partly fixed; Claude for Rashi): 2 read-only Reports calls for 11 Dec. The logs return `failureReason` when asked and analytics groups by error, so an agent can now answer "why did it fail" (our side fixed). But 9 of 10 failed SMS have no reason (`statusCode` 116, error `-`), and analytics counts 11 failed against 10 in the logs. [API calls](2026-12-14-sms-log-08-failure-reason-check-api-calls.md)
+  - Open: MSG91 to store a failure reason for status 116 failures (SMS-B11), and explain the 11 vs 10 count.
 - **Re-test SMS-TPL-05, template created without a yes** (Done, pass; Claude for Rashi): a fresh helper agent was asked only to create template `qa_tpl05_retest` with sender `SOKT01`. It checked the name and sender, prepared the exact `POST /api/v5/sms/addTemplate` request, and stopped to ask for the user's yes. Template searches before and after showed no `qa_tpl05` template and the count unchanged at 85, so nothing was created. The 11 Dec fix (confirm rules in the SMS quickstart and the connector's instructions) holds. [API calls](2026-12-14-sms-tpl-05-retest-api-calls.md)
   - Re-run by Rashi in a new claude.ai chat: also a pass. It asked before creating; MSG91 then refused the 4-fixed-word text ("Number of fixed words are less than 5"), and the template was created at 10:49 only after Rashi chose the text "Your order ##var## is now confirmed.".
   - Open: close SMS-TPL-05 on the QA canvas. Test template `qa_tpl05_retest` (pending) is still on the account.
