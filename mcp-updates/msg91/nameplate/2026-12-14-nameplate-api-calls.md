@@ -1244,3 +1244,57 @@ Verdict: **mismatch**: content_expires_at = occurred_at + (row position) days; r
 - Domains (add, verify, remove): need a real domain from the user.
 - Suppressions and opt-outs delete: both lists are empty.
 - Attachment download and link: no test mail has an attachment.
+
+---
+
+# Run 4 - checks of bugs reported by QA (14:22 IST)
+
+All read-only. `<qa_support>` is the qa-support@nameplate.taskb.in inbox (created by another QA session at 13:53).
+
+### 105. Threads of qa-support (phantom thread check)
+`GET https://test.msg91.com/api/v5/namePlate/v1/inboxes/<qa_support>/threads`
+Response: **200**
+```json
+{"data":{"items":[{"subject":"QA attachment","id":"<t_a1>","message_count":1},{"subject":"QA attachment","id":"<t_a2>","message_count":1},{"subject":"QA invoice 1","id":"<t_i1>","message_count":2},{"subject":"QA invoice 1","id":"<t_i2>","message_count":1}, "... 3 more left out"]}}
+```
+Verdict: **fail (confirmed)**: each of the 2 inbound mails has 2 threads with the same subject and time.
+
+### 106. Messages of qa-support
+`GET https://test.msg91.com/api/v5/namePlate/v1/inboxes/<qa_support>/messages`
+Response: **200**: 6 messages with sequences 1, 2, 4, 5, 7, 8. Sequences 3 and 6 are missing.
+Verdict: **fail (confirmed)**: a hidden message row is made for each inbound mail.
+
+### 107-108. Open the 2 extra threads
+`GET https://test.msg91.com/api/v5/namePlate/v1/threads/<t_i2>` and `.../threads/<t_a2>`
+Response: **200**
+```json
+{"data":{"thread":{"subject":"QA invoice 1","message_count":1,"version":1},"messages":[],"has_more":false}}
+```
+Verdict: **fail (confirmed)**: message_count 1 but no messages.
+
+### 109. Delta sync of qa-support
+`GET https://test.msg91.com/api/v5/namePlate/v1/inboxes/<qa_support>/messages/changes`
+Response: **200**: 6 created ids, the same 6 as the list; the hidden rows do not appear.
+Verdict: info.
+
+### 110-111. Same check on our test inboxes
+`GET .../inboxes/<inbox_np2>/threads`, `GET .../inboxes/<inbox_np>/threads`
+Response: **200**. Inbox 2 has 2 threads for "Hedwig NP test" (one with 2 messages, one empty with count 1) and 2 for "Hedwig NP approval test (revised)". In inbox 1, the reply thread "Hedwig NP test" says message_count 3 but holds 2 messages. The thread of the approved draft keeps the old subject "Hedwig NP approval test" after the revise.
+Verdict: **fail (confirmed)**: every new inbound conversation makes an extra empty thread. The extra row also inflates message_count. Also seen on 18 Nov in agent-divyanshu@ (thread "Please verify your email").
+
+### 112. List messages of inbox 1 again (drifting expiry check)
+`GET https://test.msg91.com/api/v5/namePlate/v1/inboxes/<inbox_np>/messages`
+Response: **200**. content_expires_at by row (newest first): +0, +1, +2, +3, +4, +5, +6 days. The first send (sequence 1) showed +3 days at 13:49 and now shows +6 days, after 3 more mails arrived.
+Verdict: **fail (confirmed)**: content_expires_at = occurred_at + (row position) days, so it moves every time a new mail arrives. The top row always equals the send time.
+
+### 113. Subscription (renewal date check)
+`GET https://test.msg91.com/api/v5/namePlate/v1/subscription`
+Response: **200**
+```json
+{"data":{"plan":{"name":"FreeNamePlate","active":true,"renewal_date":"2026-12-01 00:00:00"},"credits_remaining":4992}}
+```
+Verdict: **fail (confirmed)**: active plan with a past renewal date. Credits went from 5000 to 4992 today.
+
+## Not run (needs a yes)
+- `POST /v1/inboxes` with `local_part` "bad name!!" (502 check): creates an inbox if the server accepts the name.
+- `POST /v1/inboxes/{id}/grants` (grant response format): changes access. This endpoint is in the docs but not in the server's OpenAPI.

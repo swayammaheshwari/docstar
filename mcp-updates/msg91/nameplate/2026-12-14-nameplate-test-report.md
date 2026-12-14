@@ -37,6 +37,19 @@ Test data: agent `testing-hedwig-np-renamed`, inboxes `testing-hedwig-np@` and `
 8. **To confirm with the team:** the raw-mail and export download links are signed URLs on `nameplate.elitevysya.com`, and the domain tracking CNAMEs point to `emails.elitevysya.com`. Neither is a Nameplate or MSG91 domain, so check that this is the intended host.
 9. **Fixed during the test (setup):** the owner had every Nameplate permission at 0 until an admin granted access.
 
+## QA-reported bugs checked (run 4, 14:22 IST)
+
+| Bug | Result |
+| --- | --- |
+| Phantom thread | **Confirmed.** Every new inbound conversation makes 2 threads: the real one and an empty one (`message_count` 1, `messages` []). A hidden message row leaves gaps in the sequence numbers (qa-support: 3 and 6) and inflates `message_count` (inbox 1 reply thread: 3, but holds 2). Seen in qa-support@, both of our test inboxes and agent-divyanshu@ (18 Nov). |
+| Drifting expiry | **Confirmed, root cause found.** List messages sets `content_expires_at` = occurred_at + (row position) days, newest first. The top row always equals the send time, and every new mail pushes the others one day later. Same as finding 1. |
+| 502 on bad name | Not checked yet: needs a yes, because the call creates an inbox if the name is accepted. |
+| Grant response format | Not checked yet: needs a yes. Also, `POST /v1/inboxes/{id}/grants` is in the docs but not in the server's OpenAPI. |
+| Auth docs | **Confirmed.** This is our side; see "Our side" item 3. |
+| Plan renewal date | **Confirmed.** Still 2026-12-01 on an active plan. Credits are now 4992. |
+
+Also seen: after a revise, the thread keeps the old subject.
+
 ## What works well
 
 Clear 403, 404 and 409 errors with `code`, `retryable` and `next_action`. The idempotency key returns the same operation. Lease fencing refuses work without the token. A superseded approval is refused. Policy `null` inherits the default. The export was ready in 10 s. Webhook reads never return the secret.
