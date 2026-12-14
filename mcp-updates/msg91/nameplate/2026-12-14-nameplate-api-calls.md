@@ -1295,6 +1295,23 @@ Response: **200**
 ```
 Verdict: **fail (confirmed)**: active plan with a past renewal date. Credits went from 5000 to 4992 today.
 
-## Not run (needs a yes)
-- `POST /v1/inboxes` with `local_part` "bad name!!" (502 check): creates an inbox if the server accepts the name.
-- `POST /v1/inboxes/{id}/grants` (grant response format): changes access. This endpoint is in the docs but not in the server's OpenAPI.
+### 114. Create an inbox named "bad name!!" (502 check, user said yes)
+`POST https://test.msg91.com/api/v5/namePlate/v1/inboxes`
+Request:
+```json
+{"local_part":"bad name!!","domain":"nameplate.taskb.in","display_name":"Bad name test"}
+```
+Response: **400**
+```json
+{"status":"fail","message":"local_part must be 1-64 chars of a-z 0-9 . _ - and start/end alphanumeric","hasError":true,"code":"validation_failed","retryable":false,"next_action":"Fix the listed fields and retry","details":{"local_part":"bad name!!"}}
+```
+Verdict: pass. **The 502 did not reproduce** with the bad name as `local_part`: the error is clear, and no inbox was made. QA may have put the bad name in another field (display_name, or an agent name) or hit a short gateway error.
+
+### 115. Grant an agent access to an inbox (response format check, user said yes)
+`POST https://test.msg91.com/api/v5/namePlate/v1/inboxes/<inbox_np2>/grants`
+Request:
+```json
+{"agent_id":"<agent_np>"}
+```
+Response: **200**, `content-type: text/html; charset=UTF-8`, body empty (`""`).
+Verdict: **fail (confirmed)**: no JSON envelope (`status`, `data`, `hasError`) as every other endpoint returns, so a client cannot tell what happened. The endpoint is also missing from the server's OpenAPI.
