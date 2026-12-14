@@ -844,7 +844,7 @@ Response: **200**
 ```json
 {"data":{"items":[{"direction":"inbound","subject":"Hedwig NP test","occurred_at":"2026-12-14T08:16:20.000Z","content_expires_at":"2026-12-14T08:16:20.000Z"}]}}
 ```
-Verdict: pass for delivery; content_expires_at wrong again (finding 1)
+Verdict: **mismatch**: delivered (good), but content_expires_at is wrong again (finding 1)
 
 ### 76. Reply from inbox 2
 `POST https://test.msg91.com/api/v5/namePlate/v1/inboxes/<inbox_np2>/messages`
