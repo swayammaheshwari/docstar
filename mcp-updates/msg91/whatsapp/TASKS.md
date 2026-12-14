@@ -2,6 +2,11 @@
 
 Provider: MSG91. Owner: Yogesh. Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
+## 2026-12-14
+
+- **Check why Claude shows 3-4 WhatsApp numbers while the panel shows 5-6** (Done; Claude for Rashi): the account has 6 numbers (5 active, 1 inactive). `GET /whatsapp-status/` returns several lists; only `integrated_numbers_with_templates` (5) is the send/template list, while `hello_inbound_allowed` (4) and `mm_lite_enabled` (2) are subsets, so an agent reading those shows too few. Our side: quickstart rule needed. Security issue: List WhatsApp numbers returns a payment gateway client secret in plain text (reported; value not copied). [API calls](2026-12-14-whatsapp-number-count-check-api-calls.md)
+  - Open: add the number-list rule to the WhatsApp quickstart; report the secret in the numbers response to the WhatsApp team (Yogesh's module).
+
 ## 2026-12-10
 
 - **Reproduce template delete with no confirmation (WA-TPM-10)** (Done, Claude for Yogesh): created a throwaway template in two languages; deleting it by name removed both languages at once with no confirm step. Delete on a number that isn't yours is rejected with 400. The API has no confirm flag by design, so the fix is on the MCP side.
