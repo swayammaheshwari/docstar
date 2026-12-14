@@ -14,13 +14,13 @@ Canvas F0CQQEND2AH "Report - BUGS of MCP" (Suhani Jhawar), read on 14 Dec. In th
 - **Our own test findings (not in the canvas yet):** the 4 P2 bugs and the 19-bug list in [mcp-updates/msg91/sms/2026-12-09-sms-bugs-index.md](sms/2026-12-09-sms-bugs-index.md). No SMS bug channel is saved.
 
 ### Numbers
-- **Numbers module hard to find:** it is missing from the connector's top-level docs list, so a numbers question lands on WhatsApp or SMS numbers. Open with MSG91; "need to update the quickstart skill"; Suhani asked whether it is done.
+- **Numbers module hard to find:** it is missing from the connector's top-level docs list, so a numbers question lands on WhatsApp or SMS numbers. The quickstart skill was updated on 14 Dec (new "Numbers questions" section in msg91_dev). Suhani to re-test in a new chat.
 - **Reported to Lalit on 10 Dec, still open:** callback header values not masked, empty callbacks list after rename, search total mismatch (2 numbers vs total 3), NUM-UPD-13 (HELLO accepted with no balance check).
 - **Release of an integrated number:** re-test shows the connector still cannot release it (no endpoint). Reported to Lalit, "added endpoint" noted in the canvas, but the re-test says it is not there. Open.
 
 ### Voice
 - **Possible IDOR, `GET /api/v5/voice/public/sip-credentials/`** (VOI-CRD-01): needs a dev check. Swayam was asked to check all the voice points. Open.
-- **No teams endpoint:** Tanishka said teams are handled by Hello Team. Suhani asked for "a proper reason" and re-listed it in Re-testing. Open until Swayam gives the reason.
+- **No teams endpoint:** Tanishka said teams are handled by Hello Team. Suhani asked for "a proper reason". Reason (Swayam, 14 Dec): discussed with the Hello team, they will add it after their deployment. Waiting on the Hello deployment, then re-check.
 - **Timezone** (REP-LOG-15, SMS and OTP logs 5h30 off): with the MSG91 dev. Open (see the SMS bug SMS-B10).
 
 ### User and Subscription

@@ -4,6 +4,8 @@ Provider: MSG91. Module: Voice MCP (`msg91_voice_dev`). Owner: Swayam Maheshwari
 
 ## 2026-12-14
 
+- **Record the Hello team decision on Voice teams** (Done, Claude for Swayam): Swayam discussed the "no teams endpoint in Voice" item with the Hello team; they will add it after their deployment. This is the proper reason Suhani asked for. Teams stay with Hello (the Voice quickstart rule is unchanged).
+  - Open: after the Hello deployment, re-check that teams can be listed and created through the Hello module and update the canvas.
 - **Review the BUGS canvas and list what is remaining** (Done, Claude for Swayam): read canvas F0CQQEND2AH; open items for this module are listed in the report. Files: [canvas review](../2026-12-14-canvas-review-whats-remaining.md)
   - Open: sip-credentials IDOR check; proper reason for the teams item; log timezone.
 
