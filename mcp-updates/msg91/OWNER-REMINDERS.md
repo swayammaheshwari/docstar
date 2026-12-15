@@ -21,7 +21,7 @@ Counts are the open service-side issues in the report.
 
 ## The scheduled task: `msg91-owner-reminders`
 
-Runs on the maintainer's computer (the app must be open and awake), **every day at 11:45 IST** (first run: 15 Dec 2026). Each run:
+Runs on the maintainer's computer (the app must be open and awake), **every day at 11:45 IST** (first run tomorrow, 16 Dec 2026; nothing is sent on 15 Dec). Each run:
 
 1. Reads `mcp-updates/data/service-owners.json` and `mcp-updates/data/owners.json`.
 2. Works out the recipients of each service. **For now the real owners above are not messaged. Rashi, Yogesh and Swayam are the followers of every service** and the whole team gets the same list (General is a common area and is not listed).
