@@ -1,6 +1,6 @@
 {
   "channelId": "C0CQ99TDQKW",
-  "lastTs": "1797248962.958939",
+  "lastTs": "1797314354.951439",
   "canvasId": "F0CQQEND2AH",
   "canvasHash": "0432c5716bf6c4735d83c53073017967224c5c441864179f5cd8f49311ab75ca",
   "extraCanvases": [
@@ -8,6 +8,12 @@
       "canvasId": "F0CRM4BFC82",
       "title": "MCP issues by side (11 Dec)",
       "lastCheckedNote": "checked 2026-12-12; hash not computed, content matches 11 Dec sync"
+    },
+    {
+      "canvasId": "F0CSLCQAA9L",
+      "title": "Production issues",
+      "canvasHash": "c9e861b40a002d2de7b262be20b875ec31d5ba275a35f79163042b7aefb35419",
+      "lastCheckedNote": "first synced 2026-12-15"
     }
   ]
 }
