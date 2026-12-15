@@ -26,7 +26,8 @@ Runs on the maintainer's computer (the app must be open and awake), **every day 
 1. Reads `mcp-updates/data/service-owners.json` and `mcp-updates/data/owners.json`.
 2. Works out the recipients of each service. **For now the real owners above are not messaged: the follower is whoever lists the service in `mcp-updates/data/owners.json`** (Rashi, Yogesh or Swayam; a service nobody lists goes to all three; General is a common area and is skipped).
 3. Sends **one formal Slack DM per service** to its follower (Slack IDs in `mcp-updates/data/owners.json`), asking them to confirm that the bugs for that service in the artifact are solved, and to reply "solved" in the thread if so. No secrets.
-4. Skips a service if its message was already sent that day.
+4. **Before sending, reads the DM and the thread of the earlier message for that service. If the owner already replied "solved" (or done, fixed, resolved), nothing is sent for that service, today or later.** Services with only an ETA reply, or no reply, get the message again the next day (with "Last ETA shared: ..." if they gave one).
+5. Skips a service if its message was already sent that day.
 
 ### Message format
 
