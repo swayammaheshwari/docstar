@@ -28,6 +28,10 @@ Runs on the maintainer's computer (the app must be open and awake), **every day 
 3. Sends **each of the three team members one Slack DM** (Slack IDs in `mcp-updates/data/owners.json`) with **all services**: name, open P1/P2/P3 counts, **ETA** and the real owner to chase. The services that person follows are marked. No secrets, no links to private data.
 4. Skips a person's message if one was already sent that day.
 
+### Bug details
+
+Every message links the Claude artifact [MSG91 backend bugs for developers](https://claude.ai/artifact/Xxjiwh8oYDpxmy8bQaG9Fw), which lists the bugs behind these counts.
+
 ### ETA
 
 Each service has an `eta` in the data file. It is empty until the owner gives a date; the message then says "ETA not set" so the gap is visible.
