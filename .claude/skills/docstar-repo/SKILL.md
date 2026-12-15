@@ -29,6 +29,7 @@ Read `memory/README.md` at the start of every task; its files are standing rules
 | `mcp-updates/data/mcps.json` | MCP server registry (scope: MSG91 internal org) | Refresh steps below |
 | `mcp-updates/data/service-channels.json` | Slack channel where each service's bugs are sent (voice: #voice-dev, `C0BGKLKKA8H`) | Add a service when the user gives its channel; post bugs there with `slack_send_message` |
 | `mcp-updates/data/owners.json` | Who owns each MSG91 service, plus `common` areas (General) that never get an owner | Edit with the ABOUT.md Owner lines and the owners table in `mcp-updates/msg91/ABOUT.md` |
+| `mcp-updates/data/service-owners.json` | Real owner and open P1/P2/P3 issue counts per service; feeds the owner-reminder task (docs: `mcp-updates/msg91/OWNER-REMINDERS.md`) | Edit when owners or counts change |
 | `mcp-updates/data/slack-mcp-state.json` | Last Slack message the hourly sync read | Hourly sync only |
 | `mcp-updates/msg91/<service>/` | Per-service `ABOUT.md`, daily Slack test updates and MCP update pages | People, hourly sync |
 | `reports/work-updates/<person>/YYYY-MM-DD.md` | Daily work updates, one file per person per day | Each person with Claude, 6:30 PM task |

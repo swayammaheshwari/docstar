@@ -46,6 +46,10 @@ Source: [`mcp-updates/data/owners.json`](../data/owners.json).
 
 **Common, not assigned:** General (core `msg91_dev` and `msg91_internal`, cross-service updates) is a common area, not a service, so it never gets an owner. Hello was assigned to Swayam on 10 Dec. One API, File Hosting and Nameplate were assigned on 10 Dec (Rashi, Yogesh, Swayam). The SMS API itself and the OTP API (as opposed to the SMS dashboard and OTP widget) have no named owner.
 
+## Service owners and issues
+
+The real owner of each service and its open P1/P2/P3 issue counts are in [OWNER-REMINDERS.md](OWNER-REMINDERS.md), along with the daily Slack reminder task. Until the real owners are on Slack, Rashi, Yogesh and Swayam follow every service and receive those messages.
+
 ## Adding to this folder
 
 - Daily Slack test updates go in `<service>/YYYY-MM-DD.md` (the hourly sync writes them). Anything that spans several services goes in `general/`.

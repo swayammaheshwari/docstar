@@ -2,6 +2,10 @@
 
 Provider: MSG91. Owner: none (common area, see `data/owners.json`). Newest date first. Rules: [memory/log-every-task-under-its-module.md](../../../memory/log-every-task-under-its-module.md).
 
+## 2026-12-15
+
+- **Owner-reminder scheduler and service-owner data** (Done, Claude for Swayam): added `mcp-updates/data/service-owners.json` (real owner and open P1/P2/P3 counts per service) and the daily 11:45 IST `msg91-owner-reminders` task that DMs Rashi, Yogesh and Swayam (as followers) their services; real owners switch on later. Files: [OWNER-REMINDERS.md](../OWNER-REMINDERS.md), [service-owners.json](../../data/service-owners.json)
+
 ## 2026-12-11
 
 - 2026-12-11: Closed the Voice items on the Report canvas (F0CQQEND2AH): add number, teams and the blank IVR editor answered by Tanishka, +91 unblock fixed, each with a note and by Swayam. Not edited: the Batch 3 IDOR line in the bug table.

@@ -1,0 +1,128 @@
+{
+  "_note": "Real service owners and open service-side issue counts per MSG91 service, from the issues-by-service report. Counts are open service-side issues in that report. Each service has an `eta` (date or text, null until the owner gives one); the daily message shows it and says \"ETA not set\" when null. Until the real owners are on Slack, the daily owner-reminder task sends the full list to the whole team (Rashi, Yogesh, Swayam), marking the ones they follow per mcp-updates/data/owners.json. To go live with the real owners, add their Slack IDs in `owner.slack` and set `notifyRealOwners` to true. Folder names match mcp-updates/msg91/<service>.",
+  "source": "Issues by service report",
+  "notifyRealOwners": false,
+  "services": {
+    "shorturl": {
+      "name": "Short URL",
+      "p1": 3,
+      "p2": 0,
+      "p3": 0,
+      "owner": {
+        "names": [
+          "Siddharth",
+          "Rupesh"
+        ]
+      },
+      "eta": null
+    },
+    "push-notification": {
+      "name": "Push Notifications",
+      "p1": 1,
+      "p2": 0,
+      "p3": 0,
+      "owner": {
+        "names": [
+          "Siddharth Sharma"
+        ]
+      },
+      "eta": null
+    },
+    "email": {
+      "name": "Email",
+      "p1": 1,
+      "p2": 0,
+      "p3": 0,
+      "owner": {
+        "names": [
+          "Itachi"
+        ]
+      },
+      "eta": null
+    },
+    "sms": {
+      "name": "SMS",
+      "p1": 1,
+      "p2": 0,
+      "p3": 1,
+      "owner": {
+        "names": [
+          "Lalit Patidar"
+        ]
+      },
+      "eta": null
+    },
+    "campaign": {
+      "name": "Campaign",
+      "p1": 0,
+      "p2": 3,
+      "p3": 5,
+      "owner": {
+        "names": [
+          "Raj"
+        ]
+      },
+      "eta": null
+    },
+    "reports": {
+      "name": "Reports",
+      "p1": 0,
+      "p2": 3,
+      "p3": 0,
+      "owner": {
+        "names": [
+          "Vikas Ekka"
+        ]
+      },
+      "eta": null
+    },
+    "rcs": {
+      "name": "RCS",
+      "p1": 0,
+      "p2": 1,
+      "p3": 0,
+      "owner": {
+        "names": [
+          "Siddharth"
+        ]
+      },
+      "eta": null
+    },
+    "one-api": {
+      "name": "OneAPI",
+      "p1": 0,
+      "p2": 3,
+      "p3": 2,
+      "owner": {
+        "names": [
+          "Itachi"
+        ]
+      },
+      "eta": null
+    },
+    "numbers": {
+      "name": "Numbers",
+      "p1": 1,
+      "p2": 3,
+      "p3": 1,
+      "owner": {
+        "names": [
+          "Lalit Patidar"
+        ]
+      },
+      "eta": null
+    },
+    "nameplate": {
+      "name": "Nameplate",
+      "p1": 0,
+      "p2": 2,
+      "p3": 2,
+      "owner": {
+        "names": [
+          "Nameplate team (to confirm)"
+        ]
+      },
+      "eta": null
+    }
+  }
+}
