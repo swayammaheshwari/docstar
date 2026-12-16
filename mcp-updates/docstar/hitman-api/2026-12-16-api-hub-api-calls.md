@@ -112,3 +112,11 @@ Local harness ran `src/server/apiHubProxy.ts` on port 3200 against production sl
 | `/api-hub/nope_x_y` | `nope-x-y.docstar.io/` | 200 (16 KB) | hitman-ui answers its not-found page with 200 (upstream behaviour) |
 
 Browser: sidebar click on `/api-hub/msg91/sms/send-sms` → `/api-hub/msg91/sms/list-sms-templates` through the proxy. Found in hitman-ui: canonical `https://docstar.io/api-hub/msg91//sms/send-sms` (double slash); prefetches of `/sms/add-template-version` and `/sms/get-template-versions` without the prefix → 404. First attempt forwarded the browser's `Accept-Encoding: zstd` and the harness showed garbled bytes; the proxy now drops `Accept-Encoding`.
+
+## Round 6: landing-page clicks lost the /api-hub prefix (hitman-ui#3236)
+
+### 17. Live check
+`GET https://docstar.io/api-hub/100hires` → `200`, `x-api-hub-upstream: 100hires.docstar.io` (worker proxy is live). The server HTML has no endpoint links: the landing page's category items are client-side clicks. In the browser, *List applications* went to `https://docstar.io/applications/list-applications` (prefix lost). Verdict: **fail** (hitman-ui `searchUtils.navigateToPage` ignored `techdoc-x-url-path`).
+
+### 18. After the fix (local hitman-ui build with `NEXT_PUBLIC_API_URL=https://api.docstar.io`, behind a stand-in proxy: `Host: 100hires.docstar.io`, `techdoc-x-url-host: docstar.io`, `techdoc-x-url-path: api-hub/100hires`)
+`GET http://localhost:3300/api-hub/100hires` → `200` (87 KB). Click *List applications* → `/api-hub/100hires/applications/list-applications`, h1 "List applications", canonical `https://docstar.io/api-hub/100hires/applications/list-applications` (no double slash). Verdict: pass.
