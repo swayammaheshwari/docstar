@@ -39,3 +39,30 @@ Verdict: pass.
 ## 7. Tree builder vs production sidebar data
 `GET https://api.docstar.io/p/getSideBarData?collectionId=xRtfXs6uRjU7` (msg91_email_dev) → 97 pages; `buildTree` placed 96 (all but the invisible root), 82 endpoints, 14 top-level groups. First link `https://msg91-email-dev.docstar.io/sending/send-an-email`.
 `GET https://api.docstar.io/p/getSideBarData?collectionId=fLMgydvRdvN7` (docstar_help) → 69 pages, 68 placed; links match `GET /p/published-urls/fLMgydvRdvN7` (e.g. `https://docstar.io/help/welcome-to-docstar/user-onboarding`). Verdict: pass.
+
+## Round 2: on-site docs pages (getPublishedDataByPath)
+
+The website was run against a local stand-in on port 2001 that serves `/p/global-hub` from a fixed list and maps `?slug=` to production collection ids (msg91 → `C6NTmvei0Af4`, msg91_email_dev → `xRtfXs6uRjU7`, docstar_help → `fLMgydvRdvN7`); every other call went to production unchanged.
+
+### 8. Endpoint page data (POST with JSON body)
+`GET https://api.docstar.io/p/getPublishedDataByPath?custom_domain=docs.msg91.com&path=sms/send-sms` → `200`
+```json
+{"publishedContent":{"id":"Z9brvQ5BUQq0","name":"Send SMS","type":4,"requestType":"POST",
+ "URL":"<span text-block=\"true\">https://control.msg91.com/api/v5/flow</span>",
+ "headers":{"accept":{"value":"application/json","checked":"true"},"authkey":{"value":"Enter your MSG91 authkey","checked":"true"},"content-type":{"value":"<span text-block=\"true\">application/json</span>","checked":"true"}},
+ "body":{"type":"JSON","raw":{"value":"{\n  \"template_id\": \"EnterSMStemplateID\", … }","rawType":"JSON"}},
+ "bodyDescription":{"payload":{"type":"object","value":{"short_url":{"type":"string"},"recipients":{"type":"array","value":[{"type":"object","value":{"VAR1":{…},"VAR2":{…},"mobiles":{…}}}]}, "…":"…"}}},
+ "sampleResponse":[{"status":"200","description":"When SMS is sent successfully","data":{"type":"success","message":"5e1e93cad6fc054d8e759a5b"}}],
+ "docViewData":[{"type":"host"},{"type":"body"},"…",{"type":"textBlock","data":"<p><a …>API Failure Reasons</a> …</p>"}],
+ "updatedAt":"2026-10-29T10:24:24.252Z"}}
+```
+Verdict: pass. Fields carry editor markup (`<span text-block>`, `&amp;`); the website strips it.
+
+### 9. Endpoint with query params and a path variable
+`GET …/p/getPublishedDataByPath?custom_domain=docs.msg91.com&path=whatsapp/get-templates` → `200`: `requestType` GET, `params` with 6 keys (page_num, page_size, pagination, template_name, template_status, template_language), `pathVariables` `{"0":{"key":"<span…>number</span>","description":"Integrated WhatsApp Number"}}`. Verdict: pass.
+
+### 10. Guide page
+`GET …/p/getPublishedDataByPath?custom_domain=docs.msg91.com&path=sms` → `200`, `type` "1", `contents` HTML ("Send SMS: This API lets you easily send SMS…"). Verdict: pass.
+
+### 11. Website lookup the hub uses
+`GET https://api.docstar.io/p/getPublishedDataByPath?collectionId=<id>&path=<a/b/c>` for /api-hub/msg91/sms/send-sms, /api-hub/msg91/whatsapp/get-templates, /api-hub/docstar_help/welcome-to-docstar/user-onboarding → all `200`; /api-hub/msg91/sms/not-a-page → page not in the tree, website returns 404 without calling. Verdict: pass.

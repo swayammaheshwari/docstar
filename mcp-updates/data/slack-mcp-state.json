@@ -1,6 +1,6 @@
 {
   "channelId": "C0CQ99TDQKW",
-  "lastTs": "1797330172.757889",
+  "lastTs": "1797411058.067509",
   "canvasId": "F0CQQEND2AH",
   "canvasHash": "310f23005b900e6c1305d3ca55c653cce8f49f356c68f4ecb1fa371fa1a6dbb7",
   "extraCanvases": [
@@ -13,7 +13,7 @@
       "canvasId": "F0CSLCQAA9L",
       "title": "Production issues",
       "canvasHash": "91ff1b33d4d5e1541eece5996fc2c1b5d1f5e67b5a14b9b657cfc7e0e102963a",
-      "lastCheckedNote": "checked 2026-12-15 16:xx: company list row now \"checking\" (hash not recomputed)"
+      "lastCheckedNote": "checked 2026-12-16 15:xx: 4 new Push Notifications rows; company list fix now \"msg91\""
     }
   ]
 }
