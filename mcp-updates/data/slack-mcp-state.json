@@ -12,8 +12,8 @@
     {
       "canvasId": "F0CSLCQAA9L",
       "title": "Production issues",
-      "canvasHash": "91ff1b33d4d5e1541eece5996fc2c1b5d1f5e67b5a14b9b657cfc7e0e102963a",
-      "lastCheckedNote": "checked 2026-12-16 15:xx: 4 new Push Notifications rows; company list fix now \"msg91\""
+      "canvasHash": "74ad327616c22ac0114e653e984ea5721587598a994966c2f693d111f9b0ed7c",
+      "lastCheckedNote": "checked 2026-12-16 16:xx: new WhatsApp row (interactive message phone field); Numbers part of delete-webhook row added"
     }
   ]
 }

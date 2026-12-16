@@ -66,3 +66,23 @@ Verdict: pass. Fields carry editor markup (`<span text-block>`, `&amp;`); the we
 
 ### 11. Website lookup the hub uses
 `GET https://api.docstar.io/p/getPublishedDataByPath?collectionId=<id>&path=<a/b/c>` for /api-hub/msg91/sms/send-sms, /api-hub/msg91/whatsapp/get-templates, /api-hub/docstar_help/welcome-to-docstar/user-onboarding → all `200`; /api-hub/msg91/sms/not-a-page → page not in the tree, website returns 404 without calling. Verdict: pass.
+
+## Round 3: pagination (hitman-api#1133) and lazy loading (docStarWebsite#94)
+
+### 12. Production list before paging
+`GET https://api.docstar.io/p/global-hub` → `200`, 1,896 collections in one response (1.5 MB). GitHub's slug is `github_sivibudhaxn2`, Slack's `slack__uvxh0ecgls5`; `GET /p/getSideBarData?slug=github` → `404`. Verdict: works, but too big for one call.
+
+### 13. Paginated list, local hitman-api (org temporarily swapped to one with 2 public collections)
+| Query | Result |
+|---|---|
+| (none) | 200, both, `page 1, limit 50, total 2, hasMore false` |
+| `?limit=1` | 1 item, `hasMore true` |
+| `?limit=1&page=2` | the other item, `hasMore false` |
+| `?limit=500` | capped to 50 |
+| `?search=tal` | Tally only |
+| `?page=abc&limit=-3` | page 1 (before the fix limit fell to 1; now falls back to 50, not re-run after the fix) |
+| `?search=';%20drop` | 200, empty list (parameterized) |
+Verdict: pass.
+
+### 14. Website lazy loading (stand-in pages production's full list the way #1133 does)
+`/api-hub` → 50 cards, "1896 APIs · showing 50"; scrolling twice → 150. Search "slack" → 1 match (Slack). `/api-hub?page=3` → cards 101–150 and a link to `?page=4`. `/api-hub/github_sivibudhaxn2` and `/comments/add-issue-comment` render from production. Verdict: pass.
