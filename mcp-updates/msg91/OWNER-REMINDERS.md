@@ -23,16 +23,17 @@ Counts are the open service-side issues in the report.
 
 Runs on the maintainer's computer (the app must be open and awake), **every day at 11:45 IST** (first run tomorrow, 16 Dec 2026). It is the follow-up automation asked for in Slack #mcp-cli-dependent: anything that depends on the live CLI and MCP is listed there, with the responsible people tagged, until it is solved.
 
-Each run posts **one formal message in #mcp-cli-dependent** (`C0CN7TWSYEA`), once a day:
+Each run posts **up to two formal messages**, once a day each:
 
-1. **Open dependencies**, from [`mcp-updates/data/cli-mcp-dependencies.json`](../data/cli-mcp-dependencies.json): what is waiting, who it is waiting on (tagged), how many days it has been open and any ETA. Ravan, Harsh Sahu and Rashi are always tagged.
-2. **Bugs in the artifact, service-wise**: each service with open issues (counts from `mcp-updates/data/service-owners.json`) with its follower tagged (the person who lists it in `mcp-updates/data/owners.json`; the real owners are added later).
-3. Everyone replies **in the thread**: "solved" when done, otherwise the ETA.
+**A. #mcp-cli-dependent** (`C0CN7TWSYEA`), the open dependencies from [`mcp-updates/data/cli-mcp-dependencies.json`](../data/cli-mcp-dependencies.json): what is waiting, who it is waiting on (tagged), days open and any ETA. Ravan, Harsh Sahu and Rashi are always tagged.
 
-Before posting, the task reads the channel and each item's thread. **An item or service whose owner already replied "solved" (or done, fixed, live, completed) is left out.** A channel ask that is tagged to someone, has no reply and is older than a day is included as a new item (and flagged in the run summary, so it can be added to the JSON).
+**B. #mcp-integration-msg91-docstar** (`C0CT44WH15W`), the service bugs. The real owners are members of this channel, not of #mcp-cli-dependent. Each service with open issues (counts from `mcp-updates/data/service-owners.json`) tags its real owners (`owner.slack`) and its follower (the person who lists it in `mcp-updates/data/owners.json`: Rashi, Yogesh or Swayam).
 
-### Message format
+In both, everyone replies **in the thread**: "solved" when done, otherwise the ETA. Before posting, the task reads the channel and the threads. **An item or service whose owner already replied "solved" (or done, fixed, live, completed) is left out.** In A, a channel ask tagged to someone, with no reply and older than a day, is included as a new item (and flagged in the run summary so it can be added to the JSON).
 
+### Message formats
+
+A (#mcp-cli-dependent):
 ```
 Hi @Ravan @Harsh sahu @Rashi,
 
@@ -40,17 +41,22 @@ Daily follow-up on items dependent on live CLI and MCP. Please reply in the thre
 
 Open dependencies
 1. <title>. Waiting on @person. Open since <date> (<n> days).
+```
 
-Bugs in the artifact (service-wise)
-Just to take confirmation: are all the bugs mentioned in the artifact solved? Artifact: <link>
-- Short URL (P1 3, P2 0, P3 0): @Yogesh Patel
+B (#mcp-integration-msg91-docstar):
+```
+Hi team,
 
-If solved, please send the "solved" message in the thread. If not, please share the ETA in the thread.
+Daily follow-up on service bugs. Just to take confirmation: are all the bugs mentioned in the artifact solved? Artifact: <link>
+
+- Short URL (P1 3, P2 0, P3 0): @Siddharth Sharma @Rupesh (follower: @Yogesh Patel)
+
+If solved, please send the "solved" message in the thread of this message. If not, please share the ETA in the thread.
 ```
 
 ### Keeping it current
 
 - New dependency: add an item to `cli-mcp-dependencies.json` (`waitingOn`, `since`, `threadTs`). Finished: set `status` to `done`.
 - ETAs for a service: fill `eta` in `service-owners.json`. New issues report: update the counts and the table above.
-- To go live with the real owners (Siddharth, Itachi, Lalit and others): add their Slack IDs in `service-owners.json` (`owner.slack`) and set `notifyRealOwners` to `true`; they are then tagged next to the follower.
+- Real owners are tagged from `owner.slack` in `service-owners.json`. Itachi is matched to Prashant Patidar's Slack user (display name Itachi-like) and Nameplate has no owner yet; fix those two when confirmed.
 - Owner changes: edit the data file, then the tables here and in [`ABOUT.md`](ABOUT.md).

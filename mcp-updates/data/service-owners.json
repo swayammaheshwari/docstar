@@ -1,7 +1,6 @@
 {
-  "_note": "Real service owners and open service-side issue counts per MSG91 service, from the issues-by-service report. Counts are open service-side issues in that report. Each service has an `eta` (date or text, null until the owner gives one); the daily message shows it and says \"ETA not set\" when null. Until the real owners are on Slack, the daily owner-reminder task sends the full list to the whole team (Rashi, Yogesh, Swayam), marking the ones they follow per mcp-updates/data/owners.json. To go live with the real owners, add their Slack IDs in `owner.slack` and set `notifyRealOwners` to true. Folder names match mcp-updates/msg91/<service>.",
+  "_note": "Real service owners and open service-side issue counts per MSG91 service, from the issues-by-service report. The daily msg91-owner-reminders task posts the service-bug part of its follow-up in `bugChannel` (#mcp-integration-msg91-docstar, where the real owners are members), tagging each service's real owners (`owner.slack`) and its follower from mcp-updates/data/owners.json (Rashi, Yogesh or Swayam). The open CLI/MCP dependencies go to #mcp-cli-dependent (see cli-mcp-dependencies.json). `eta` is a date or text, null until the owner gives one. Slack IDs are people, not secrets. Itachi is matched to the Slack user whose display name is Itachi-like; confirm.",
   "source": "Issues by service report",
-  "notifyRealOwners": false,
   "services": {
     "shorturl": {
       "name": "Short URL",
@@ -12,7 +11,11 @@
         "names": [
           "Siddharth",
           "Rupesh"
-        ]
+        ],
+        "slack": {
+          "Siddharth": "U04JSFRF1PH",
+          "Rupesh": "UUKGU1VAP"
+        }
       },
       "eta": null
     },
@@ -24,7 +27,10 @@
       "owner": {
         "names": [
           "Siddharth Sharma"
-        ]
+        ],
+        "slack": {
+          "Siddharth Sharma": "U04JSFRF1PH"
+        }
       },
       "eta": null
     },
@@ -36,7 +42,10 @@
       "owner": {
         "names": [
           "Itachi"
-        ]
+        ],
+        "slack": {
+          "Itachi": "U02T3S06M4Y"
+        }
       },
       "eta": null
     },
@@ -48,7 +57,10 @@
       "owner": {
         "names": [
           "Lalit Patidar"
-        ]
+        ],
+        "slack": {
+          "Lalit Patidar": "U03B0QC6XM2"
+        }
       },
       "eta": null
     },
@@ -60,7 +72,10 @@
       "owner": {
         "names": [
           "Raj"
-        ]
+        ],
+        "slack": {
+          "Raj": "U01AT7V0QPN"
+        }
       },
       "eta": null
     },
@@ -72,7 +87,10 @@
       "owner": {
         "names": [
           "Vikas Ekka"
-        ]
+        ],
+        "slack": {
+          "Vikas Ekka": "U03MJC1K3EG"
+        }
       },
       "eta": null
     },
@@ -84,7 +102,10 @@
       "owner": {
         "names": [
           "Siddharth"
-        ]
+        ],
+        "slack": {
+          "Siddharth": "U04JSFRF1PH"
+        }
       },
       "eta": null
     },
@@ -96,7 +117,10 @@
       "owner": {
         "names": [
           "Itachi"
-        ]
+        ],
+        "slack": {
+          "Itachi": "U02T3S06M4Y"
+        }
       },
       "eta": null
     },
@@ -108,7 +132,10 @@
       "owner": {
         "names": [
           "Lalit Patidar"
-        ]
+        ],
+        "slack": {
+          "Lalit Patidar": "U03B0QC6XM2"
+        }
       },
       "eta": null
     },
@@ -120,9 +147,14 @@
       "owner": {
         "names": [
           "Nameplate team (to confirm)"
-        ]
+        ],
+        "slack": {}
       },
       "eta": null
     }
+  },
+  "bugChannel": {
+    "id": "C0CT44WH15W",
+    "name": "mcp-integration-msg91-docstar"
   }
 }
