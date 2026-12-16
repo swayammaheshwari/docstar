@@ -21,7 +21,7 @@ Counts are the open service-side issues in the report.
 
 ## The scheduled task: `msg91-owner-reminders`
 
-Runs on the maintainer's computer (the app must be open and awake), **every day at 11:45 IST** (first run tomorrow, 16 Dec 2026). It is the follow-up automation asked for in Slack #mcp-cli-dependent: anything that depends on the live CLI and MCP is listed there, with the responsible people tagged, until it is solved.
+Runs as a **viaSocket flow** ("MSG91 CLI/MCP and service-bug follow-up", in the docStar workspace) **every day at 11:45 IST**, live since 16 Dec 2026 (first post 17 Dec). It posts through viaSocket's Slack bot, so no laptop has to be on. The flow reads the data files from this repo through the GitHub API (changes can take a minute or two to show). The older Claude scheduled task of the same name is paused. It is the follow-up automation asked for in Slack #mcp-cli-dependent: anything that depends on the live CLI and MCP is listed there, with the responsible people tagged, until it is solved.
 
 Each run posts **one formal message** (A) once a day; B below is off:
 

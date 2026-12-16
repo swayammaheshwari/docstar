@@ -94,7 +94,7 @@ Bug channels: `mcp-updates/data/service-channels.json` maps a service to the Sla
 
 Owners: `mcp-updates/data/owners.json` says who owns each service (Rashi: Reports, Segmento, Campaign, RCS, One API. Yogesh: Email, WhatsApp, OTP widget, Push notification, Short URL, File Hosting. Swayam: Voice, User, SMS dashboard, Numbers, Subscription, Nameplate). Hello and General have no owner yet. Keep `owners.json`, each `ABOUT.md` Owner line and the owners table in `mcp-updates/msg91/ABOUT.md` in step, and name the owner when a bug report is filed for a service.
 
-Real service owners and open issue counts: `mcp-updates/data/service-owners.json` (see `mcp-updates/msg91/OWNER-REMINDERS.md`). The `msg91-owner-reminders` task (11:45 AM daily) posts the follow-up in #mcp-cli-dependent from it and `cli-mcp-dependencies.json`; edit the data file, not the task, when owners change.
+Real service owners and open issue counts: `mcp-updates/data/service-owners.json` (see `mcp-updates/msg91/OWNER-REMINDERS.md`). The the viaSocket flow "MSG91 CLI/MCP and service-bug follow-up" (the Claude task `msg91-owner-reminders` is paused) task (11:45 AM daily) posts the follow-up in #mcp-cli-dependent from it and `cli-mcp-dependencies.json`; edit the data file, not the task, when owners change.
 
 ## Slack sync and daily schedule (IST)
 
