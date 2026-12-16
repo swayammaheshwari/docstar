@@ -2,6 +2,15 @@
 
 Provider: DocStar. Owner: Swayam. Newest date first.
 
+## 2026-12-16
+
+- **Dashboard endpoint page slow for orgs with many collections** (PR open for hitman-ui, hitman-api committed on a local branch and not pushed; Claude for Swayam): `app.docstar.io/orgs/85919/.../endpoint/M681sLqMoE0Q` took about 10s. Measured: `GET /orgs/:orgId/collections` 3.3s and `GET /orgs/:orgId/collection/:id/pages` 2.2s, run one after another, with the endpoint call only after the pages call.
+  - hitman-api `perf/fast-collection-render` (`cb80083c`): the collections list no longer joins pages (no `pages.rootParentId`); the pages call takes `?exclude=meta,sharingMeta`; new `GET /orgs/:orgId/collection/:collectionId/pages/meta`; migration `pages_collection_id_type_idx (collectionId, type) WHERE deletedAt IS NULL`, built CONCURRENTLY. `npm run build` passes, the migration ran on the local DB, and the handlers were checked against the local DB.
+  - hitman-ui PR https://github.com/Walkover-Web-Solution/hitman-ui/pull/3234: collections, environments, collection, pages and endpoint start in parallel; rootParentId comes from the type 0 page; meta loads after the pages; `updatePage` waits for meta so an early edit can't drop saved meta keys. `npm run build` passes.
+  - Not checked: speed on production (the local DB has only 34 pages), or the UI in a browser against an API running this branch.
+  - Breaking for API callers: List Collections no longer returns `pages.rootParentId`.
+  - Docs: API hub spec updated in `api-docs/` (syncs on merge), not published yet. Help: not needed, no change to how the dashboard is used. Blog: not written yet.
+
 ## 2026-12-15
 
 - **Log the whole signed-in token for admins only** (Done in working tree, Claude for Swayam; not committed or deployed to hitman-api): `GET /internal/mcp-logs` showed `call.token` masked (`abcd…wxyz`) because the tool flows masked it when they logged it, so the admin route could not unmask it. Now each flow (`callApiFlow.js`, `endpointToolFlow.js`) also logs the whole token on its own `Raw token: ` line (`logRawToken`, `services/toolFlows.js`). Every owner-facing view drops that line (`runOf`); only `?raw` (the admin route) keeps it and returns it as `call.rawToken`. New runs only: runs from before this change have no such line. Updated `test/unit/flowTokenLogging.test.ts` (it used to assert the opposite), `docs/api/platform.md`, `docs/modules/mcp-cli.md`; `npm run build` passes.
