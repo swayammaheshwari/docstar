@@ -98,3 +98,17 @@ Verdict: pass (no favicons set locally). `GET …/p/global-hub?limit=-3` → `li
 
 ### 16. Real icons from production (what icon will carry)
 `GET https://api.docstar.io/p/getSideBarData?slug=github_sivibudhaxn2` → `favicon: https://stuff.thingsofbrand.com/github.com/images/img65d45fd9b8_github.jpg`; same for gitbook, gitlab, dotdigital. On the website grid: 49 of the first 50 cards have an icon, all loaded within ~6 s (external host is slow), 1 (100Hires) shows the letter badge. Verdict: pass.
+
+## Round 5: worker proxy to <slug>.docstar.io (docStarWebsite#94)
+
+Local harness ran `src/server/apiHubProxy.ts` on port 3200 against production slug hosts. Each request: `GET https://<slug-host><page>` with `techdoc-x-url-host: docstar.io`, `techdoc-x-url-path: api-hub/<slug>`, no `Accept-Encoding`.
+
+| Request (local) | Upstream | Status | Notes |
+|---|---|---|---|
+| `/api-hub/github_sivibudhaxn2` | `github-sivibudhaxn2.docstar.io/` | 200 (116 KB) | home |
+| `/api-hub/github_sivibudhaxn2/comments/add-issue-comment` | same host `/comments/add-issue-comment` | 200 | 14 links under `/api-hub/github_sivibudhaxn2/`, none root-relative |
+| `/api-hub/msg91/sms/send-sms` | `msg91.docstar.io/sms/send-sms` | 200 (213 KB) | MSG91 official collection; 13 links under `/api-hub/msg91/` |
+| `/api-hub/github_sivibudhaxn2/llms.txt` | same host `/llms.txt` | 200 | |
+| `/api-hub/nope_x_y` | `nope-x-y.docstar.io/` | 200 (16 KB) | hitman-ui answers its not-found page with 200 (upstream behaviour) |
+
+Browser: sidebar click on `/api-hub/msg91/sms/send-sms` → `/api-hub/msg91/sms/list-sms-templates` through the proxy. Found in hitman-ui: canonical `https://docstar.io/api-hub/msg91//sms/send-sms` (double slash); prefetches of `/sms/add-template-version` and `/sms/get-template-versions` without the prefix → 404. First attempt forwarded the browser's `Accept-Encoding: zstd` and the harness showed garbled bytes; the proxy now drops `Accept-Encoding`.
