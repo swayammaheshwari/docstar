@@ -25,3 +25,21 @@ No agent holds `CHATBOT_PROMPT`. "Public Chatbot" (`663a2124f7309038cddec133`, g
 | Document Line Completer `69d79792e6fd21555e516c19` | local | 400 `{"detail":{"success":false,"error":"model or service does not exist!"}}` |
 
 So gtwy accepts the request and key, but no reply could be produced: the gtwy org's OpenAI key has no credits. That also breaks the live gtwy agents on OpenAI models (FAQ, meta, SEO, translation).
+
+## 3. Prod test after #1136 and #1137 merged (15:09 UTC)
+
+`POST https://api.docstar.io/p/chatbot/fLMgydvRdvN7/find-matches` (public route, no auth), collection docstar_help.
+
+| Body | Result |
+| --- | --- |
+| `{"prompt":"How do I create a collection?"}` | HTTP 500 in 1.1s: `{"error":"Internal server error","message":"AI Middleware Error: Request failed with status code 400"}` |
+| `{"prompt":"How do I create a collection?","getResponseFromAi":false}` | HTTP 200 in 1.1s: `{"matches":[{"id":"F6onFv2gFWEp","score":0.6666667,"metadata":{"text":"This guide takes you from a new account to a published page..."}}, ...]}` |
+
+gtwy directly (prod `<PAUTHKEY>`, same payload):
+
+| Agent | Response |
+| --- | --- |
+| `6b22a393e4ae619dc9db4583` (CHATBOT_ANSWER, `untitled_agent_1`, openai gpt-5-nano, published, no API key attached, default prompt) | `{"detail":{"success":false,"error":"model or service does not exist!"}}` |
+| `67e27a806b73713b6b96efd8` (GET_AI_SUMMARY) | `{"detail":{"success":false,"error":"Agent does not exist in this organization"}}` |
+
+So the search half works on prod; the AI answer fails in gtwy whichever of the two commits is deployed.
