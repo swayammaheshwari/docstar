@@ -52,11 +52,9 @@
     },
     {
       "id": "giddh-mcp-prod-testing",
-      "title": "Test the Giddh MCP on production (mcp.docstar.io/connector/giddh); frontend deployed, credentials added",
+      "title": "Test the Giddh MCP on production (mcp.docstar.io/connector/giddh)",
       "waitingOn": [
-        "Ravan",
-        "Kriti",
-        "Pradeep"
+        "Kriti"
       ],
       "raisedBy": "Yogesh Patel",
       "since": "2026-12-15",
