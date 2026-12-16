@@ -1,14 +1,10 @@
 {
-  "_note": "Things waiting on someone that depend on the live CLI and MCP, from Slack #mcp-cli-dependent (C0CN7TWSYEA). The daily msg91-owner-reminders task posts the open ones in that channel and tags `waitingOn`. Add an item when a new dependency comes up; set `status` to done when it is finished. `threadTs` is the Slack thread to read for replies. Slack IDs are people, not secrets. `keywords` are words a reply in the follow-up thread must contain to close that item.",
+  "_note": "Things waiting on someone that depend on the live CLI and MCP, from Slack #mcp-cli-dependent (C0CN7TWSYEA). The daily msg91-owner-reminders task posts the open ones in that channel and tags `waitingOn`. Add an item when a new dependency comes up; set `status` to done when it is finished. `threadTs` is the Slack thread to read for replies. Slack IDs are people, not secrets. `keywords` are words a reply in the follow-up thread must contain to close that item. From 16 Dec 2026 the post tags @channel only; people are named in plain text, never mentioned, so `alwaysTag` is empty.",
   "channel": {
     "id": "C0CN7TWSYEA",
     "name": "mcp-cli-dependent"
   },
-  "alwaysTag": [
-    "Harsh sahu",
-    "Ravan",
-    "Rashi"
-  ],
+  "alwaysTag": [],
   "people": {
     "Ravan": "U0ZBUNTC1",
     "Harsh sahu": "U04FF0LNGPP",

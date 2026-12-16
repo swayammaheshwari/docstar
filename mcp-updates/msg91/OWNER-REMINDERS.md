@@ -25,7 +25,7 @@ Runs on the maintainer's computer (the app must be open and awake), **every day 
 
 Each run posts **one formal message** (A) once a day; B below is off:
 
-**A. #mcp-cli-dependent** (`C0CN7TWSYEA`), the open dependencies from [`mcp-updates/data/cli-mcp-dependencies.json`](../data/cli-mcp-dependencies.json): what is waiting, who it is waiting on (tagged), days open and any ETA. Ravan, Harsh Sahu and Rashi are always tagged.
+**A. #mcp-cli-dependent** (`C0CN7TWSYEA`), the open dependencies from [`mcp-updates/data/cli-mcp-dependencies.json`](../data/cli-mcp-dependencies.json): what is waiting, who it is waiting on (tagged), days open and any ETA. The post tags **@channel only**; the people an item is waiting on are named in plain text, no one is @-mentioned.
 
 **B (switched off on 16 Dec 2026: all service bugs are done, nothing is posted to #mcp-integration-msg91-docstar).** Was: **B. #mcp-integration-msg91-docstar** (`C0CT44WH15W`), the service bugs. The real owners are members of this channel, not of #mcp-cli-dependent. Each service with open issues (counts from `mcp-updates/data/service-owners.json`) tags its real owners (`owner.slack`) and its follower (the person who lists it in `mcp-updates/data/owners.json`: Rashi, Yogesh or Swayam).
 
@@ -35,12 +35,12 @@ In both, everyone replies **in the thread**: "solved" when done, otherwise the E
 
 A (#mcp-cli-dependent):
 ```
-Hi @Ravan @Harsh sahu @Rashi,
+Hi @channel,
 
 Daily follow-up on items dependent on live CLI and MCP. Please reply in the thread of this message: "solved" if it is done, otherwise the ETA.
 
 Open dependencies
-1. <title>. Waiting on @person. Open since <date> (<n> days).
+1. <title>. Waiting on Name. Open since <date> (<n> days).
 ```
 
 B (#mcp-integration-msg91-docstar):
