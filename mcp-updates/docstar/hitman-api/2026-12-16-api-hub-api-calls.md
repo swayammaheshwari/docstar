@@ -86,3 +86,15 @@ Verdict: pass.
 
 ### 14. Website lazy loading (stand-in pages production's full list the way #1133 does)
 `/api-hub` → 50 cards, "1896 APIs · showing 50"; scrolling twice → 150. Search "slack" → 1 match (Slack). `/api-hub?page=3` → cards 101–150 and a link to `?page=4`. `/api-hub/github_sivibudhaxn2` and `/comments/add-issue-comment` render from production. Verdict: pass.
+
+## Round 4: icons (hitman-api#1135, docStarWebsite#94)
+
+### 15. Icon field, local hitman-api (org temporarily swapped)
+`GET http://localhost:2000/p/global-hub?limit=2` → `200`
+```json
+{"collections":[{"name":"Import Feature Check","description":"\"One spec…\"","slug":"import_feature_check","icon":null},{"name":"Tally","description":"\"Published viaSocket Tally…\"","slug":"tally","icon":null}],"page":1,"limit":2,"total":2,"hasMore":false}
+```
+Verdict: pass (no favicons set locally). `GET …/p/global-hub?limit=-3` → `limit: 50` (confirms the earlier fallback fix).
+
+### 16. Real icons from production (what icon will carry)
+`GET https://api.docstar.io/p/getSideBarData?slug=github_sivibudhaxn2` → `favicon: https://stuff.thingsofbrand.com/github.com/images/img65d45fd9b8_github.jpg`; same for gitbook, gitlab, dotdigital. On the website grid: 49 of the first 50 cards have an icon, all loaded within ~6 s (external host is slow), 1 (100Hires) shows the letter badge. Verdict: pass.
