@@ -54,3 +54,16 @@ So the search half works on prod; the AI answer fails in gtwy whichever of the t
 | `{"prompt":"How do I publish a page?"}` | HTTP 500 in 1.7s: same |
 
 gtwy directly, agent `6b22a393e4ae619dc9db4583`: HTTP 400, `{"success":false,"error":"... error occurs from openai api: ... \"Incorrect API key provided: sk-proj-****...lgoD\", \"type\": \"invalid_request_error\", \"code\": \"invalid_api_key\" ... status 401"}`. The bridge now has an OpenAI key attached, but OpenAI rejects it.
+
+## 5. Prod re-test: working
+
+`POST https://api.docstar.io/p/chatbot/fLMgydvRdvN7/find-matches`
+
+| Body | Result |
+| --- | --- |
+| `{"prompt":"How do I create a collection?"}` | HTTP 200 in 6.5s: `"To create a collection in DocStar:\n\n1. Click the collection name at the top of the left sidebar.\n2. Select **Add collection**. ... 5. Click **Create Collection**.\n\nThe slug can’t be changed later, so choose it carefully."` |
+| `{"prompt":"How do I publish a page?"}` | HTTP 200 in 4.2s: `"To publish a page:\n\n1. Open the page and click **Publish** at the top right. ... publish it again to update the live version."` |
+
+gtwy directly, agent `6b22a393e4ae619dc9db4583`: HTTP 200, `{"success":true,"response":{"data":{"content":"To create a collection, click **New Collection**.","model":"gpt-6-luna","finish_reason":"completed",...},"usage":{"total_tokens":194,"cost":4.3e-05}}}`.
+
+The answers are plain text with no reference URLs; the old OpenAI prompt (`CHATBOT_PROMPT`) asked for the URLs inside the answer.
