@@ -4,7 +4,7 @@ Provider: MSG91. Owner: none (common area, see `data/owners.json`). Newest date 
 
 ## 2026-12-15
 
-- **Owner-reminder scheduler and service-owner data** (Done, Claude for Swayam): added `mcp-updates/data/service-owners.json` (real owner and open P1/P2/P3 counts per service) and the daily 11:45 IST `msg91-owner-reminders` task that DMs Rashi, Yogesh and Swayam (as followers) their services; real owners switch on later. Files: [OWNER-REMINDERS.md](../OWNER-REMINDERS.md), [service-owners.json](../../data/service-owners.json)
+- **Owner-reminder scheduler and service-owner data** (Done, Claude for Swayam): added `mcp-updates/data/service-owners.json` (real owner and open P1/P2/P3 counts per service) and the daily 11:45 IST `msg91-owner-reminders` task that now follows up in #mcp-cli-dependent (open CLI/MCP dependencies and service bugs, people tagged). Files: [OWNER-REMINDERS.md](../OWNER-REMINDERS.md), [service-owners.json](../../data/service-owners.json)
 
 ## 2026-12-11
 

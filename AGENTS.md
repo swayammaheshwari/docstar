@@ -94,13 +94,13 @@ Bug channels: `mcp-updates/data/service-channels.json` maps a service to the Sla
 
 Owners: `mcp-updates/data/owners.json` says who owns each service (Rashi: Reports, Segmento, Campaign, RCS, One API. Yogesh: Email, WhatsApp, OTP widget, Push notification, Short URL, File Hosting. Swayam: Voice, User, SMS dashboard, Numbers, Subscription, Nameplate). Hello and General have no owner yet. Keep `owners.json`, each `ABOUT.md` Owner line and the owners table in `mcp-updates/msg91/ABOUT.md` in step, and name the owner when a bug report is filed for a service.
 
-Real service owners and open issue counts: `mcp-updates/data/service-owners.json` (see `mcp-updates/msg91/OWNER-REMINDERS.md`). The `msg91-owner-reminders` task (11:45 AM daily) DMs the followers from it; edit the data file, not the task, when owners change.
+Real service owners and open issue counts: `mcp-updates/data/service-owners.json` (see `mcp-updates/msg91/OWNER-REMINDERS.md`). The `msg91-owner-reminders` task (11:45 AM daily) posts the follow-up in #mcp-cli-dependent from it and `cli-mcp-dependencies.json`; edit the data file, not the task, when owners change.
 
 ## Slack sync and daily schedule (IST)
 
 Scheduled Claude tasks keep this repo in step with Slack:
 - **Every hour** (`msg91-mcp-slack-sync`): read new messages in #msg91-mcp-update since `mcp-updates/data/slack-mcp-state.json` `lastTs` and append entries to `mcp-updates/msg91/<service>/YYYY-MM-DD.md`. Never commits or pushes. No secret values, ever.
-- **11:45 AM daily** (`msg91-owner-reminders`): DM each service's follower (Rashi, Yogesh, Swayam) a formal request to confirm the artifact's bugs are solved, replying in the thread from `mcp-updates/data/service-owners.json`. Never commits.
+- **11:45 AM daily** (`msg91-owner-reminders`): post one formal follow-up in #mcp-cli-dependent listing open CLI/MCP dependencies (`mcp-updates/data/cli-mcp-dependencies.json`) and service bugs (`service-owners.json`), tagging the responsible people; replies go in the thread. Never commits.
 - **6:30 PM Mon–Sat** (`docstar-daily-work-update`): remind the team in #docstar-internal to add their work update to this repo with Claude; commit and push the day's MCP updates and post a testing summary in #msg91-mcp-update; write Swayam's update automatically (no questions asked), write `reports/work-updates/swayam-maheshwari/<date>.md` and push it.
 
 The entry format, routing rules and skip rules are in the skill.

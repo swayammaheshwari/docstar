@@ -21,40 +21,36 @@ Counts are the open service-side issues in the report.
 
 ## The scheduled task: `msg91-owner-reminders`
 
-Runs on the maintainer's computer (the app must be open and awake), **every day at 11:45 IST** (first run tomorrow, 16 Dec 2026; nothing is sent on 15 Dec). Each run:
+Runs on the maintainer's computer (the app must be open and awake), **every day at 11:45 IST** (first run tomorrow, 16 Dec 2026). It is the follow-up automation asked for in Slack #mcp-cli-dependent: anything that depends on the live CLI and MCP is listed there, with the responsible people tagged, until it is solved.
 
-1. Reads `mcp-updates/data/service-owners.json` and `mcp-updates/data/owners.json`.
-2. Works out the recipients of each service. **For now the real owners above are not messaged: the follower is whoever lists the service in `mcp-updates/data/owners.json`** (Rashi, Yogesh or Swayam; a service nobody lists goes to all three; General is a common area and is skipped).
-3. Sends **one formal Slack DM per service** to its follower (Slack IDs in `mcp-updates/data/owners.json`), asking them to confirm that the bugs for that service in the artifact are solved, and to reply "solved" in the thread if so. No secrets.
-4. **Before sending, reads the DM and the thread of the earlier message for that service. If the owner already replied "solved" (or done, fixed, resolved), nothing is sent for that service, today or later.** Services with only an ETA reply, or no reply, get the message again the next day (with "Last ETA shared: ..." if they gave one).
-5. Skips a service if its message was already sent that day.
+Each run posts **one formal message in #mcp-cli-dependent** (`C0CN7TWSYEA`), once a day:
+
+1. **Open dependencies**, from [`mcp-updates/data/cli-mcp-dependencies.json`](../data/cli-mcp-dependencies.json): what is waiting, who it is waiting on (tagged), how many days it has been open and any ETA. Ravan, Harsh Sahu and Rashi are always tagged.
+2. **Bugs in the artifact, service-wise**: each service with open issues (counts from `mcp-updates/data/service-owners.json`) with its follower tagged (the person who lists it in `mcp-updates/data/owners.json`; the real owners are added later).
+3. Everyone replies **in the thread**: "solved" when done, otherwise the ETA.
+
+Before posting, the task reads the channel and each item's thread. **An item or service whose owner already replied "solved" (or done, fixed, live, completed) is left out.** A channel ask that is tagged to someone, has no reply and is older than a day is included as a new item (and flagged in the run summary, so it can be added to the JSON).
 
 ### Message format
 
 ```
-Hi <First name>,
+Hi @Ravan @Harsh sahu @Rashi,
 
-Just to take confirmation: are all the bugs mentioned in the artifact for <Service> solved?
-Open count in the report: P1 <n>, P2 <n>, P3 <n>. Artifact: <link>
+Daily follow-up on items dependent on live CLI and MCP. Please reply in the thread of this message: "solved" if it is done, otherwise the ETA.
 
-If solved, please send the "solved" message in this thread. If not, please share the ETA in this thread.
+Open dependencies
+1. <title>. Waiting on @person. Open since <date> (<n> days).
+
+Bugs in the artifact (service-wise)
+Just to take confirmation: are all the bugs mentioned in the artifact solved? Artifact: <link>
+- Short URL (P1 3, P2 0, P3 0): @Yogesh Patel
+
+If solved, please send the "solved" message in the thread. If not, please share the ETA in the thread.
 ```
 
-Thread replies are the status record: "solved" closes the service, an ETA is noted for the next report.
+### Keeping it current
 
-### Bug details
-
-Every message links the Claude artifact [MSG91 backend bugs for developers](https://claude.ai/artifact/Xxjiwh8oYDpxmy8bQaG9Fw), which lists the bugs behind these counts.
-
-### ETA
-
-If `eta` is set for a service in the data file, the message adds "Current ETA: <eta>" and asks to confirm it. Otherwise the follower is asked to share one in the thread.
-
-### Going live with the real owners
-
-1. Add each real owner's Slack ID to `mcp-updates/data/service-owners.json` (`owner.slack`, one per name).
-2. Set `notifyRealOwners` to `true`. The task then sends each real owner a DM for their services, with Rashi, Yogesh and Swayam kept as followers.
-3. Fill in `eta` per service as owners give it.
-4. Update the counts when a new issues report comes in.
-
-If an owner is wrong or a service changes hands, change the data file, then the tables here and in [`ABOUT.md`](ABOUT.md).
+- New dependency: add an item to `cli-mcp-dependencies.json` (`waitingOn`, `since`, `threadTs`). Finished: set `status` to `done`.
+- ETAs for a service: fill `eta` in `service-owners.json`. New issues report: update the counts and the table above.
+- To go live with the real owners (Siddharth, Itachi, Lalit and others): add their Slack IDs in `service-owners.json` (`owner.slack`) and set `notifyRealOwners` to `true`; they are then tagged next to the follower.
+- Owner changes: edit the data file, then the tables here and in [`ABOUT.md`](ABOUT.md).

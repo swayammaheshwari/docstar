@@ -1,0 +1,73 @@
+{
+  "_note": "Things waiting on someone that depend on the live CLI and MCP, from Slack #mcp-cli-dependent (C0CN7TWSYEA). The daily msg91-owner-reminders task posts the open ones in that channel and tags `waitingOn`. Add an item when a new dependency comes up; set `status` to done when it is finished. `threadTs` is the Slack thread to read for replies. Slack IDs are people, not secrets.",
+  "channel": { "id": "C0CN7TWSYEA", "name": "mcp-cli-dependent" },
+  "alwaysTag": ["Harsh sahu", "Ravan", "Rashi"],
+  "people": {
+    "Ravan":          "U0ZBUNTC1",
+    "Harsh sahu":     "U04FF0LNGPP",
+    "Rashi":          "U056H4MPFN2",
+    "Yogesh Patel":   "U08RNKUL8FL",
+    "Swayam":         "U08794ZMV7E",
+    "Kriti":          "UMHMHE9DE",
+    "Pradeep":        "U06M2DT79SQ",
+    "Ashish":         "U0ZUJAJ31",
+    "Vipin":          "U10K49LNT",
+    "Akshara Sharma": "U0AF6RV55UJ"
+  },
+  "items": [
+    {
+      "id": "hello-mcp-whitelabel",
+      "title": "Whitelabel Hello MCP on hello-mcp.msg91.com (DNS CNAME and TXT records shared in the thread)",
+      "waitingOn": ["Ravan", "Ashish"],
+      "raisedBy": "Swayam",
+      "since": "2026-12-04",
+      "threadTs": "1796378961.575349",
+      "status": "open"
+    },
+    {
+      "id": "giddh-mcp-whitelabel",
+      "title": "Whitelabel Giddh MCP on mcp.giddh.com/mcp (needs someone with Giddh Cloudflare access; Swayam has it, needs approval)",
+      "waitingOn": ["Ravan", "Kriti"],
+      "raisedBy": "Yogesh Patel",
+      "since": "2026-12-15",
+      "threadTs": "1797335295.832919",
+      "status": "open"
+    },
+    {
+      "id": "giddh-mcp-prod-testing",
+      "title": "Test the Giddh MCP on production (mcp.docstar.io/connector/giddh); frontend deployed, credentials added",
+      "waitingOn": ["Ravan", "Kriti", "Pradeep"],
+      "raisedBy": "Yogesh Patel",
+      "since": "2026-12-15",
+      "threadTs": "1797314880.743719",
+      "status": "open"
+    },
+    {
+      "id": "msg91-mcp-all-services-feedback",
+      "title": "Use the MSG91 MCP (mcp.msg91.com/mcp, now with all microservices) and share feedback",
+      "waitingOn": ["Ravan", "Harsh sahu"],
+      "raisedBy": "Yogesh Patel",
+      "since": "2026-12-14",
+      "threadTs": "1797252263.736269",
+      "status": "open"
+    },
+    {
+      "id": "msg91-service-bugs-artifact",
+      "title": "Check the bugs found while testing each service (artifact: MSG91 backend bugs for developers)",
+      "waitingOn": ["Ravan", "Vipin", "Harsh sahu"],
+      "raisedBy": "Yogesh Patel",
+      "since": "2026-12-11",
+      "threadTs": "1796983732.314089",
+      "status": "open"
+    },
+    {
+      "id": "authkey-2fa-via-cli",
+      "title": "Decide: generate the auth key from the OAuth session token, with the same two-factor step as the panel (OTP accepted through the CLI)",
+      "waitingOn": ["Ravan", "Vipin"],
+      "raisedBy": "Yogesh Patel",
+      "since": "2026-12-04",
+      "threadTs": "1796122165.323169",
+      "status": "open"
+    }
+  ]
+}
