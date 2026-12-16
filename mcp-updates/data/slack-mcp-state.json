@@ -13,7 +13,7 @@
       "canvasId": "F0CSLCQAA9L",
       "title": "Production issues",
       "canvasHash": "74ad327616c22ac0114e653e984ea5721587598a994966c2f693d111f9b0ed7c",
-      "lastCheckedNote": "checked 2026-12-16 16:xx: new WhatsApp row (interactive message phone field); Numbers part of delete-webhook row added"
+      "lastCheckedNote": "checked 2026-12-16 18:45: new RCS rows (security issue, details kept in Slack; no edit-webhook-events endpoint); Campaign failed-logs row marked fixed. canvasHash is from the 16:xx check."
     }
   ]
 }
