@@ -43,3 +43,14 @@ gtwy directly (prod `<PAUTHKEY>`, same payload):
 | `67e27a806b73713b6b96efd8` (GET_AI_SUMMARY) | `{"detail":{"success":false,"error":"Agent does not exist in this organization"}}` |
 
 So the search half works on prod; the AI answer fails in gtwy whichever of the two commits is deployed.
+
+## 4. Prod re-test (after the bridge got an API key)
+
+`POST https://api.docstar.io/p/chatbot/fLMgydvRdvN7/find-matches`
+
+| Body | Result |
+| --- | --- |
+| `{"prompt":"How do I create a collection?"}` | HTTP 500 in 2.9s: `{"error":"Internal server error","message":"AI Middleware Error: Request failed with status code 400"}` |
+| `{"prompt":"How do I publish a page?"}` | HTTP 500 in 1.7s: same |
+
+gtwy directly, agent `6b22a393e4ae619dc9db4583`: HTTP 400, `{"success":false,"error":"... error occurs from openai api: ... \"Incorrect API key provided: sk-proj-****...lgoD\", \"type\": \"invalid_request_error\", \"code\": \"invalid_api_key\" ... status 401"}`. The bridge now has an OpenAI key attached, but OpenAI rejects it.
