@@ -129,7 +129,7 @@
     },
     {
       "name": "Hello MCP",
-      "url": "",
+      "url": "https://hello-mcp.msg91.com/mcp",
       "note": "production, OAuth login (whitelabel hello-mcp.msg91.com done)",
       "since": "2026-12-01"
     },
