@@ -27,6 +27,8 @@ Each run posts **one formal message** (A) once a day; B below is off:
 
 **A. #mcp-cli-dependent** (`C0CN7TWSYEA`), the open dependencies from [`mcp-updates/data/cli-mcp-dependencies.json`](../data/cli-mcp-dependencies.json): what is waiting, who it is waiting on (tagged), days open and any ETA. The post tags **@channel only**; the people an item is waiting on are named in plain text, no one is @-mentioned.
 
+**C. A separate message in #mcp-cli-dependent, "Live MCPs and CLI"**, from `liveMcps` in the same JSON: which MCPs and CLIs are live (name, URL, note), asking everyone to use them and share feedback in the thread. Tags @channel only.
+
 **B (switched off on 16 Dec 2026: all service bugs are done, nothing is posted to #mcp-integration-msg91-docstar).** Was: **B. #mcp-integration-msg91-docstar** (`C0CT44WH15W`), the service bugs. The real owners are members of this channel, not of #mcp-cli-dependent. Each service with open issues (counts from `mcp-updates/data/service-owners.json`) tags its real owners (`owner.slack`) and its follower (the person who lists it in `mcp-updates/data/owners.json`: Rashi, Yogesh or Swayam).
 
 In both, everyone replies **in the thread**: "solved" when done, otherwise the ETA. Before posting, the task reads the channel and the threads. **An item or service whose owner already replied "solved" (or done, fixed, live, completed) is left out.** In A, a channel ask tagged to someone, with no reply and older than a day, is included as a new item (and flagged in the run summary so it can be added to the JSON).

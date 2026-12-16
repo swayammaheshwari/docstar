@@ -1,5 +1,5 @@
 {
-  "_note": "Things waiting on someone that depend on the live CLI and MCP, from Slack #mcp-cli-dependent (C0CN7TWSYEA). The daily msg91-owner-reminders task posts the open ones in that channel and tags `waitingOn`. Add an item when a new dependency comes up; set `status` to done when it is finished. `threadTs` is the Slack thread to read for replies. Slack IDs are people, not secrets. `keywords` are words a reply in the follow-up thread must contain to close that item. From 16 Dec 2026 the post tags @channel only; people are named in plain text, never mentioned, so `alwaysTag` is empty.",
+  "_note": "Things waiting on someone that depend on the live CLI and MCP, from Slack #mcp-cli-dependent (C0CN7TWSYEA). The daily msg91-owner-reminders task posts the open ones in that channel and tags `waitingOn`. Add an item when a new dependency comes up; set `status` to done when it is finished. `threadTs` is the Slack thread to read for replies. Slack IDs are people, not secrets. `keywords` are words a reply in the follow-up thread must contain to close that item. From 16 Dec 2026 the post tags @channel only; people are named in plain text, never mentioned, so `alwaysTag` is empty. `liveMcps` is the list for the separate 'Live MCPs and CLI' post: add an entry when something goes live, remove it when it no longer needs feedback.",
   "channel": {
     "id": "C0CN7TWSYEA",
     "name": "mcp-cli-dependent"
@@ -78,7 +78,7 @@
       "raisedBy": "Yogesh Patel",
       "since": "2026-12-14",
       "threadTs": "1797252263.736269",
-      "status": "open",
+      "status": "moved-to-liveMcps",
       "keywords": [
         "feedback",
         "msg91 mcp"
@@ -118,6 +118,32 @@
         "2fa",
         "two-factor"
       ]
+    }
+  ],
+  "liveMcps": [
+    {
+      "name": "MSG91 MCP",
+      "url": "https://mcp.msg91.com/mcp",
+      "note": "all microservices and user-facing APIs, OAuth login",
+      "since": "2026-12-14"
+    },
+    {
+      "name": "Hello MCP",
+      "url": "",
+      "note": "production, OAuth login (whitelabel hello-mcp.msg91.com done)",
+      "since": "2026-12-01"
+    },
+    {
+      "name": "Giddh MCP",
+      "url": "https://mcp.docstar.io/connector/giddh",
+      "note": "production; mcp.giddh.com/mcp whitelabel still pending",
+      "since": "2026-12-15"
+    },
+    {
+      "name": "MSG91 and Hello CLI",
+      "url": "",
+      "note": "OAuth login, demo video shared",
+      "since": "2026-12-01"
     }
   ]
 }
