@@ -138,12 +138,6 @@
       "url": "https://mcp.docstar.io/connector/giddh",
       "note": "production; mcp.giddh.com/mcp whitelabel still pending",
       "since": "2026-12-15"
-    },
-    {
-      "name": "MSG91 and Hello CLI",
-      "url": "",
-      "note": "OAuth login, demo video shared",
-      "since": "2026-12-01"
     }
   ]
 }
