@@ -23,11 +23,11 @@ Counts are the open service-side issues in the report.
 
 Runs on the maintainer's computer (the app must be open and awake), **every day at 11:45 IST** (first run tomorrow, 16 Dec 2026). It is the follow-up automation asked for in Slack #mcp-cli-dependent: anything that depends on the live CLI and MCP is listed there, with the responsible people tagged, until it is solved.
 
-Each run posts **up to two formal messages**, once a day each:
+Each run posts **one formal message** (A) once a day; B below is off:
 
 **A. #mcp-cli-dependent** (`C0CN7TWSYEA`), the open dependencies from [`mcp-updates/data/cli-mcp-dependencies.json`](../data/cli-mcp-dependencies.json): what is waiting, who it is waiting on (tagged), days open and any ETA. Ravan, Harsh Sahu and Rashi are always tagged.
 
-**B. #mcp-integration-msg91-docstar** (`C0CT44WH15W`), the service bugs. The real owners are members of this channel, not of #mcp-cli-dependent. Each service with open issues (counts from `mcp-updates/data/service-owners.json`) tags its real owners (`owner.slack`) and its follower (the person who lists it in `mcp-updates/data/owners.json`: Rashi, Yogesh or Swayam).
+**B (switched off on 16 Dec 2026: all service bugs are done, nothing is posted to #mcp-integration-msg91-docstar).** Was: **B. #mcp-integration-msg91-docstar** (`C0CT44WH15W`), the service bugs. The real owners are members of this channel, not of #mcp-cli-dependent. Each service with open issues (counts from `mcp-updates/data/service-owners.json`) tags its real owners (`owner.slack`) and its follower (the person who lists it in `mcp-updates/data/owners.json`: Rashi, Yogesh or Swayam).
 
 In both, everyone replies **in the thread**: "solved" when done, otherwise the ETA. Before posting, the task reads the channel and the threads. **An item or service whose owner already replied "solved" (or done, fixed, live, completed) is left out.** In A, a channel ask tagged to someone, with no reply and older than a day, is included as a new item (and flagged in the run summary so it can be added to the JSON).
 

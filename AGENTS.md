@@ -100,7 +100,7 @@ Real service owners and open issue counts: `mcp-updates/data/service-owners.json
 
 Scheduled Claude tasks keep this repo in step with Slack:
 - **Every hour** (`msg91-mcp-slack-sync`): read new messages in #msg91-mcp-update since `mcp-updates/data/slack-mcp-state.json` `lastTs` and append entries to `mcp-updates/msg91/<service>/YYYY-MM-DD.md`. Never commits or pushes. No secret values, ever.
-- **11:45 AM daily** (`msg91-owner-reminders`): post one formal follow-up in #mcp-cli-dependent listing open CLI/MCP dependencies (`mcp-updates/data/cli-mcp-dependencies.json`) and service bugs (`service-owners.json`), tagging the responsible people; service bugs go in a second post in #mcp-integration-msg91-docstar tagging the real owners; replies go in the thread. Never commits.
+- **11:45 AM daily** (`msg91-owner-reminders`): post one formal follow-up in #mcp-cli-dependent listing open CLI/MCP dependencies (`mcp-updates/data/cli-mcp-dependencies.json`) and service bugs (`service-owners.json`), tagging the responsible people; the service-bug post is switched off; replies go in the thread. Never commits.
 - **6:30 PM Mon–Sat** (`docstar-daily-work-update`): remind the team in #docstar-internal to add their work update to this repo with Claude; commit and push the day's MCP updates and post a testing summary in #msg91-mcp-update; write Swayam's update automatically (no questions asked), write `reports/work-updates/swayam-maheshwari/<date>.md` and push it.
 
 The entry format, routing rules and skip rules are in the skill.
