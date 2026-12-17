@@ -153,3 +153,36 @@ The query from `searchGlobalHub`, run in local Postgres against a temp table hol
 
 ### Website (local, stand-in API with production list + same ranking)
 `/api/hub/search?q=bitrix24` → Bitrix24 CRM; `claude-connect` → `claude_connector`; `zzqqx` → no-match message; clearing → 1896 APIs, 50 cards; scroll → 100 cards; no console errors.
+
+## Round 9: duplicate collections deleted (production, global org 85919)
+
+### Check before deleting
+For each pair, every published endpoint was read with `GET /p/getPublishedDataByPath?collectionId=<id>&path=<page path>` (346 calls) and compared by method + URL path (host dropped, path variables treated alike):
+
+| Pair | Original | `_1` copy | Decision |
+|---|---|---|---|
+| altoviz | 28 | 28, identical | delete copy |
+| bigmailer | 25 | 25, same calls, different names | delete copy |
+| clicksend_sms | 65 | 65, identical | delete copy |
+| confluence_cloud | 9 | 9, same calls, different names | delete copy |
+| heygen | 25 | 25, same calls, different names | delete copy |
+| systeme_io | 8 | 8, identical | delete copy |
+| nutshell | 1 | 25 | delete the **original**, keep `nutshell_1` |
+
+### Deletes (approved by Swayam)
+`DELETE https://api.docstar.io/orgs/85919/collections/<id>` with `proxy_auth_token: <redacted>`, body `{}`. Soft delete (`paranoid`): sets `deletedAt`, renames to `archive_<id>_<name>`.
+
+| id | slug | Status |
+|---|---|---|
+| `t5lhbk1mKLtD` | altoviz_1 | 200 |
+| `pFBp8vRMk1Aa` | bigmailer_1 | 200 |
+| `mXnvhLxzccUJ` | clicksend_sms_1 | 200 |
+| `flrhYf4ZKzhz` | confluence_cloud_1 | 200 |
+| `AqS93NGnyQbx` | heygen_1 | 200 |
+| `MrFXTCjNQFJC` | systeme_io_1 | 200 |
+| `8sI_8Dznlsyh` | nutshell | 200 |
+
+Each response echoed the collection (`orgId: "85919"`, `isPublic: true`).
+
+### After
+`GET /p/getSideBarData?slug=` → 404 for the 7 deleted slugs; 200 for altoviz, bigmailer, clicksend_sms, confluence_cloud, heygen, systeme_io, nutshell_1. `GET /p/global-hub` total 1896 → 1889.
