@@ -133,6 +133,30 @@ Response: **403**
 ```
 Verdict: fail (same 403 as entries 1, 2 and 6). The version stays a draft; it has to be published in the gtwy dashboard.
 
+### 9. Re-check the new agent after "published in the dashboard" (still a draft)
+gtwy MCP tools `get_agent` (`6b23df60d879951ddff7f92f`) and `get_version` (`6b23df60d879951ddff7f931`), Techdoc org, after Swayam said the version was published in the dashboard.
+
+Response: **200** for both. Relevant fields:
+```json
+{ "published_version_id": null, "is_drafted": true, "apikey": "", "updatedAt": "2026-12-17T13:10:56.535Z" }
+```
+Verdict: mismatch. `updatedAt` is unchanged since creation and `published_version_id` is still null, so no publish or key attach is visible (or the read is cached).
+
+### 10. Run the new agent again (200)
+gtwy MCP tool `run_agent`, `agent_id` `6b23df60d879951ddff7f92f`.
+
+Request:
+```json
+{ "agent_id": "6b23df60d879951ddff7f92f",
+  "user": "<h2>Getting started</h2><p>To publish your docs, create a collection, add a few pages and endpoints, then press <b>Publish</b>. DocStar gives you public API docs, an MCP server and CLI commands from that one collection.</p><ul><li>Create a collection</li><li>Add pages</li><li>Publish</li></ul>",
+  "variables": { "userPrompt": "summarise in two short sentences", "pageId": "test" } }
+```
+Response: **200**
+```json
+{ "success": true, "response": { "data": { "content": "<h2>Getting started</h2><p>Create a collection, add pages and endpoints, then click <strong>Publish</strong>. DocStar generates public API documentation, an MCP server, and CLI commands from the collection.</p>", "model": "gpt-5.6-luna", "finish_reason": "completed", "fallback": false }, "usage": { "total_tokens": 405, "cost": 0.000162 } } }
+```
+Verdict: pass. Valid HTML, keeps the heading, two sentences as asked, main model used (`fallback` false).
+
 ### Other calls made (all 200, bodies not copied)
 - list api keys, Techdoc: 200, 33 keys (masked); secret values present (masked), not copied. Used `default_key_prod` (openai, status working), which the old summary agent used
 - get current user: 200 (response included org access tokens: secret values present, not copied)
