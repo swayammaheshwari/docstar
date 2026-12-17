@@ -201,3 +201,9 @@ Each response echoed the collection (`orgId: "85919"`, `isPublic: true`).
 - `GET https://api.docstar.io/p/getSideBarData?slug=<plain>`: before the change, 404 "Collection not found" for all 31. After it: 200 for 31/31, while the old suffixed slug returns 404 for all 31. frame_io, discord, github and stripe returned 404 for about a minute (stale cache), then 200.
 - Hosts `https://<slug>.docstar.io/` for stripe, github, pinecone, webinargeek, ringcentral and whatsapp: 200. `https://docstar.io/api-hub/<slug>`: 200 (github alternated 200/404 for about a minute while the cache cleared).
 - `GET https://api.docstar.io/p/global-hub?limit=1`: 200, `total: 1889`.
+
+## Round 12: full audit (2026-12-17)
+- DocStar `list_collections` for org 85919 (`proxy_auth_token: <redacted>`): 200, 1889 collections.
+- `GET https://api.docstar.io/p/getSideBarData?slug=<slug>` for all 1889: 1885 returned 200 and 4 returned 404 (github, discord, frame_io, stripe: `cf-cache-status: HIT`, `age` ~2360 s; the same URLs with an extra query parameter return 200).
+- `GET https://api.docstar.io/p/getSideBarData?slug=` for memory, gupshup, google_forms and callbell: 200, held by public collections outside Global. For productboard, uploadcare, onesignal, zulip and chartmogul: 404.
+- `GET https://api.docstar.io/p/global-hub/search?limit=20&q=<viaSocket slug>` for 637 sheet rows: 601 first, 2 top 5, 2 top 20, 1 wrong, 25 empty, 6 rows with no viaSocket slug.
