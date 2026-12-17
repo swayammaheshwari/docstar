@@ -189,3 +189,9 @@ Each response echoed the collection (`orgId: "85919"`, `isPublic: true`).
 
 ### Round 9 follow-up: after Swayam renamed nutshell_1 → nutshell (DB)
 `GET /p/getSideBarData?slug=nutshell` → `Qy3uyNFavsqk`, "Nutshell", 25 endpoints; `?slug=nutshell_1` → 404; `/p/global-hub?search=nutshell` → 1 result, slug `nutshell`. `https://nutshell.docstar.io/` returned 404 for the first few minutes after the rename (stale cache), then 200 on 6 of 6 tries; `/accounts/list-accounts` 200. `https://docstar.io/api-hub/nutshell` and `/api-hub/nutshell/accounts/list-accounts` 200. Old host `nutshell-1.docstar.io`: API lookup 404 (the page answers hitman-ui's empty 200 shell).
+
+## Round 10: archived holders of correct slugs (2026-12-17)
+- `GET https://api.docstar.io/orgs/85919/deletedCollections` (header `proxy_auth_token: <redacted>`): 200, 110 archived collections (id, name `archive_<id>_<name>`, slug, deletedAt). 82 of them hold the plain slug of a live suffixed hub collection.
+- After Swayam's DB update, for each of the 82: `GET https://api.docstar.io/p/getSideBarData?slug=<plain>` returned 200 and `?slug=<old suffixed>` no longer returned 200 (82/82).
+- `GET https://api.docstar.io/p/global-hub?limit=1`: 200, `total: 1889`.
+- `https://zoom.docstar.io/`, `hubspot`, `signaturely`, `google-drive`: 200; `https://docstar.io/api-hub/<slug>` for the same four: 200.
