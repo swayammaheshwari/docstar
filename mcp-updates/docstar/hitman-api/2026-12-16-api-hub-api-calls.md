@@ -186,3 +186,6 @@ Each response echoed the collection (`orgId: "85919"`, `isPublic: true`).
 
 ### After
 `GET /p/getSideBarData?slug=` → 404 for the 7 deleted slugs; 200 for altoviz, bigmailer, clicksend_sms, confluence_cloud, heygen, systeme_io, nutshell_1. `GET /p/global-hub` total 1896 → 1889.
+
+### Round 9 follow-up: after Swayam renamed nutshell_1 → nutshell (DB)
+`GET /p/getSideBarData?slug=nutshell` → `Qy3uyNFavsqk`, "Nutshell", 25 endpoints; `?slug=nutshell_1` → 404; `/p/global-hub?search=nutshell` → 1 result, slug `nutshell`. `https://nutshell.docstar.io/` returned 404 for the first few minutes after the rename (stale cache), then 200 on 6 of 6 tries; `/accounts/list-accounts` 200. `https://docstar.io/api-hub/nutshell` and `/api-hub/nutshell/accounts/list-accounts` 200. Old host `nutshell-1.docstar.io`: API lookup 404 (the page answers hitman-ui's empty 200 shell).
