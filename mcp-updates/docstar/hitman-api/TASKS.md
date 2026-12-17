@@ -2,6 +2,11 @@
 
 Provider: DocStar. Owner: Swayam. Newest date first.
 
+## 2026-12-17
+
+- **Root page lookup now uses the collection index** (Done in code, PR open, Claude for Swayam): traced `SELECT "child" FROM "pages" AS "page" WHERE collectionId AND type LIMIT` to `pagesService.getFirstParentPage`, called from `resolvePublishedData` when no `path` is given (`GET /p/getPublishedDataByPath`, `GET /p/getPublishedMarkdownByPath`). It had no `"deletedAt" IS NULL`, so it couldn't use the partial index `pages_collection_id_type_idx` (migration `20261216000000`, already in prod) and scanned `pages`. Fix: `deletedAt: null` in the where, and `invisblePage?.child` so a collection with no root page returns null instead of a 500. Branch `fix/first-parent-page-index` (from prod), PR [hitman-api#1139](https://github.com/Walkover-Web-Solution/hitman-api/pull/1139) (base prod). `npm run build` passes; generated SQL checked offline.
+  - Open: `EXPLAIN ANALYZE` on prod to confirm an index scan. The same function is in `hitman-api-gtwy` and `hitman-api-collection-webhook` (not changed). The unaliased variant `SELECT "child" FROM "pages" WHERE ...` isn't produced by any code in these repos; it probably comes from a monitoring tool's normalised view.
+
 ## 2026-12-16
 
 - **Chatbot answer via gtwy instead of OpenAI** (Done, live on prod, Claude for Swayam): hitman-api `feat/chatbot-via-gtwy` (`c6feb575`, from prod), PR [hitman-api#1136](https://github.com/Walkover-Web-Solution/hitman-api/pull/1136) (base prod). `embeddingService.GetDataFromEmbedding` (find-matches with `getResponseFromAi`) no longer calls `getOpenAIResponse`; it sends the same `{ vectorArray, userQuery }` to the gtwy agent `CHATBOT_ANSWER` = `6b22a393e4ae619dc9db4583`, hardcoded in `utils/Enums/bridgeId.js` (`e6caa982`; briefly `GET_AI_SUMMARY` in `92b3f833`) via `getDataFromAIMiddleware`, and `parseChatbotAnswer` returns `responseFromAI` (or plain text). Unit test `test/unit/chatbotAnswer.test.ts` (6 pass), `npm run build` passes. Calls: [2026-12-16-chatbot-gtwy-api-calls](https://swayammaheshwari.github.io/docstar/mcp-updates/docstar/hitman-api/2026-12-16-chatbot-gtwy-api-calls).
