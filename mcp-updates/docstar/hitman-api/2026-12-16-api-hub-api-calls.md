@@ -120,3 +120,17 @@ Browser: sidebar click on `/api-hub/msg91/sms/send-sms` → `/api-hub/msg91/sms/
 
 ### 18. After the fix (local hitman-ui build with `NEXT_PUBLIC_API_URL=https://api.docstar.io`, behind a stand-in proxy: `Host: 100hires.docstar.io`, `techdoc-x-url-host: docstar.io`, `techdoc-x-url-path: api-hub/100hires`)
 `GET http://localhost:3300/api-hub/100hires` → `200` (87 KB). Click *List applications* → `/api-hub/100hires/applications/list-applications`, h1 "List applications", canonical `https://docstar.io/api-hub/100hires/applications/list-applications` (no double slash). Verdict: pass.
+
+## Round 7: verified collections in /p/global-hub (hitman-api#1138), local DB
+
+Migration `20261217000000-add-verified-to-collections` on local Postgres: `verified | boolean | NOT NULL | default false`. Local API on port 2001.
+
+| Request | Setup | Response | Verdict |
+|---|---|---|---|
+| `GET /p/global-hub` | no global-org rows, none verified | `{"collections":[],"page":1,"limit":50,"total":0,"hasMore":false}` | pass |
+| `GET /p/global-hub` | one org-12177 collection set `verified=true` | `{"collections":[{"name":"Import Feature Check","description":"…","slug":"import_feature_check","icon":null,"verified":true}],"total":1,"hasMore":false}` | pass |
+| `GET /p/global-hub?search=zzzz` | same | empty list | pass |
+| `GET /p/global-hub` | same, plus `meta.publicAccess.passwordProtected=true` | empty list | pass |
+| `GET /p/global-hub` | reset (`verified=false`, meta restored) | empty list | pass |
+
+Schema check: `updateCollectionSchema.validate({verified:true})` and `createCollectionSchema.validate({name:"xyz",verified:true})` → `"verified" is not allowed`.

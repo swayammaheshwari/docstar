@@ -1,6 +1,6 @@
 {
   "channelId": "C0CQ99TDQKW",
-  "lastTs": "1797411058.067509",
+  "lastTs": "1797427742.776439",
   "canvasId": "F0CQQEND2AH",
   "canvasHash": "310f23005b900e6c1305d3ca55c653cce8f49f356c68f4ecb1fa371fa1a6dbb7",
   "extraCanvases": [
@@ -13,7 +13,7 @@
       "canvasId": "F0CSLCQAA9L",
       "title": "Production issues",
       "canvasHash": "74ad327616c22ac0114e653e984ea5721587598a994966c2f693d111f9b0ed7c",
-      "lastCheckedNote": "checked 2026-12-16 18:45: new RCS rows (security issue, details kept in Slack; no edit-webhook-events endpoint); Campaign failed-logs row marked fixed. canvasHash is from the 16:xx check."
+      "lastCheckedNote": "checked 2026-12-16 19:xx: new RCS row (webhook create fails on first call, works on retry) added to rcs/2026-12-16.md. canvasHash is from the 16:xx check."
     }
   ]
 }
