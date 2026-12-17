@@ -134,3 +134,22 @@ Migration `20261217000000-add-verified-to-collections` on local Postgres: `verif
 | `GET /p/global-hub` | reset (`verified=false`, meta restored) | empty list | pass |
 
 Schema check: `updateCollectionSchema.validate({verified:true})` and `createCollectionSchema.validate({name:"xyz",verified:true})` → `"verified" is not allowed`.
+
+## Round 8: /p/global-hub/search (hitman-api#1140) and the hub search UI (docStarWebsite#96)
+
+### Endpoint SQL over live data
+The query from `searchGlobalHub`, run in local Postgres against a temp table holding the 1,896 live hub collections, for each of the 637 viaSocket slugs in the mismatch sheet: right collection first 595, top 5 602, nothing 26. Examples: `bitrix24` → `bitrix24_crm` (slug_prefix), `claude-connect` → `claude_connector` (slug_prefix), `zoho-calender` → nothing.
+
+### Local API (port 2001, local DB)
+| Request | Response | Verdict |
+|---|---|---|
+| `GET /p/global-hub/search?q=import` (nothing in hub) | `200 {"query":"import","collections":[]}` | pass |
+| `GET /p/global-hub/search?q=!!` / `?q=` | `400 {"message":"q must contain a letter or digit"}` | pass |
+| `?q=import-feature-check` (collection set verified) | `matchedBy: "slug"`, `verified: true` | pass |
+| `?q=IMPORT_feature` | `matchedBy: "slug_prefix"` | pass |
+| `?q=importfeaturecheckxyz` | `matchedBy: "query_prefix"` | pass |
+| `?q=feature&limit=500` | `matchedBy: "contains"`, limit capped | pass |
+| after reset (`verified=false`) | `[]`; `Cache-Control: public, max-age=300` | pass |
+
+### Website (local, stand-in API with production list + same ranking)
+`/api/hub/search?q=bitrix24` → Bitrix24 CRM; `claude-connect` → `claude_connector`; `zzqqx` → no-match message; clearing → 1896 APIs, 50 cards; scroll → 100 cards; no console errors.
