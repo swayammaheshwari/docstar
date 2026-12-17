@@ -157,6 +157,23 @@ Response: **200**
 ```
 Verdict: pass. Valid HTML, keeps the heading, two sentences as asked, main model used (`fallback` false).
 
+### 11. After #1143 was merged: re-check and run again (still a draft; run works)
+`get_agent` (`6b23df60d879951ddff7f92f`) and `run_agent`, Techdoc org. hitman-api#1143 merged into `prod` at 13:16 UTC (merge commit `d99339c5`); `origin/prod` now has `GET_AI_SUMMARY = "6b23df60d879951ddff7f92f"`.
+
+`get_agent` response: **200**, `published_version_id` still `null`, `apikey` still `""`, `updatedAt` still `2026-12-17T13:10:56.535Z`.
+
+`run_agent` request:
+```json
+{ "agent_id": "6b23df60d879951ddff7f92f",
+  "user": "<p>Our API returns a 429 status code when a client sends too many requests in a short time. The response includes a Retry-After header that tells the client how many seconds to wait before trying again.</p>",
+  "variables": { "userPrompt": "rewrite in a friendly tone", "pageId": "test" } }
+```
+Response: **200**
+```json
+{ "success": true, "response": { "data": { "content": "<p>Our API returns a <code>429</code> status code when a client sends too many requests in a short period. The response includes a <code>Retry-After</code> header that tells the client how many seconds to wait before trying again.</p>", "model": "gpt-5.6-luna", "finish_reason": "completed", "fallback": false }, "usage": { "total_tokens": 368, "cost": 0.0001546 } } }
+```
+Verdict: pass for the contract (200, valid HTML in `response.data.content`). Weak on the instruction: "rewrite in a friendly tone" came back almost unchanged (only "time" became "period" and the code terms got `<code>` tags). The prompt tells the agent not to add anything beyond the source, so it is conservative; it would need a stronger "apply the requested tone" line, which could not be edited from here (403 on version update).
+
 ### Other calls made (all 200, bodies not copied)
 - list api keys, Techdoc: 200, 33 keys (masked); secret values present (masked), not copied. Used `default_key_prod` (openai, status working), which the old summary agent used
 - get current user: 200 (response included org access tokens: secret values present, not copied)
@@ -169,7 +186,7 @@ Verdict: pass. Valid HTML, keeps the heading, two sentences as asked, main model
 `getAiSummary` in `controllers/aiControllers.ts` (route `POST /ai/generate-summary`, called by hitman-ui in `src/services/generalApiService.js`) passes `GET_AI_SUMMARY` to gtwy as `agent_id`. Entries 3 and 4 show gtwy rejects that id, so the call fails with the gtwy error and `getDataFromAIMiddleware` throws "AI Middleware Error: ..." (read from the code, not run against the endpoint: I had no prod JWT).
 
 ## The fix
-`utils/Enums/bridgeId.js` on branch `fix/ai-summary-agent` (from `origin/prod`): `GET_AI_SUMMARY` = `6b23df60d879951ddff7f92f`. PR [hitman-api#1143](https://github.com/Walkover-Web-Solution/hitman-api/pull/1143) (base prod, open). `npm run build` passes. The same file in `hitman-api-gtwy` and `hitman-api-collection-webhook` is not changed.
+`utils/Enums/bridgeId.js` on branch `fix/ai-summary-agent` (from `origin/prod`): `GET_AI_SUMMARY` = `6b23df60d879951ddff7f92f`. PR [hitman-api#1143](https://github.com/Walkover-Web-Solution/hitman-api/pull/1143) (base prod), **merged** 2026-12-17 13:16 UTC. `npm run build` passes. The same file in `hitman-api-gtwy` and `hitman-api-collection-webhook` is not changed.
 
 ## Not run
 - `POST https://api.docstar.io/ai/generate-summary`: needs a prod user JWT and would call the real gtwy agent path.
