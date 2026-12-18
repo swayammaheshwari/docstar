@@ -5,11 +5,12 @@ const ai = context?.res?.ask_ai || {};
 const text = typeof ai?.content === 'string' ? ai.content : JSON.stringify(ai?.content || '');
 let r = null;
 try { r = JSON.parse(text.replace(/^\s*```(json)?/i, '').replace(/```\s*$/, '').trim()); } catch (err) { r = null; }
-const descriptions = Array.isArray(r?.endpoint_descriptions) ? r.endpoint_descriptions : [];
+const metaById = Object.fromEntries((e?.eps_meta || []).map((x) => [x?.id, x]));
+const descriptions = (Array.isArray(r?.endpoint_descriptions) ? r.endpoint_descriptions : []).filter((x) => metaById[x?.id] && x?.description).map((x) => ({ id: x.id, name: metaById[x.id]?.name || '', old: metaById[x.id]?.old || '', description: String(x.description).trim() }));
 const row = {
   name: e?.name || '', collection_id: e?.collection_id || '', slug: e?.slug || '',
   our_endpoint_count: e?.count || 0, old_description: e?.description || '',
-  docs_url: src?.docs_url || null, spec_url: d?.spec_url || null, spec_kind: d?.spec_url ? (/github/.test(d.spec_url) ? 'github' : 'openapi') : (src?.docs_url ? 'docs' : 'none'),
+  docs_url: src?.docs_url || null, spec_url: d?.spec_url || null, spec_urls: (d?.spec_urls || []).join('\n'), spec_kind: d?.spec_url ? (/github/.test(d.spec_url) ? 'github' : 'openapi') : (src?.docs_url ? 'docs' : 'none'),
   changelog_url: src?.changelog_url || null, github_url: src?.github_url || null,
   provider_endpoint_count: d?.provider_ops ?? null,
   new_description: r?.collection_description || '', endpoint_descriptions: descriptions,
@@ -17,7 +18,7 @@ const row = {
   evidence: (src?.evidence || []).map((x) => `${x?.url} (${x?.supports})`).join('\n'),
   confidence: src?.confidence || 'low',
   notes: [r ? (r?.notes || '') : `Could not parse the AI answer. Raw: ${text.slice(0, 2000)}`, `Docs read from: ${d?.used || 'nothing'}`, d?.provider_ops ? `Spec: ${d.provider_ops} operations, ${d.matched_ops} match our endpoints, ${d.deprecated_ops} marked deprecated` : '', src?.retried ? 'Sources: second search was needed' : '', src?.dropped?.length ? `Dead links dropped: ${src.dropped.join(', ')}` : '', src?.blocked?.length ? `Bot-blocked links kept: ${src.blocked.join(', ')}` : ''].filter(Boolean).join('\n'),
-  status: r ? 'enriched' : 'error', needs_review: true, last_checked: new Date().toISOString()
+  status: r ? 'enriched' : 'error', needs_review: true, approved: false, last_checked: new Date().toISOString()
 };
 const found = await getRows({ inputData: { table: 'tbl1222pe', filter_mode: 'key_value', key_value_columns: ['slug'], key_value_input_groups: { slug: row.slug }, queryopt: { limit: '20' } } });
 const existing = (Array.isArray(found) ? found : (found?.rows || [])).filter((x) => x?.slug === row.slug && x?.rowid).sort((a, b) => String(b?.last_checked || '').localeCompare(String(a?.last_checked || '')))[0];

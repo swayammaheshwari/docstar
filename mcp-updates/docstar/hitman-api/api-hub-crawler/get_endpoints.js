@@ -1,0 +1,13 @@
+const body = context?.req?.body || {};
+if (!body?.collection_id) throw new Error('collection_id is missing in the posted item');
+const res = await listEndpoints({ inputData: { collection_id: body?.collection_id } });
+const eps = Object.values(res?.data || {});
+const clean = (s) => String(s || '').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').split('?')[0];
+const lines = eps.slice(0, 150).map((e) => `${e?.id} | ${e?.requestType} | ${clean(e?.URL)} | ${e?.name}`);
+console.log(`### ${body?.slug}: ${eps.length} endpoints`);
+const host = (clean(eps[0]?.URL).match(/^https?:\/\/([^/:]+)/) || [])[1] || '';
+const hub = await axios.get('https://api.docstar.io/p/global-hub/search', { params: { q: body?.slug, limit: 20 }, timeout: 8000 }).then((r) => r?.data).catch(() => null);
+const listed = (hub?.collections || []).find((c) => c?.slug === body?.slug);
+const description = String(listed?.description ?? body?.description ?? '').trim().replace(/^"([\s\S]*)"$/, '$1').trim();
+const eps_meta = eps.slice(0, 150).map((x) => ({ id: x?.id, name: x?.name, old: String(x?.description || '') }));
+return { host, collection_id: body?.collection_id, slug: body?.slug, name: body?.name || listed?.name, description, count: eps.length, lines: lines.join('\n'), eps_meta };

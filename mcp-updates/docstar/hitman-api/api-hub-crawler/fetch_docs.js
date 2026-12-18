@@ -54,6 +54,7 @@ const matches = (op) => { const n = norm(op?.p); return n && ourOps.filter((x) =
 let used = '';
 let ops = [];
 let specUrl = '';
+const specUrls = [];
 const githubish = [src?.spec_url, src?.github_url].filter((u) => /github\.com\//i.test(u || ''));
 let candidates = src?.spec_url && !/github\.com\//i.test(src.spec_url) ? [src.spec_url] : [];
 for (const g of githubish.slice(0, 1)) candidates = candidates.concat(await githubSpecFiles(g));
@@ -64,13 +65,14 @@ for (const cand of [...new Set(candidates)].slice(0, 4)) {
   const raw = await get(cand, 20000);
   if (!raw) continue;
   const found = parseSpec(raw);
-  if (found.length) { ops = ops.concat(found); used = 'spec'; specUrl = specUrl || cand; continue; }
+  if (found.length) { ops = ops.concat(found); used = 'spec'; specUrl = specUrl || cand; specUrls.push(cand); continue; }
   if (ops.length) continue;
   if (isHtml(raw)) {
     const links = [...new Set((raw.match(/href=["']([^"']+\.(json|ya?ml))["']/gi) || []).map((h) => h.replace(/^href=["']|["']$/g, '')))].slice(0, 3).map((h) => resolve(cand, h));
     const specs = await Promise.all(links.map(async (l) => parseSpec(await get(l, 15000))));
     ops = specs.flat();
-    if (ops.length) { used = 'spec'; specUrl = links[0]; }
+    links.forEach((l, i) => { if (specs[i]?.length) specUrls.push(l); });
+    if (ops.length) { used = 'spec'; specUrl = specUrls[0]; }
   }
 }
 ops = [...new Map(ops.map((o) => [`${o.m} ${norm(o.p)}`, o])).values()];
@@ -99,4 +101,4 @@ if (text.length < 1500 && src?.docs_url) {
   }
 }
 console.log(`### ${e?.slug}: fetched ${used || 'nothing'}, ${ops.length} spec operations (${matched.length} match ours), ${text.length} chars`);
-return { used, spec_url: ops.length ? specUrl : null, provider_ops: ops.length || null, matched_ops: ops.length ? matched.length : null, deprecated_ops: ops.filter((o) => o.dep).length, pages: pages.length, text: text.slice(0, 60000) };
+return { used, spec_url: ops.length ? specUrl : null, spec_urls: specUrls, provider_ops: ops.length || null, matched_ops: ops.length ? matched.length : null, deprecated_ops: ops.filter((o) => o.dep).length, pages: pages.length, text: text.slice(0, 60000) };
