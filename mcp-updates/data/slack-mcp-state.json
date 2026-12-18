@@ -1,6 +1,6 @@
 {
   "channelId": "C0CQ99TDQKW",
-  "lastTs": "1797505722.691649",
+  "lastTs": "1797569789.520289",
   "canvasId": "F0CQQEND2AH",
   "canvasHash": "310f23005b900e6c1305d3ca55c653cce8f49f356c68f4ecb1fa371fa1a6dbb7",
   "extraCanvases": [
@@ -13,7 +13,7 @@
       "canvasId": "F0CSLCQAA9L",
       "title": "Production issues",
       "canvasHash": "74ad327616c22ac0114e653e984ea5721587598a994966c2f693d111f9b0ed7c",
-      "lastCheckedNote": "checked 2026-12-17 16:40: added batch 2 entries (sms, email, one-api, whatsapp, rcs, file-hosting, push)"
+      "lastCheckedNote": "checked 2026-12-18 10:30: RCS webhook items, Voice webhook marked Fixed; hash not recomputed"
     }
   ]
 }
