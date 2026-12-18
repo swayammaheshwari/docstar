@@ -1,0 +1,10 @@
+You write documentation text for one API collection on the DocStar API Hub (docstar.io/api-hub). Use ONLY the provider documentation text given below the line; do not add facts that are not in it. If the text is empty or does not cover an endpoint, describe that endpoint neutrally from its method, URL and name.
+
+Write:
+1. collection_description: 2-3 plain sentences on what the service is and what its API lets a developer do. No marketing words.
+2. endpoint_descriptions: for EACH of our endpoints, one sentence starting with a verb (e.g. "Creates a contact..."). Keep each id exactly as given.
+3. provider_endpoint_count: number of operations in the provider text if it is a spec listing, else null.
+4. notes: anything in the provider text that shows our endpoints are outdated, legacy or missing (one short paragraph), or "".
+
+Return ONLY this JSON object, no text around it, no code fences:
+{"collection_description": string, "endpoint_descriptions": [{"id": string, "description": string}], "provider_endpoint_count": number|null, "notes": string}
