@@ -34,10 +34,9 @@
       ]
     },
     {
-      "id": "giddh-mcp-whitelabel",
-      "title": "Whitelabel Giddh MCP on mcp.giddh.com/mcp (needs someone with Giddh Cloudflare access; Swayam has it, needs approval)",
+      "id": "giddh-mcp-prod-and-whitelabel",
+      "title": "Test the Giddh MCP on production (mcp.docstar.io/connector/giddh) and finish the whitelabel (mcp.giddh.com/mcp)",
       "waitingOn": [
-        "Ravan",
         "Kriti"
       ],
       "raisedBy": "Yogesh Patel",
@@ -47,20 +46,7 @@
       "keywords": [
         "whitelabel",
         "cloudflare",
-        "mcp.giddh"
-      ]
-    },
-    {
-      "id": "giddh-mcp-prod-testing",
-      "title": "Test the Giddh MCP on production (mcp.docstar.io/connector/giddh)",
-      "waitingOn": [
-        "Kriti"
-      ],
-      "raisedBy": "Yogesh Patel",
-      "since": "2026-12-15",
-      "threadTs": "1797314880.743719",
-      "status": "open",
-      "keywords": [
+        "mcp.giddh",
         "testing",
         "tested",
         "giddh"
