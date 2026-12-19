@@ -55,3 +55,11 @@ Secrets are redacted. The enrich webhook key lives only in the live flow step `g
 - viaSocket `run-action` updateRows (`rowf0yq39`) on `tbl52ug13`: 3 Box rows: revoke payload URL fixed to `https://api.box.com/oauth2/revoke`; `/authorize` and `/oauth2/token#refresh` set `skip: true, status: skipped` (already in the Connection module). "Updated 3 of 3 records."
 - DB Dash `PATCH tbl1222pe` `slug = 'box' AND status = 'enriched'` → `approved: true`: 200. Publish result: "Endpoint descriptions: 20 updated, 0 failed / New endpoints from the spec: 148 created, 0 failed / Pages published: 205 / Done 08:03 UTC".
 - Live: `getSideBarData?slug=box&cb=` shows 168 endpoints in 46 modules; `box.docstar.io/tasks/remove-task` 200 with `api.box.com/2.0/tasks/:task_id`; `box.docstar.io/shared-links-files-/get-shared-link-for-file` 200 (DocStar made the module slug from "Shared links (Files)" with a trailing dash).
+
+### Run on 8 more collections (2026-12-19, 08:40-08:52 UTC)
+- `POST https://flow.sokt.io/func/scrilDJieYja` with 8 collections (stripe, github, clio, trello, clickup, pipedrive, todoist, calendly), key `<redacted>`: "Flow Queued". All 8 rows `enriched` by 08:43.
+- DB Dash `GET tbl52ug13` (filter by slug, paged): queued rows present for all 8.
+- DB Dash `PATCH tbl1222pe` `slug IN (8 slugs) AND status = 'enriched'` → `approved: true`: 200, 8 rows.
+- DB Dash `GET tbl1222pe` `publish_result` (08:51 UTC), new endpoints created / failed: stripe 150/0, github 150/0, clio 150/0, trello 150/0, pipedrive 150/0, clickup 108/0, todoist 111/0, calendly 71/0. Existing descriptions: 324 updated, 0 failed.
+- `getSideBarData` endpoints now: stripe 179, github 195, clio 203, trello 193, clickup 141, pipedrive 225, todoist 139, calendly 90.
+- Live: `github.docstar.io/gists/get-a-gist` 200 (`api.github.com/gists/:gist_id`); `clio.docstar.io/contacts/return-the-data-for-a-single-contact` 200 (`app.clio.com/api/v4/contacts/:id.json`).
