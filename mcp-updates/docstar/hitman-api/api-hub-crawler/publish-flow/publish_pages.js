@@ -1,5 +1,6 @@
 const c = context?.res?.check_row || {};
-const ids = (context?.res?.update_endpoints?.results || []).filter((r) => r?.ok).map((r) => r.id);
+const ne = context?.res?.create_new_endpoints || {};
+const ids = [...new Set([...(context?.res?.update_endpoints?.results || []).filter((r) => r?.ok).map((r) => r.id), ...(ne?.module_ids || []), ...(ne?.created_ids || [])])];
 if (!c?.go || !ids.length) return { skipped: true };
 try {
   const res = await listPages({ inputData: { collection_id: c.collection_id } });
