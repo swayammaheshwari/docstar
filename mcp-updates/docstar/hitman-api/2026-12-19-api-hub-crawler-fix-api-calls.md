@@ -1,0 +1,30 @@
+# API Hub crawler: review fixes and re-run (2026-12-19), API calls
+
+Secrets are redacted. The enrich webhook key lives only in the live flow step `get_endpoints` (the repo copy shows `<ENRICH_WEBHOOK_KEY>`).
+
+## Reads
+- viaSocket `list_flows` / `get_flow` for `scrilDJieYja` (Enrich, v8.1), `scri5qSY4hFz` (Save enrichment), `scrioECNRI5z` (Publish approved): 200.
+- DB Dash `GET /dbs/getAll`, `GET /dbs/dbs/6b226f6c26a363d42882a7a3`, `GET /dbs/<db>/tbl1222pe/field`: 200. Table webhook `publishTrigger` (updateRow, whole table) → `scrioECNRI5z`.
+- DB Dash `GET /<db>/tbl1222pe?fields=…&limit=200`: 24 rows, all 2026-12-18, none approved or published, Calendly ×3, `old_description` and `spec_urls` empty everywhere (rows predate v8.1).
+- DB Dash `GET /<db>/tblzdd8yj`: 5 blank starter rows. `GET /<db>/tblr27aak` (first 200): 115 FAILED, 85 PROCESSED, 45 distinct slugs.
+- Local: `https://data.jsdelivr.com/v1/packages/gh/<owner>/<repo>@<branch>?structure=flat` lists stripe/openapi and twilio/sendgrid-oai; github/rest-api-description answers 403 "Package size exceeded the configured limit of 50 MB".
+- Local test of `fetch_docs.js` with api.github.com forced to 403: stripe → 717 ops via jsDelivr; github → warning "GitHub file list unavailable…".
+
+## Writes
+- viaSocket `save_flow_steps` `scrilDJieYja`: v9.1, then v10.1 (guards). 201.
+- viaSocket `save_flow_steps` `scrioECNRI5z`: v3.1. 201.
+- viaSocket `PUT /projects/proj4255/scripts/scri5qSY4hFz/status?status=2`: 200, Save enrichment paused.
+- DB Dash `PATCH /<db>/tbl1222pe` where `autonumber IN (7, 8) AND slug = 'calendly'` → `slug: calendly_duplicate, status: error, approved: false, notes: "Duplicate of row #13 … Delete this row."`: 200.
+- DB Dash `PATCH` the empty row (#30) made by the keyless test → `slug: junk_test_row, status: error`: 200.
+- DB Dash `PATCH` `autonumber = 15` (box) → `status: error`, note "waiting for AI batch, do not approve": 200.
+- DB Dash has no delete-rows endpoint (docs list insert/update/upsert/restore only) and the viaSocket Table app has no delete action, so rows #7, #8, #30 are left for a manual delete.
+
+## Test runs
+- `POST https://flow.sokt.io/func/scrilDJieYja` with `{"collections":[{box}]}` and no key: get_endpoints threw "Unauthorized", but viaSocket kept running the later steps (gtwy spent ~$0.0015) and save_finding added empty row #30. Also: in a once-per-item run the child request has `query: {}` (the URL query is not passed on). Fixed in v10.1: every step returns early when `get_endpoints` has no `collection_id`; the key is read from each item's body first.
+- `POST …/scrilDJieYja` with 7 items (box, freshdesk, quickbooks, github, stripe, sendgrid, pipedrive), key in each item: queued.
+  - github: spec `api.github.com.json`, 1307 ops, 21 match ours, enriched.
+  - stripe: spec `latest/openapi.spec3.json`, 737 ops, 29 match, enriched.
+  - pipedrive: v1 YAML, 212 ops, 37 match, enriched.
+  - freshdesk: docs page, enriched. quickbooks: llms.txt, enriched (notes say the docs read are QuickBooks Desktop, not Online: check before approving). sendgrid: llms.txt + 3 pages, enriched (stale `spec_url` kept: a null in an update does not clear the cell).
+  - box: Box OpenAPI from GitHub, 294 ops, 16 match; run PAUSED on AI batch `batch_6b26225c81908190b6a23f5002f7d9ed` at 06:31 UTC.
+- Publish approved logs 06:20–06:25 UTC: 10 runs from the row updates above, all "skip (not approved)"; nothing written to DocStar.

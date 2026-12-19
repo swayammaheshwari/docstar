@@ -1,3 +1,5 @@
+const KEY = '<ENRICH_WEBHOOK_KEY>';
+if (String(context?.req?.body?.key || context?.req?.query?.key || context?.req?.headers?.['x-apihub-key'] || '') !== KEY) throw new Error('Unauthorized: send key (in each item, or ?key=) with the API Hub enrich key');
 const body = context?.req?.body || {};
 if (!body?.collection_id) throw new Error('collection_id is missing in the posted item');
 const res = await listEndpoints({ inputData: { collection_id: body?.collection_id } });

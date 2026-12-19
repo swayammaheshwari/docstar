@@ -1,5 +1,6 @@
 const src = context?.res?.retry_sources || context?.res?.find_sources || {};
 const e = context?.res?.get_endpoints || {};
+if (!e?.collection_id) return { used: '', skipped: true, text: '' };
 const UA = { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', Accept: 'application/json,text/plain,text/markdown,text/html,*/*' };
 const get = async (url, timeout = 10000) => { try { const res = await axios.get(url, { timeout, headers: UA, maxContentLength: 60000000, validateStatus: () => true, responseType: 'text', transformResponse: (x) => x }); return res.status < 400 ? String(res.data || '') : ''; } catch (err) { return ''; } };
 const getJson = async (url) => { try { const res = await axios.get(url, { timeout: 10000, headers: { ...UA, Accept: 'application/vnd.github+json' }, validateStatus: () => true }); return res.status < 400 ? res.data : null; } catch (err) { return null; } };
@@ -34,15 +35,24 @@ const opsOfYaml = (raw) => {
 const parseSpec = (raw) => { const j = tryJson(raw); if (j?.paths) return opsOfJson(j); if (/^\s*(openapi|swagger)\s*:/m.test(String(raw).slice(0, 5000))) return opsOfYaml(raw); return []; };
 const stopWords = new Set(['https', 'http', 'www', 'api', 'apis', 'v1', 'v2', 'v3', 'list', 'get', 'create', 'update', 'delete', 'com', 'json', 'the', 'and', 'for', 'with', 'oauth', 'token']);
 const apiTokens = [...new Set(String(e?.lines || '').toLowerCase().split('\n').flatMap((l) => `${(l.split(' | ')[2] || '').replace(/^https?:\/\/[^/]+/, '')} ${l.split(' | ')[3] || ''}`.split(/[^a-z]+/)).filter((w) => w.length > 3 && !stopWords.has(w)))];
+const warnings = [];
 const githubSpecFiles = async (url) => {
   const m = String(url).match(/^https?:\/\/github\.com\/([^/]+)\/([^/#?]+)(?:\/(?:blob|tree)\/([^/]+)\/?(.*))?/i);
   if (!m) return [];
   const [, o, rp, branchIn, sub] = m;
   const repo = rp.replace(/\.git$/, '');
   if (branchIn && /\.(json|ya?ml)$/i.test(sub)) return [`https://raw.githubusercontent.com/${o}/${repo}/${branchIn}/${sub}`];
-  const branch = branchIn || (await getJson(`https://api.github.com/repos/${o}/${repo}`))?.default_branch || 'main';
-  const tree = await getJson(`https://api.github.com/repos/${o}/${repo}/git/trees/${branch}?recursive=1`);
-  const files = (tree?.tree || []).filter((f) => f?.type === 'blob' && /\.(json|ya?ml)$/i.test(f?.path) && (!sub || f.path.startsWith(sub)) && /openapi|swagger|spec|api/i.test(f.path) && !/package|tsconfig|\.github\/|node_modules|(^|\/)(tests?|examples?|fixtures?)|schema\.json$/i.test(f.path));
+  let branch = branchIn || (await getJson(`https://api.github.com/repos/${o}/${repo}`))?.default_branch || '';
+  let paths = null;
+  if (branch) { const tree = await getJson(`https://api.github.com/repos/${o}/${repo}/git/trees/${branch}?recursive=1`); if (Array.isArray(tree?.tree)) paths = tree.tree.filter((f) => f?.type === 'blob').map((f) => f.path); }
+  if (!paths) {
+    for (const b of branch ? [branch] : ['main', 'master']) {
+      const j = await getJson(`https://data.jsdelivr.com/v1/packages/gh/${o}/${repo}@${b}?structure=flat`);
+      if (Array.isArray(j?.files)) { paths = j.files.map((f) => String(f?.name || '').replace(/^\//, '')); branch = b; break; }
+    }
+  }
+  if (!paths) { warnings.push(`GitHub file list unavailable for ${o}/${repo} (GitHub rate limit, and jsDelivr could not list it)`); return []; }
+  const files = paths.filter((f) => /\.(json|ya?ml)$/i.test(f) && (!sub || f.startsWith(sub)) && /openapi|swagger|spec|api/i.test(f) && !/package|tsconfig|\.github\/|node_modules|(^|\/)(tests?|examples?|fixtures?)|schema\.json$/i.test(f)).map((path) => ({ path }));
   const tok = (p) => { const segs = p.toLowerCase().split(/[^a-z]+/); return apiTokens.filter((w) => segs.includes(w)).length; };
   const rank = (p) => (/ghes|ghec|next|preview|beta|canary|deprecated|dereferenced|sdk/i.test(p) ? 100 : 0) + (/\.json$/i.test(p) ? 0 : 10) - tok(p) * 20 + p.length / 100;
   return files.map((f) => f.path).sort((a, b) => rank(a) - rank(b)).slice(0, 4).map((p) => `https://raw.githubusercontent.com/${o}/${repo}/${branch}/${p}`);
@@ -100,5 +110,5 @@ if (text.length < 1500 && src?.docs_url) {
     text = `${text}\n${page}`.trim();
   }
 }
-console.log(`### ${e?.slug}: fetched ${used || 'nothing'}, ${ops.length} spec operations (${matched.length} match ours), ${text.length} chars`);
-return { used, spec_url: ops.length ? specUrl : null, spec_urls: specUrls, provider_ops: ops.length || null, matched_ops: ops.length ? matched.length : null, deprecated_ops: ops.filter((o) => o.dep).length, pages: pages.length, text: text.slice(0, 60000) };
+console.log(`### ${e?.slug}: fetched ${used || 'nothing'}, ${ops.length} spec operations (${matched.length} match ours), ${text.length} chars${warnings.length ? `; ${warnings.join('; ')}` : ''}`);
+return { used, spec_url: ops.length ? specUrl : null, spec_urls: specUrls, provider_ops: ops.length || null, matched_ops: ops.length ? matched.length : null, deprecated_ops: ops.filter((o) => o.dep).length, pages: pages.length, warning: warnings.join('; ') || undefined, text: text.slice(0, 60000) };
