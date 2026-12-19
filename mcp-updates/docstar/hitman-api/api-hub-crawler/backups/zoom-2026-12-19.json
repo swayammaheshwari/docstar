@@ -1,0 +1,130 @@
+{
+ "slug": "zoom",
+ "collection_id": "OxlF7mY9RFS6",
+ "name": "Zoom",
+ "old_description": "Zoom API calls extracted from published viaSocket plugin rowhh6qyg7v9. 19 published items (11 actions, 8 triggers). Reusable-component helpers resolved (listZoomUsers, listZoomMeetingsForRegistrant, addZoomMeetingRegistrant, createZoomMeeting, createZoomCustomer, list_users, list_meetings, get_webinars, list_zoom_user_webinars, listMyZoomMeetings, get_clips, listZoomUserOptions); errorComponent (rowmqqkwq4nl) is the generic built-in error formatter with no HTTP call.",
+ "endpoint_descriptions": [
+  {
+   "id": "4oAsmyQ4kE_8",
+   "old": "OAuth authorization endpoint (authrequrl) used by all auth versions V1-V9. Query\nparams from config: response_type=code; V9 also scope=meeting:read:admin; V3\nalso state=random_state_string. Redirect URI:\nhttps://auth.viasocket.com/redirect/auth2.0 (V1 uses .../auth2.0/ plus a\nclient-specific suffix).",
+   "name": "Authorization URL",
+   "description": "Starts the OAuth authorization flow."
+  },
+  {
+   "id": "r38KS3LjeW4b",
+   "old": "Access token exchange (grant_type=authorization_code with code and redirect_uri)\nand refresh (grant_type=refresh_token with refresh_token). Both send\nAuthorization Basic base64(clientId:clientSecret) and Content-Type\napplication/x-www-form-urlencoded. V7/V9 refresh returns access_token,\nrefresh_token and expires_in reduced by 120 seconds. Used by every auth version.",
+   "name": "Token and refresh token",
+   "description": "Exchanges authorization data for an access token or refreshes an existing token."
+  },
+  {
+   "id": "eDy_KXdakNAJ",
+   "old": "Revoke endpoint configured in auth versions V3, V6, V7, V8, V9 (POST with token\nquery param and Basic auth with client id/secret). V1, V2, V4, V5 contain only a\ntemplate placeholder revoke URL; unresolved.",
+   "name": "Revoke token",
+   "description": "Revokes an OAuth token."
+  },
+  {
+   "id": "oB79AmswyWcj",
+   "old": "Register Attendee for Webinar (rowexiaw198x, V7, sub_category webinar).\nwebinar_id, email and first_name required in code; empty values removed. All\npublished items use auth version V7 (rowid row850fd8pon;\nauthidlookup/preferedauthversion). Latest auth version is V9 (rowrh3urjntj).",
+   "name": "Register Attendee for Webinar",
+   "description": "Registers an attendee for a webinar."
+  },
+  {
+   "id": "UpfVOMZGRnjS",
+   "old": "List Webinars (rowhxbm9xjp9, V1). type default scheduled; page_size up to 300;\nin all mode pages through page_number up to 50 pages. All published items use\nauth version V7 (rowid row850fd8pon; authidlookup/preferedauthversion). Latest\nauth version is V9 (rowrh3urjntj). Helper resolved: get_webinars (reusable\ncomponent row2wettrltk; no params) is a dropdown source: GET with Accept:\napplication/json, type=scheduled, page_size=300, page_number=1..n (max 50 pages,\nstops when a page has fewer than 300 items); label=topic (or id), value=id.",
+   "name": "List Webinars",
+   "description": "Lists webinars for the current user."
+  },
+  {
+   "id": "oiM34_m_iTR7",
+   "old": "Used by helper list_zoom_user_webinars (reusable component rowzo3w6cxpz; params\nuser_id, page_number, page_size) as dropdown source: type=scheduled,\npage_size=Number(page_size)||30, page_number when non-empty; label=topic (or\nid), value=id; offset = page_number+1 while page_number < page_count. Which\npublished item binds it is not visible in published action code. All published\nitems use auth version V7 (rowid row850fd8pon).",
+   "name": "List a user's webinars (dropdown source)",
+   "description": "Lists webinars for a specified user."
+  },
+  {
+   "id": "bA_PxNdU8NzF",
+   "old": "",
+   "name": "",
+   "description": "Retrieves the current user and tests the connection."
+  },
+  {
+   "id": "BdWWX_TznvoF",
+   "old": "Dropdown source for the user field. Create Meeting (row2kp8b2kuv, V6; params\nstatus=active, page_size=30, next_page_token) and List Meetings (row8hfwvtun7,\nV4; no params). All published items use auth version V7 (rowid row850fd8pon;\nauthidlookup/preferedauthversion). Latest auth version is V9 (rowrh3urjntj).\nHelpers resolved: listZoomUsers (reusable component rowetus4kiwm, no params;\ndropdown label \" ( )\", value=id), list_users (rowmfydxtuzc; params\nnext_page_token, page_size; sends status=active,\npage_size=Number(page_size)||30, next_page_token only when non-empty; dropdown\nlabel \" ()\", value=id, offset=next_page_token; matches the Create Meeting user\ndropdown), listZoomUserOptions (row7dxrzu4j9; no params; sends page_size=300;\nlabel \" ( )\", value=id). Which published item binds each helper is not visible\nin the published action code.",
+   "name": "List users (dropdown source)",
+   "description": "Lists users."
+  },
+  {
+   "id": "oMXs9gSA42et",
+   "old": "Share Clip With People or Channels (rowbfjyn9tl5, V2, sub_category share). Body\nis an array of collaborators, role always VIEWER. All published items use auth\nversion V7 (rowid row850fd8pon; authidlookup/preferedauthversion). Latest auth\nversion is V9 (rowrh3urjntj).",
+   "name": "Share Clip With People or Channels",
+   "description": "Shares a clip with people or channels."
+  },
+  {
+   "id": "YQiq9AVUI845",
+   "old": "Used by helper get_clips (reusable component rowm4i20zlrb; no params) as\ndropdown source for clip_id (presumably the clip field of Share Clip With People\nor Channels, rowbfjyn9tl5; the binding is not visible in published action code):\nGET with user_id=me, page_size=300, next_page_token looped until empty;\nlabel=title (or clip_id), value=clip_id; a 404 yields the message \"No clips\nfound for this account.\" All published items use auth version V7 (rowid\nrow850fd8pon).",
+   "name": "List clips (dropdown source)",
+   "description": "Lists clips."
+  },
+  {
+   "id": "NnQwJwsZ9tj_",
+   "old": "Create Meeting (row2kp8b2kuv, action, V6). userId defaults to me. Body built\nfrom optional.* (topic required; agenda, type, start_time, timezone, duration,\npassword, default_password, pre_schedule, template_id, sensitivity_label_id;\nrecurrence only when type=8) and settings.* gated by additional_settings. All\npublished items use auth version V7 (rowid row850fd8pon;\nauthidlookup/preferedauthversion). Latest auth version is V9 (rowrh3urjntj).\nHelper resolved: createZoomMeeting (reusable component rowil4qrr0yv; params\nuserId, queryParams, body) is a thin wrapper:\naxios.post(`/users/${userId}/meetings`, body, {params: queryParams}) with a\nrelative URL (the axios base URL comes from the plugin runtime, not from the\nhelper code); returns response.data; queryParams e.g. {schedule_for}.",
+   "name": "Create Meeting",
+   "description": "Creates a meeting for a specified user."
+  },
+  {
+   "id": "O4jVH-DemECR",
+   "old": "List Meetings (row8hfwvtun7, V4): user_id optional, defaults to me; query params\nfrom details (type, page_size, from, to); returns response.data.meetings. Also\nthe Get a Meeting (row9ougox8iu, V2) dropdown source calls\n/v2/users/me/meetings?type=scheduled. All published items use auth version V7\n(rowid row850fd8pon; authidlookup/preferedauthversion). Latest auth version is\nV9 (rowrh3urjntj). Helper resolved: list_meetings (reusable component\nrowrc2h3cj9h; params next_page_token, page_size) calls this URL with userId =\ncontext.inputData.user_id (returns the message \"Please select a user first\" when\nempty), type=scheduled, page_size=Number(page_size)||30, next_page_token when\nnon-empty; dropdown label=topic, value=id, offset=next_page_token.",
+   "name": "List Meetings (also Get a Meeting dropdown)",
+   "description": "Lists meetings for a specified user."
+  },
+  {
+   "id": "EnxuJPaPYWva",
+   "old": "Get a Meeting (row9ougox8iu, V2). Query params from optional: occurrence_id,\nshow_previous_occurrences. All published items use auth version V7 (rowid\nrow850fd8pon; authidlookup/preferedauthversion). Latest auth version is V9\n(rowrh3urjntj).",
+   "name": "Get a Meeting",
+   "description": "Retrieves a meeting."
+  },
+  {
+   "id": "zn-YtU5LCKMx",
+   "old": "Update a Meeting (row38mjivugo, V2). Body is the optional input group sent\nas-is; per-field schema unavailable in source (inputjson not read). Success when\nHTTP 204. All published items use auth version V7 (rowid row850fd8pon;\nauthidlookup/preferedauthversion). Latest auth version is V9 (rowrh3urjntj).",
+   "name": "Update a Meeting",
+   "description": "Updates a meeting."
+  },
+  {
+   "id": "yZjeshocdZLJ",
+   "old": "Delete a Meeting (row8t90gp11e, V2). Query params come from the optional input\ngroup (names unavailable in source). Success when HTTP 204. All published items\nuse auth version V7 (rowid row850fd8pon; authidlookup/preferedauthversion).\nLatest auth version is V9 (rowrh3urjntj).",
+   "name": "Delete a Meeting",
+   "description": "Deletes a meeting."
+  },
+  {
+   "id": "98MEbLY5PYNq",
+   "old": "Add a meeting registrant (rowo4n45e8os, V4). All published items use auth\nversion V7 (rowid row850fd8pon; authidlookup/preferedauthversion). Latest auth\nversion is V9 (rowrh3urjntj). Helper resolved: addZoomMeetingRegistrant\n(reusable component rowzz70n6cex; params meetingId, first_name, last_name,\nemail, address, city, state, zip, country, phone, comments, customQuestions,\nindustry, job_title) posts to the same URL with body\n{first_name,last_name,email,address,city,state,zip,country,phone,comments,custom_questions,industry,job_title};\ncustomQuestions is an object {title: value} mapped to custom_questions\n[{title,value}]; undefined/empty fields are removed; returns response.data.",
+   "name": "Add a meeting registrant",
+   "description": "Adds a registrant to a meeting."
+  },
+  {
+   "id": "ongGI9CqXbHk",
+   "old": "Fetch Past Meeting Participants (row0v61h9keq, V2, sub_category List All). Loops\non next_page_token, page_size=300. All published items use auth version V7\n(rowid row850fd8pon; authidlookup/preferedauthversion). Latest auth version is\nV9 (rowrh3urjntj).",
+   "name": "Fetch Past Meeting Participants",
+   "description": "Retrieves participants from a past meeting."
+  },
+  {
+   "id": "EOUd-d-AQJm5",
+   "old": "Used by helper listZoomMeetingsForRegistrant (reusable component row8w2pjkgfp;\nno params, no query params sent) as dropdown source for the meeting to which a\nregistrant is added (label \" ()\", value=id), and by helper listMyZoomMeetings\n(reusable component row6zw1m5lxs; params next_page_token, page_size) which sends\ntype=upcoming, page_size=Number(page_size)||30 and next_page_token when\nnon-empty; label \" ()\", value=id, offset=next_page_token. The Get a Meeting\n(row9ougox8iu) dropdown also calls /v2/users/me/meetings?type=scheduled. Which\npublished item binds each helper is not visible in published action code. All\npublished items use auth version V7 (rowid row850fd8pon).",
+   "name": "List my meetings (dropdown source)",
+   "description": "Lists meetings for the current user."
+  },
+  {
+   "id": "_v2-7CSt2ESx",
+   "old": "Used by helper createZoomCustomer (reusable component row4oj9r1ggb; params name,\nemail, phone): posts {name, email} plus phone only when provided and returns\nresponse.data. Which published item calls it is not visible in published action\ncode (no published action is named for creating users).",
+   "name": "Create Zoom user (customer)",
+   "description": "Creates a Zoom user."
+  },
+  {
+   "id": "xeZZJ902qUAo",
+   "old": "Get webinar participant (rownp88imtoz, V1, sub_category List All). Loops on\nnext_page_token, page_size=300. All published items use auth version V7 (rowid\nrow850fd8pon; authidlookup/preferedauthversion). Latest auth version is V9\n(rowrh3urjntj).",
+   "name": "Get webinar participant",
+   "description": "Retrieves participants from a past webinar."
+  }
+ ],
+ "backed_up_at": "2026-12-19T07:04:09Z",
+ "note": "Live DocStar text before the first publish (old fields) and the first AI text that was published (description). Saved before the re-run, which overwrites the row."
+}

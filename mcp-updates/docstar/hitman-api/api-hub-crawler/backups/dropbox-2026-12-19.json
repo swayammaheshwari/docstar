@@ -1,0 +1,142 @@
+{
+ "slug": "dropbox",
+ "collection_id": "NnpJ5nCOTeWi",
+ "name": "Dropbox",
+ "old_description": "Dropbox plugin (viaSocket row rowrisz2zb1g, org 4160). Built from 21 published items (19 actions, 2 triggers); 6 unpublished items skipped (Create shared link, Find file, Find folder, Fetch Dropbox File Metadata, New Folder, teesting). Auth: Dropbox OAuth2 Authorization Code via auth V5 (rowskja7ce6b, latest, used by all published items). Main host https://api.dropboxapi.com; uploads/downloads use https://content.dropboxapi.com; OAuth uses https://www.dropbox.com and https://api.dropbox.com.",
+ "endpoint_descriptions": [
+  {
+   "id": "m5wgrVWK44v7",
+   "old": "User consent screen. V5 URL shown; v1-V3 use\nhttps://www.dropbox.com/1/oauth2/authorize. Auth versions (all type Auth2.0,\ngrant Authorization Code, connection label = account email, scopes separated by\nspace, token_access_type=offline): - v1 rowonngpo2h8: scope account_info.read;\nauthrequrl https://www.dropbox.com/1/oauth2/authorize; no revoke code. - v2\nrow9raqo0299: scope account_info.read; authrequrl\nhttps://www.dropbox.com/1/oauth2/authorize; revoke empty. - V3 rowtetarocbx:\nscopes account_info.read files.content.read files.content.write\nfiles.metadata.read; authrequrl https://www.dropbox.com/1/oauth2/authorize;\nrevoke empty. - V4 row7j3dlr78r: same scopes as V3; authrequrl\nhttps://www.dropbox.com/oauth2/authorize; Authorization header Bearer via\nauthenticationpaths. - V5 rowskja7ce6b (LATEST, used by all 21 published items):\nscopes account_info.read files.content.read files.content.write\nfiles.metadata.read sharing.write sharing.read file_requests.read; authrequrl\nhttps://www.dropbox.com/oauth2/authorize; Bearer header via authenticationpaths;\nrevoke empty. Redirect URL: https://auth.viasocket.com/redirect/auth2.0 (V3-V5);\nv1/v2 use per-client redirect URLs. Client id/secret intentionally omitted. Used\nby: All auth versions (latest V5 rowskja7ce6b)",
+   "name": "OAuth2 authorization URL",
+   "description": "Authorizes a user through the Dropbox OAuth2 authorization URL."
+  },
+  {
+   "id": "EOBjg78wvcZJ",
+   "old": "Used for both access token (grant_type=authorization_code: code, redirect_uri,\nclient_id, client_secret) and refresh (grant_type=refresh_token: refresh_token,\nclient_id, client_secret). Content-Type application/x-www-form-urlencoded.\nResponse fields used: access_token, refresh_token. No revoke endpoint is\nconfigured (revokeapicode empty) in any version. Auth versions (all type\nAuth2.0, grant Authorization Code, connection label = account email, scopes\nseparated by space, token_access_type=offline): - v1 rowonngpo2h8: scope\naccount_info.read; authrequrl https://www.dropbox.com/1/oauth2/authorize; no\nrevoke code. - v2 row9raqo0299: scope account_info.read; authrequrl\nhttps://www.dropbox.com/1/oauth2/authorize; revoke empty. - V3 rowtetarocbx:\nscopes account_info.read files.content.read files.content.write\nfiles.metadata.read; authrequrl https://www.dropbox.com/1/oauth2/authorize;\nrevoke empty. - V4 row7j3dlr78r: same scopes as V3; authrequrl\nhttps://www.dropbox.com/oauth2/authorize; Authorization header Bearer via\nauthenticationpaths. - V5 rowskja7ce6b (LATEST, used by all 21 published items):\nscopes account_info.read files.content.read files.content.write\nfiles.metadata.read sharing.write sharing.read file_requests.read; authrequrl\nhttps://www.dropbox.com/oauth2/authorize; Bearer header via authenticationpaths;\nrevoke empty. Redirect URL: https://auth.viasocket.com/redirect/auth2.0 (V3-V5);\nv1/v2 use per-client redirect URLs. Client id/secret intentionally omitted. Used\nby: All auth versions (latest V5 rowskja7ce6b)",
+   "name": "Exchange authorization code / refresh access token",
+   "description": "Exchanges an authorization code or refreshes an access token through the Dropbox OAuth2 token endpoint."
+  },
+  {
+   "id": "Kd4COMnzDt4X",
+   "old": "Request body none. Response schema unavailable in source (sampledata null). Used\nby: Get Space Usage [action] (rowu4vkgtmjt, V1) Auth: all published items use\nauth version V5 (rowskja7ce6b, OAuth2 Authorization Code), which is also the\nlatest. Access token is attached as header Authorization: Bearer\n(authenticationpaths). Other versions: v1 rowonngpo2h8, v2 row9raqo0299, V3\nrowtetarocbx, V4 row7j3dlr78r (none used by published items).",
+   "name": "Get space usage",
+   "description": "Gets Dropbox space usage."
+  },
+  {
+   "id": "lLGCjc6TnJbe",
+   "old": "Pagination while has_more is true. Response fields used: entries, has_more,\ncursor. Also used by helper dropboxFolders (reusable component rowa6snb2vgi)\nwhen a pagination cursor is passed (dropdown pagination of Create Folder\nparent_folder / Upload File folder): body {cursor}. Used by: List Folder\nContents [action] (roww17znvjsx, V3) Auth: all published items use auth version\nV5 (rowskja7ce6b, OAuth2 Authorization Code), which is also the latest. Access\ntoken is attached as header Authorization: Bearer (authenticationpaths). Other\nversions: v1 rowonngpo2h8, v2 row9raqo0299, V3 rowtetarocbx, V4 row7j3dlr78r\n(none used by published items).",
+   "name": "Continue folder listing",
+   "description": "Continues listing the contents of a Dropbox folder."
+  },
+  {
+   "id": "IlF5NiCL1B3v",
+   "old": "HTTP 400 is caught and returned as an 'Invalid Dropbox path' message. Used by:\nDelete File or Folder [action] (row04myj2hf0, V2) Auth: all published items use\nauth version V5 (rowskja7ce6b, OAuth2 Authorization Code), which is also the\nlatest. Access token is attached as header Authorization: Bearer\n(authenticationpaths). Other versions: v1 rowonngpo2h8, v2 row9raqo0299, V3\nrowtetarocbx, V4 row7j3dlr78r (none used by published items).",
+   "name": "Delete file or folder",
+   "description": "Deletes a Dropbox file or folder."
+  },
+  {
+   "id": "c6SRmu9C2A3R",
+   "old": "to_path computed from operation (move / rename / move_rename). Returns\nresponse.data.metadata. Used by: Move Or Rename File [action] (rown83a5fh30, V4)\nAuth: all published items use auth version V5 (rowskja7ce6b, OAuth2\nAuthorization Code), which is also the latest. Access token is attached as\nheader Authorization: Bearer (authenticationpaths). Other versions: v1\nrowonngpo2h8, v2 row9raqo0299, V3 rowtetarocbx, V4 row7j3dlr78r (none used by\npublished items).",
+   "name": "Move or rename file or folder",
+   "description": "Moves or renames a Dropbox file or folder."
+  },
+  {
+   "id": "SHGprSGsVuMe",
+   "old": "Query required (empty throws). options: path (default ''), max_results,\norder_by, file_status, filename_only, file_extensions[],\nfile_categories[{.tag}]; match_field_options.include_highlights. Response fields\nused:\nmatches[].metadata.metadata.{name,path_display,.tag,size,client_modified,server_modified,id,content_hash},\nhas_more, cursor. Used by: Advance search [action] (rowasil9jalf, V5) Auth: all\npublished items use auth version V5 (rowskja7ce6b, OAuth2 Authorization Code),\nwhich is also the latest. Access token is attached as header Authorization:\nBearer (authenticationpaths). Other versions: v1 rowonngpo2h8, v2 row9raqo0299,\nV3 rowtetarocbx, V4 row7j3dlr78r (none used by published items).",
+   "name": "Search files and folders",
+   "description": "Searches Dropbox files and folders."
+  },
+  {
+   "id": "rVqxwEQc9RVu",
+   "old": "settings {access, requested_visibility, allow_download, link_password, expires\n(ISO)} and remove_expiration. Returns full response unless\nreturn_metadata=false. Used by: Set Shared Link Download Permission [action]\n(rowxr79ozwzw, V4) Auth: all published items use auth version V5 (rowskja7ce6b,\nOAuth2 Authorization Code), which is also the latest. Access token is attached\nas header Authorization: Bearer (authenticationpaths). Other versions: v1\nrowonngpo2h8, v2 row9raqo0299, V3 rowtetarocbx, V4 row7j3dlr78r (none used by\npublished items).",
+   "name": "Modify shared link settings",
+   "description": "Modifies Dropbox shared link settings."
+  },
+  {
+   "id": "2jm--SUIMvIy",
+   "old": "Members built from comma-separated emails or dropbox_ids; the action discards\nthe Dropbox response and returns its own message. Shared folder dropdown uses\nhelper shared_folder() (reusable component row3mvs2rzo6), which calls POST\n/2/sharing/list_folders and /2/sharing/list_folders/continue (see those\noperations). Used by: Invite Members To Shared Folder [action] (rowp5rrpd72w,\nV3) Auth: all published items use auth version V5 (rowskja7ce6b, OAuth2\nAuthorization Code), which is also the latest. Access token is attached as\nheader Authorization: Bearer (authenticationpaths). Other versions: v1\nrowonngpo2h8, v2 row9raqo0299, V3 rowtetarocbx, V4 row7j3dlr78r (none used by\npublished items).",
+   "name": "Invite members to shared folder",
+   "description": "Invites members to a Dropbox shared folder."
+  },
+  {
+   "id": "O2JnU8FBeVGj",
+   "old": "Used by helper shared_folder() (reusable component row3mvs2rzo6) as\ndropdown/lookup source for: Invite Members To Shared Folder [action]\n(rowp5rrpd72w) shared_folder_id. Called when the dropdown has no pagination\ncursor (context.paginateData.shared_folder_id). Body {limit: 100}, header\nContent-Type application/json plus the connection's Authorization Bearer header.\nResponse fields used: entries[] (name, shared_folder_id), has_more, cursor. The\nhelper returns options {label: name, value: shared_folder_id, sample:\nshared_folder_id} and offset = cursor when has_more (else null); empty list\ngives message 'No shared folders found in your Dropbox.'",
+   "name": "List shared folders (dropdown source)",
+   "description": "Lists Dropbox shared folders."
+  },
+  {
+   "id": "9anwB1Hi988m",
+   "old": "limit clamped 1-100 (default 10). Response schema unavailable in source. Used\nby: List File Revisions [action] (rowj3832pr1l, V1) Auth: all published items\nuse auth version V5 (rowskja7ce6b, OAuth2 Authorization Code), which is also the\nlatest. Access token is attached as header Authorization: Bearer\n(authenticationpaths). Other versions: v1 rowonngpo2h8, v2 row9raqo0299, V3\nrowtetarocbx, V4 row7j3dlr78r (none used by published items).",
+   "name": "List file revisions",
+   "description": "Lists revisions of a Dropbox file."
+  },
+  {
+   "id": "pNbsDUdZ4Ne",
+   "old": "",
+   "name": "",
+   "description": "Restores a Dropbox file to a revision."
+  },
+  {
+   "id": "mOoYWIe1mcFa",
+   "old": "open=true; optional deadline {deadline (ISO), allow_late_uploads:\none_day|two_days|seven_days|thirty_days|always}. Used by: Create File Request\n[action] (rowt3uwaz99b, V3) Auth: all published items use auth version V5\n(rowskja7ce6b, OAuth2 Authorization Code), which is also the latest. Access\ntoken is attached as header Authorization: Bearer (authenticationpaths). Other\nversions: v1 rowonngpo2h8, v2 row9raqo0299, V3 rowtetarocbx, V4 row7j3dlr78r\n(none used by published items).",
+   "name": "Create file request",
+   "description": "Creates a Dropbox file request."
+  },
+  {
+   "id": "xeYAq_nEEWm7",
+   "old": "Connection test code for every auth version (Content-Type application/json, body\nnull; connection label reads testcode.email) and the Get Current Account Info\naction. Request body: none. Response schema unavailable in source (sampledata\nnull). Used by: Connection test: v1 rowonngpo2h8, v2 row9raqo0299, V3\nrowtetarocbx, V4 row7j3dlr78r, V5 rowskja7ce6b; Get Current Account Info\n[action] (rowre8o9jp52, V1) Auth: all published items use auth version V5\n(rowskja7ce6b, OAuth2 Authorization Code), which is also the latest. Access\ntoken is attached as header Authorization: Bearer (authenticationpaths). Other\nversions: v1 rowonngpo2h8, v2 row9raqo0299, V3 rowtetarocbx, V4 row7j3dlr78r\n(none used by published items).",
+   "name": "Get current account (connection test + action)",
+   "description": "Gets the current Dropbox account."
+  },
+  {
+   "id": "AdgkOxBMKxj_",
+   "old": "Raw content upload. Header Dropbox-API-Arg is JSON {path, mode, autorename,\nmute, strict_conflict, client_modified, content_hash}. Upload File to Dropbox\nfirst downloads file_url via axios.get (user-supplied external host, unavailable\nin source) and uploads bytes with mode add/overwrite/update,\nstrict_conflict=false, path = folder/file_name. Create Text File sends text with\nmode=add. Upload Or Append sends mode overwrite (append mode first downloads\nexisting file, concatenates, then overwrites); undefined/empty arg fields\nstripped. Used by: Upload File to Dropbox [action] (rowrsp97ay8x, V9); Create\nText File [action] (rowj71om0sgk, V3); Upload Or Append File Content [action]\n(rowoj6umawyg, V6) Auth: all published items use auth version V5 (rowskja7ce6b,\nOAuth2 Authorization Code), which is also the latest. Access token is attached\nas header Authorization: Bearer (authenticationpaths). Other versions: v1\nrowonngpo2h8, v2 row9raqo0299, V3 rowtetarocbx, V4 row7j3dlr78r (none used by\npublished items).",
+   "name": "Upload file content",
+   "description": "Uploads file content to Dropbox."
+  },
+  {
+   "id": "upB-JwymqVR-",
+   "old": "Used by helper shared_folder() (reusable component row3mvs2rzo6) as\ndropdown/lookup source for: Invite Members To Shared Folder [action]\n(rowp5rrpd72w) shared_folder_id. Called when a pagination cursor is present;\nbody {cursor}. Same response fields as list_folders. On error tag invalid_cursor\nthe helper returns an empty list with message 'Pagination expired. Please reopen\nthe dropdown to reload folders.'; other errors are rethrown.",
+   "name": "Continue shared folder listing (dropdown pagination)",
+   "description": "Continues listing Dropbox shared folders."
+  },
+  {
+   "id": "x3LSaUfv3Fpa",
+   "old": "Settings: requested_visibility, audience, access, allow_download, link_password\n(password visibility only). Action returns a subset (.tag, url, id, name,\npath_lower, created_timestamp, link_permissions.*). Used by: Create Shared Link\n[action] (rowhy8vbp0do, V2) Auth: all published items use auth version V5\n(rowskja7ce6b, OAuth2 Authorization Code), which is also the latest. Access\ntoken is attached as header Authorization: Bearer (authenticationpaths). Other\nversions: v1 rowonngpo2h8, v2 row9raqo0299, V3 rowtetarocbx, V4 row7j3dlr78r\n(none used by published items).",
+   "name": "Create shared link",
+   "description": "Creates a Dropbox shared link with settings."
+  },
+  {
+   "id": "jrOS054Mr9hk",
+   "old": "Used internally by Upload Or Append File Content (mode=add) to read existing\ntext; 409/404 treated as new file. Dropbox-API-Arg {path}; Content-Type empty;\nresponse read as text. Used by: Upload Or Append File Content [action]\n(rowoj6umawyg, V6) Auth: all published items use auth version V5 (rowskja7ce6b,\nOAuth2 Authorization Code), which is also the latest. Access token is attached\nas header Authorization: Bearer (authenticationpaths). Other versions: v1\nrowonngpo2h8, v2 row9raqo0299, V3 rowtetarocbx, V4 row7j3dlr78r (none used by\npublished items).",
+   "name": "Download file content (append helper)",
+   "description": "Downloads Dropbox file content."
+  },
+  {
+   "id": "wJIdg7I3lM7M",
+   "old": "Returns link and metadata (link only if include_preview is false). Used by: Get\nDropbox File Download Link [action] (row1zmeobq5e, V1) Auth: all published items\nuse auth version V5 (rowskja7ce6b, OAuth2 Authorization Code), which is also the\nlatest. Access token is attached as header Authorization: Bearer\n(authenticationpaths). Other versions: v1 rowonngpo2h8, v2 row9raqo0299, V3\nrowtetarocbx, V4 row7j3dlr78r (none used by published items).",
+   "name": "Get temporary download link",
+   "description": "Gets a temporary download link for a Dropbox file."
+  },
+  {
+   "id": "VEo3oBROfS0Q",
+   "old": "Returns response.data.metadata; known Dropbox error tags mapped to messages.\nUsed by: Copy File or Folder [action] (rowwp0hzggga, V3) Auth: all published\nitems use auth version V5 (rowskja7ce6b, OAuth2 Authorization Code), which is\nalso the latest. Access token is attached as header Authorization: Bearer\n(authenticationpaths). Other versions: v1 rowonngpo2h8, v2 row9raqo0299, V3\nrowtetarocbx, V4 row7j3dlr78r (none used by published items).",
+   "name": "Copy file or folder",
+   "description": "Copies a Dropbox file or folder."
+  },
+  {
+   "id": "xnpWcquf7vR_",
+   "old": "Variants by caller: List Folder Contents (path, recursive, include_deleted,\ninclude_mounted_folders, include_non_downloadable_files, limit default 2000;\npaginates via list_folder/continue, capped at 6000 entries); List all files\n(include_deleted=false, include_has_explicit_shared_members=false,\ninclude_media_info=false, include_mounted_folders=true,\ninclude_non_downloadable_files=true, recursive=input rec; keeps only .tag=file\nentries); trigger perform/performlist (path=input folder, recursive=false;\nfiltered by server_modified/client_modified within scheduledTime minutes, sorted\nby server_modified desc); folder dropdown source of both triggers (path '',\nrecursive=false, limit 1000, include_deleted=false; keeps .tag=folder,\nlabel/value=path_display). Response fields used: entries[], has_more, cursor,\nentries[].server_modified, client_modified, path_display, .tag. Used by: List\nFolder Contents [action] (roww17znvjsx, V3); List all files [action]\n(row68exc0k61, V1); New File in Folder [trigger] (rowb59symbjy, V1) (perform,\nperformlist, folder dropdown); New or Updated File [trigger] (row8q75zfw0y, V1)\n(perform, performlist, folder dropdown); Dropdowns of Create Folder\n(parent_folder) and Upload File to Dropbox (folder) call helper\ndropboxFolders(limit=200, cursor) (reusable component rowa6snb2vgi): with no\ncursor it calls this endpoint with body {path: \"\", recursive: true, limit,\ninclude_deleted: false}, with a cursor it calls /2/files/list_folder/continue\nwith {cursor}; it keeps entries with .tag == folder and returns options {label:\npath_display, value: path_display} plus offset = cursor when has_more (else\nnull), or the message 'No folders found...' when the first page has no folders\nAuth: all published items use auth version V5 (rowskja7ce6b, OAuth2\nAuthorization Code), which is also the latest. Access token is attached as\nheader Authorization: Bearer (authenticationpaths). Other versions: v1\nrowonngpo2h8, v2 row9raqo0299, V3 rowtetarocbx, V4 row7j3dlr78r (none used by\npublished items).",
+   "name": "List folder contents",
+   "description": "Lists the contents of a Dropbox folder."
+  },
+  {
+   "id": "Xst1BiFO7lts",
+   "old": "Path built as parent/name (or /name for root). Action returns\nresponse.data.metadata. Used by: Create Folder [action] (rowiit6kjnr1, V6) Auth:\nall published items use auth version V5 (rowskja7ce6b, OAuth2 Authorization\nCode), which is also the latest. Access token is attached as header\nAuthorization: Bearer (authenticationpaths). Other versions: v1 rowonngpo2h8, v2\nrow9raqo0299, V3 rowtetarocbx, V4 row7j3dlr78r (none used by published items).",
+   "name": "Create folder",
+   "description": "Creates a Dropbox folder."
+  }
+ ],
+ "backed_up_at": "2026-12-19T07:04:09Z",
+ "note": "Live DocStar text before the first publish (old fields) and the first AI text that was published (description). Saved before the re-run, which overwrites the row."
+}

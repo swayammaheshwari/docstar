@@ -37,3 +37,8 @@ Secrets are redacted. The enrich webhook key lives only in the live flow step `g
 - DB Dash `PATCH` `slug IN (19 slugs) AND status = 'enriched'` → `approved: true`: 200, 19 rows.
 - Results 06:52 UTC: 18/20 `Done`; dropbox 21/22 and zoom 19/20, one endpoint each answered 404 on Update Endpoint (`pNbsDUdZ4Ne` has 11 characters: an id from the older AI output, not a real endpoint id). Those two rows have no `published_at` and `needs_review: true`.
 - Live: stripe, github, hubspot, clio, typeform: `docstar.io/api-hub/<slug>` 200, `<slug>.docstar.io` 200, new description in `getSideBarData`. `stripe.docstar.io/customers/create-customer` shows "Creates a customer."
+
+## Dropbox and Zoom re-run (2026-12-19)
+- DB Dash `GET tbl1222pe?filter=slug IN ('dropbox','zoom')`: 200. Saved as `api-hub-crawler/backups/dropbox-2026-12-19.json` and `zoom-2026-12-19.json` (original DocStar text in `old_description` / `endpoint_descriptions[].old`, first published AI text in `description`), because the re-run overwrites the row.
+- `POST https://flow.sokt.io/func/scrilDJieYja` with `{"collections":[{dropbox},{zoom}]}`, key `<redacted>` in each item: "Flow Queued". Rows enriched at 07:08 UTC (docs: llms.txt + 3 pages, confidence high). Ids now correct: `pNbsDUd2Z4Ne` (dropbox restore) and `bA_PxNdU8NzY` (zoom connection test).
+- DB Dash `PATCH` `slug IN ('dropbox','zoom') AND status = 'enriched'` → `approved: true`: 200. Publish 07:09 UTC: zoom 20/20, dropbox 22/22, `needs_review: false`. Live: `docstar.io/api-hub/dropbox` and `/zoom` 200 with the new description.
