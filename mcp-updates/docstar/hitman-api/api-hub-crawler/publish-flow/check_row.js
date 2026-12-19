@@ -17,4 +17,4 @@ else if (done) reason = 'already published after the last check';
 else if (!row?.collection_id) reason = 'row has no collection_id';
 else if (!String(row?.new_description || '').trim() && !eds.length) reason = 'nothing to publish';
 console.log(`### ${row?.slug}: ${reason ? `skip (${reason})` : `publish collection description + ${eds.length} endpoint descriptions`}`);
-return { go: !reason, reason, rowid: row?.rowid, slug: row?.slug, collection_id: row?.collection_id, new_description: String(row?.new_description || '').trim(), endpoints: eds.slice(0, 150).map((x) => ({ id: x.id, description: String(x.description).trim() })) };
+return { go: !reason, reason, rowid: row?.rowid, slug: row?.slug, collection_id: row?.collection_id, new_description: String(row?.new_description || '').trim(), old_description: String(row?.old_description || '').trim(), endpoints: eds.slice(0, 150).map((x) => ({ id: x.id, name: x?.name || '', old: x?.old || '', description: String(x.description).trim() })) };

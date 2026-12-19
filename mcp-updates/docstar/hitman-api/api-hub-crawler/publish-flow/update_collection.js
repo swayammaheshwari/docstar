@@ -1,5 +1,5 @@
 const c = context?.res?.check_row || {};
-if (!c?.go || !c?.new_description) return { skipped: true };
+if (!c?.go || context?.res?.backup?.ok !== true || !c?.new_description) return { skipped: true };
 try {
   await updateCollection({ inputData: { collection_id: c.collection_id, description: c.new_description } });
   console.log(`### ${c.slug}: collection description updated`);

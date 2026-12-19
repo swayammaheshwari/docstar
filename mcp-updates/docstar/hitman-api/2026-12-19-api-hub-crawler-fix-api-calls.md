@@ -28,3 +28,12 @@ Secrets are redacted. The enrich webhook key lives only in the live flow step `g
   - freshdesk: docs page, enriched. quickbooks: llms.txt, enriched (notes say the docs read are QuickBooks Desktop, not Online: check before approving). sendgrid: llms.txt + 3 pages, enriched (stale `spec_url` kept: a null in an update does not clear the cell).
   - box: Box OpenAPI from GitHub, 294 ops, 16 match; run PAUSED on AI batch `batch_6b26225c81908190b6a23f5002f7d9ed` at 06:31 UTC.
 - Publish approved logs 06:20–06:25 UTC: 10 runs from the row updates above, all "skip (not approved)"; nothing written to DocStar.
+
+## Publish run: 20 collections approved (2026-12-19)
+- DocStar MCP `GET https://api.docstar.io/orgs/85919/collections/lo3rAP0i9dQQ/endpoints` (`proxy_auth_token: <redacted>`): 403 "Invalid organization" (the MCP user is not in org 85919), so no outside backup was possible.
+- viaSocket `POST /automations/run-action` techDoc List Collection Endpoints (`rowvl5aaqskx`) for typeform: 200 (9 endpoints; live descriptions were internal viaSocket build notes).
+- viaSocket `save_flow_steps` `scrioECNRI5z` v4.1: new `backup` step (List Collection Endpoints + public `GET /p/getSideBarData?slug=`) writes the live text into the row before any write; update steps run only when the backup succeeded. 201.
+- DB Dash `PATCH` `slug = 'typeform' AND status = 'enriched'` → `approved: true`: 200. Publish run: backup saved `old_description` and 9 endpoint `old` values; 9/9 updated, 9 pages published. Live check: `getSideBarData` with a cache-buster shows the new description (the plain URL was a cached copy for a few minutes); `typeform.docstar.io/forms/retrieve-a-form` shows "Retrieves a form by form ID."
+- DB Dash `PATCH` `slug IN (19 slugs) AND status = 'enriched'` → `approved: true`: 200, 19 rows.
+- Results 06:52 UTC: 18/20 `Done`; dropbox 21/22 and zoom 19/20, one endpoint each answered 404 on Update Endpoint (`pNbsDUdZ4Ne` has 11 characters: an id from the older AI output, not a real endpoint id). Those two rows have no `published_at` and `needs_review: true`.
+- Live: stripe, github, hubspot, clio, typeform: `docstar.io/api-hub/<slug>` 200, `<slug>.docstar.io` 200, new description in `getSideBarData`. `stripe.docstar.io/customers/create-customer` shows "Creates a customer."

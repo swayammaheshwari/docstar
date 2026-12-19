@@ -1,5 +1,7 @@
 const c = context?.res?.check_row || {};
 if (!c?.go) return { skipped: true, reason: c?.reason };
+const bk = context?.res?.backup || {};
+if (bk?.ok !== true) { const summary = `Backup of the live text FAILED (${bk?.error || 'no result'}); nothing was published. Untick and tick approved again to retry.`; await updateRows({ inputData: { table: 'tbl1222pe', bulkUpdate: true, includeLookupFields: false, addMissingOptions: false, records: JSON.stringify([{ rowid: c.rowid, publish_result: summary, needs_review: true }]) } }); console.log(`### ${c.slug}: backup failed, nothing published`); return { slug: c.slug, ok: false, summary }; }
 const uc = context?.res?.update_collection || {};
 const ue = context?.res?.update_endpoints || {};
 const pp = context?.res?.publish_pages || {};
