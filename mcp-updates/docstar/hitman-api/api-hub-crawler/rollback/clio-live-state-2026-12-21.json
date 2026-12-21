@@ -1,0 +1,1227 @@
+{
+ "endpoints": [
+  {
+   "id": "4rRyXD3mqOp_",
+   "name": "Create a new ActivityRate",
+   "description": "Outlines the parameters and data fields used when creating a new ActivityRate",
+   "state": 2
+  },
+  {
+   "id": "E66WP6F3xZau",
+   "name": "Update a single ActivityRate",
+   "description": "Outlines the parameters and data fields used when updating a single ActivityRate",
+   "state": 2
+  },
+  {
+   "id": "8HBwlk5nR4qD",
+   "name": "Create a new Activity",
+   "description": "Outlines the parameters and data fields used when creating a new Activity For a firm with mandatory LEDES billing enabled, a billable entry on a Matter whose require_utbms_codes is true must carry UTBMS codes: - TimeEntry \u2014 activity_description[utbms_activity_id] and activity_description[utbms_task_id]. - ExpenseEntry, HardCostEntry, and SoftCostEntry \u2014 utbms_expense[id]. An entry that lacks them returns 422 with error.errors.activity_description or error.errors.utbms_expense set. Exceptions: non_billable entries, flat-rate entries or matters, and contingency matters.",
+   "state": 2
+  },
+  {
+   "id": "LEy9DlSZWxCy",
+   "name": "Return the data for all Activities",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all Activities",
+   "state": 2
+  },
+  {
+   "id": "jtY4UDE62p1m",
+   "name": "Update a single Activity",
+   "description": "Outlines the parameters and data fields used when updating a single Activity For a firm with mandatory LEDES billing enabled, a billable entry on a Matter whose require_utbms_codes is true must carry UTBMS codes: - TimeEntry \u2014 activity_description[utbms_activity_id] and activity_description[utbms_task_id]. - ExpenseEntry, HardCostEntry, and SoftCostEntry \u2014 utbms_expense[id]. An entry that lacks them returns 422 with error.errors.activity_description or error.errors.utbms_expense set. Exceptions: non_billable entries, flat-rate entries or matters, and contingency matters.",
+   "state": 2
+  },
+  {
+   "id": "kdycyIpVIq5h",
+   "name": "Return the data for a single Activity",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single Activity",
+   "state": 2
+  },
+  {
+   "id": "HFxUqG4c2hDI",
+   "name": "Return the data for all ActivityRates",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all ActivityRates",
+   "state": 2
+  },
+  {
+   "id": "DA9PtIZL6AlC",
+   "name": "Delete a single Activity",
+   "description": "Outlines the parameters, optional and required, used when deleting the record for a single Activity",
+   "state": 2
+  },
+  {
+   "id": "q60KX3LgplMq",
+   "name": "Delete a single ActivityDescription",
+   "description": "Outlines the parameters, optional and required, used when deleting the record for a single ActivityDescription",
+   "state": 2
+  },
+  {
+   "id": "IG0dLsAulh5u",
+   "name": "Return the data for a single BankTransaction",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single BankTransaction",
+   "state": 2
+  },
+  {
+   "id": "dbAXScrs-6P_",
+   "name": "Return the data for a single ActivityRate",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single ActivityRate",
+   "state": 2
+  },
+  {
+   "id": "ZqAa7Pvvcm6N",
+   "name": "Return the data for a single SafeCustodyPacket",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single SafeCustodyPacket",
+   "state": 2
+  },
+  {
+   "id": "BVjYD8UedRUk",
+   "name": "Return the data for all ActivityDescriptions",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all ActivityDescriptions",
+   "state": 2
+  },
+  {
+   "id": "3CTCLp159HsF",
+   "name": "Create a new ActivityDescription",
+   "description": "Outlines the parameters and data fields used when creating a new ActivityDescription",
+   "state": 2
+  },
+  {
+   "id": "4j9Wm2aqbRjr",
+   "name": "Update a single ActivityDescription",
+   "description": "Outlines the parameters and data fields used when updating a single ActivityDescription",
+   "state": 2
+  },
+  {
+   "id": "vBSY7yTGx7AR",
+   "name": "Return the data for all BankAccounts",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all BankAccounts",
+   "state": 2
+  },
+  {
+   "id": "CvUzVgrQqiZe",
+   "name": "Create a new BankAccount",
+   "description": "Outlines the parameters and data fields used when creating a new BankAccount",
+   "state": 2
+  },
+  {
+   "id": "1v-o2Qf4YibP",
+   "name": "Delete a single BankTransaction",
+   "description": "Outlines the parameters, optional and required, used when deleting the record for a single BankTransaction",
+   "state": 2
+  },
+  {
+   "id": "P70_j9pzjPGv",
+   "name": "Update a single BankAccount",
+   "description": "Outlines the parameters and data fields used when updating a single BankAccount",
+   "state": 2
+  },
+  {
+   "id": "Xb3_SJcOT4gd",
+   "name": "Return the data for all BillThemes",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all BillThemes",
+   "state": 2
+  },
+  {
+   "id": "DbPWLQSZr017",
+   "name": "Return the data for all Allocations",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all Allocations",
+   "state": 2
+  },
+  {
+   "id": "BqMgLSKHojBc",
+   "name": "Update a single BankTransaction",
+   "description": "Outlines the parameters and data fields used when updating a single BankTransaction",
+   "state": 2
+  },
+  {
+   "id": "BCcQdbEUY1t2",
+   "name": "Return the data for a single ActivityDescription",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single ActivityDescription",
+   "state": 2
+  },
+  {
+   "id": "Ys9-8OUmZ5G5",
+   "name": "Return the data for all calendar entry event types",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all CalendarEntryEventTypes",
+   "state": 2
+  },
+  {
+   "id": "jchgUEi81ryT",
+   "name": "Delete a single BankAccount",
+   "description": "Outlines the parameters, optional and required, used when deleting the record for a single BankAccount",
+   "state": 2
+  },
+  {
+   "id": "QEu2TpBEXfyH",
+   "name": "Create a new BankTransaction",
+   "description": "Outlines the parameters and data fields used when creating a new BankTransaction",
+   "state": 2
+  },
+  {
+   "id": "DBZ1Ls5sZ0ZK",
+   "name": "Create a new MatterTransfer",
+   "description": "Outlines the parameters and data fields used when creating a new MatterTransfer",
+   "state": 2
+  },
+  {
+   "id": "4Jd2IF3vMc_Z",
+   "name": "Return the data for all Bills",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all Bills",
+   "state": 2
+  },
+  {
+   "id": "BSzvnNt-AU3_",
+   "name": "Mark a Bill as sent",
+   "description": "Records that a bill was sent to the client, either via LEDES eBilling, postal mail, manual email, or another method. Marking a bill as sent again after it has already been sent adds another sent event rather than replacing the previous one.",
+   "state": 2
+  },
+  {
+   "id": "0KdVl1SSESOU",
+   "name": "Create a new Calendar",
+   "description": "Outlines the parameters and data fields used when creating a new Calendar",
+   "state": 2
+  },
+  {
+   "id": "_89YarNSl4g1",
+   "name": "Return the data for a single CalendarEntry",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single CalendarEntry",
+   "state": 2
+  },
+  {
+   "id": "slG8gw06N4b-",
+   "name": "Update a single ClioPaymentsLink",
+   "description": "Outlines the parameters and data fields used when updating a single ClioPaymentsLink",
+   "state": 2
+  },
+  {
+   "id": "4VRO0gNHYwsh",
+   "name": "Transition the custody state of a SafeCustodyRecord",
+   "description": "Records a custody state transition for the record (held, temporarily_removed or removed) as a new SafeCustodyRecordState. Transitions are validated against the record's state machine; an unsupported transition returns 422. Records cannot be moved between packets.",
+   "state": 2
+  },
+  {
+   "id": "HF7I4GyvLuOc",
+   "name": "Update a single SafeCustodyPacket",
+   "description": "Outlines the parameters and data fields used when updating a single SafeCustodyPacket",
+   "state": 2
+  },
+  {
+   "id": "3Q0lCNmQTTda",
+   "name": "Return the data for all Communications",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all Communications",
+   "state": 2
+  },
+  {
+   "id": "RICQcjQImIRB",
+   "name": "Update a single calendar entry event type",
+   "description": "Outlines the parameters and data fields used when updating a single CalendarEntryEventType",
+   "state": 2
+  },
+  {
+   "id": "TC5YJqdkXYXW",
+   "name": "Delete a single calendar entry event type",
+   "description": "Outlines the parameters, optional and required, used when deleting the record for a single CalendarEntryEventType",
+   "state": 2
+  },
+  {
+   "id": "kOE_l5AI3BxQ",
+   "name": "Return the data for a single Calendar",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single Calendar",
+   "state": 2
+  },
+  {
+   "id": "cGUqSEWPweFA",
+   "name": "Create a new SafeCustodyPacket",
+   "description": "Outlines the parameters and data fields used when creating a new SafeCustodyPacket",
+   "state": 2
+  },
+  {
+   "id": "ZX12Kywx5EHH",
+   "name": "Return the data for a single SafeCustodyRecord",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single SafeCustodyRecord",
+   "state": 2
+  },
+  {
+   "id": "vcZRmtj9vrnQ",
+   "name": "Create a new SafeCustodyRecord",
+   "description": "Outlines the parameters and data fields used when creating a new SafeCustodyRecord",
+   "state": 2
+  },
+  {
+   "id": "GLUL2qwkwgde",
+   "name": "Return the data for all SafeCustodyPacketLocations",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all SafeCustodyPacketLocations",
+   "state": 2
+  },
+  {
+   "id": "TN8rche2MuKb",
+   "name": "Return the data for all ClioPaymentsPayments",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all ClioPaymentsPayments",
+   "state": 2
+  },
+  {
+   "id": "JgRtMFZeh-WZ",
+   "name": "Create a new SafeCustodyPacketLocation",
+   "description": "Outlines the parameters and data fields used when creating a new SafeCustodyPacketLocation",
+   "state": 2
+  },
+  {
+   "id": "nDolytI4HFDw",
+   "name": "Update a single BillTheme",
+   "description": "Outlines the parameters and data fields used when updating a single BillTheme",
+   "state": 2
+  },
+  {
+   "id": "FrukJOKL6k6A",
+   "name": "Return the data for a single Bill",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single Bill",
+   "state": 2
+  },
+  {
+   "id": "FsFgYOSLgi0i",
+   "name": "Delete or void a Bill",
+   "description": "This endpoint will transition a bill to either its deleted or voided state. A bill can only be deleted or voided if its current state is one of the following: Draft Pending Approval Unpaid A bill will automatically be moved to a deleted or void state based on its current state. The mappings for this are: Draft - Deleted Pending Approval - Deleted Unpaid - Void An Unpaid bill can't be voided if it has payments, credit notes or write-offs, or a pending online payment.",
+   "state": 2
+  },
+  {
+   "id": "g64V2ybS7Uu1",
+   "name": "Return the data for a single ClioPaymentsLink",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single ClioPaymentsLink",
+   "state": 2
+  },
+  {
+   "id": "i5lVL-1SIMaN",
+   "name": "Return the data for all EmailAddresses",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all EmailAddresses",
+   "state": 2
+  },
+  {
+   "id": "EUF31YPRdkcf",
+   "name": "Return the data for all Contacts",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all Contacts",
+   "state": 2
+  },
+  {
+   "id": "o_HA8cmrhSco",
+   "name": "Return the data for a single Communication",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single Communication",
+   "state": 2
+  },
+  {
+   "id": "ErPLT8Cm41Ya",
+   "name": "Create a new Communication",
+   "description": "Outlines the parameters and data fields used when creating a new Communication",
+   "state": 2
+  },
+  {
+   "id": "sPRQHuYciy5D",
+   "name": "Create a new CustomField",
+   "description": "Outlines the parameters and data fields used when creating a new CustomField",
+   "state": 2
+  },
+  {
+   "id": "RMDudkNgqSKr",
+   "name": "Update a single Contact",
+   "description": "Outlines the parameters and data fields used when updating a single Contact",
+   "state": 2
+  },
+  {
+   "id": "0iI9EOOH6P_H",
+   "name": "Return the data for a single ConversationMessage",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single ConversationMessage",
+   "state": 2
+  },
+  {
+   "id": "VJAKlEKL0qBh",
+   "name": "Return the data for all CreditMemos",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all CreditMemos",
+   "state": 2
+  },
+  {
+   "id": "NMhVaqlq7VKd",
+   "name": "Return the data for all CustomFieldSets",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all CustomFieldSets",
+   "state": 2
+  },
+  {
+   "id": "yB_8JSiWdCEb",
+   "name": "Return the data for all triggers",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all JurisdictionsToTriggers",
+   "state": 2
+  },
+  {
+   "id": "GPh0tB1Pxtzf",
+   "name": "Return the data for all jurisdictions",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all Jurisdictions",
+   "state": 2
+  },
+  {
+   "id": "uCQOAhNoaRgk",
+   "name": "Create a new Group",
+   "description": "Outlines the parameters and data fields used when creating a new Group",
+   "state": 2
+  },
+  {
+   "id": "kpdKE5pj3k2r",
+   "name": "Delete a single grant funding source",
+   "description": "Outlines the parameters and data fields used when updating a single GrantFundingSource",
+   "state": 2
+  },
+  {
+   "id": "k37_dH4iDFQe",
+   "name": "Update a single Bill",
+   "description": "Outlines the parameters and data fields used when updating a single Bill",
+   "state": 2
+  },
+  {
+   "id": "vJzdC3TPjsrN",
+   "name": "Return the data for all CalendarEntries",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all CalendarEntries",
+   "state": 2
+  },
+  {
+   "id": "8N_9aCHgs8UQ",
+   "name": "Return the data for a single calendar entry event type",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single CalendarEntryEventType",
+   "state": 2
+  },
+  {
+   "id": "DmJicQVddjBA",
+   "name": "Return the data for all Calendars",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all Calendars",
+   "state": 2
+  },
+  {
+   "id": "dqs5pWZfAPA9",
+   "name": "Delete a single Calendar",
+   "description": "Outlines the parameters, optional and required, used when deleting the record for a single Calendar",
+   "state": 2
+  },
+  {
+   "id": "7_8fp02MgFB6",
+   "name": "Update a single SafeCustodyRecord",
+   "description": "Outlines the parameters and data fields used when updating a single SafeCustodyRecord",
+   "state": 2
+  },
+  {
+   "id": "5OzaXvMy6SPN",
+   "name": "Return the data for a single ClioPaymentsPayment",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single ClioPaymentsPayment",
+   "state": 2
+  },
+  {
+   "id": "LYHeKVgb4NeD",
+   "name": "Update a single Calendar",
+   "description": "Outlines the parameters and data fields used when updating a single Calendar",
+   "state": 2
+  },
+  {
+   "id": "kKRDHy36HvM-",
+   "name": "Connection test (who am I)",
+   "description": "Tests the connection by returning the current user.",
+   "state": 2
+  },
+  {
+   "id": "l0M1kYwIpYRB",
+   "name": "Connection test (tenant host)",
+   "description": "Tests the connection by returning the current user from the tenant host.",
+   "state": 2
+  },
+  {
+   "id": "jFORHXEFyTlR",
+   "name": "Create a report",
+   "description": "Creates a new report.",
+   "state": 2
+  },
+  {
+   "id": "3jE3_XfFtObF",
+   "name": "Subscribe webhook (alternate pattern)",
+   "description": "Creates a webhook subscription.",
+   "state": 2
+  },
+  {
+   "id": "E8DSgYp5Lovr",
+   "name": "Update a single Conversation",
+   "description": "Outlines the parameters and data fields used when updating a single Conversation",
+   "state": 2
+  },
+  {
+   "id": "qHh7uOrhdlIy",
+   "name": "Return the data for the matter docket",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single MatterDocket",
+   "state": 2
+  },
+  {
+   "id": "9wbOxGNRsSnX",
+   "name": "Delete a single CustomField",
+   "description": "Outlines the parameters, optional and required, used when deleting the record for a single CustomField",
+   "state": 2
+  },
+  {
+   "id": "yulK1doac0xi",
+   "name": "Create a new CustomAction",
+   "description": "Outlines the parameters and data fields used when creating a new CustomAction",
+   "state": 2
+  },
+  {
+   "id": "4MIRTAYfPvFZ",
+   "name": "Updating a Damage",
+   "description": "Outlines the parameters and data fields used when updating a single Damage",
+   "state": 2
+  },
+  {
+   "id": "eRKsq2xxhG7k",
+   "name": "Return the data for a single FixedFeeCategory",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single FixedFeeCategory",
+   "state": 2
+  },
+  {
+   "id": "8bxYItRKzFK_",
+   "name": "Return the data for a single grant",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single Grant",
+   "state": 2
+  },
+  {
+   "id": "GtyRU3Z25lgp",
+   "name": "Return the data for all Groups",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all Groups",
+   "state": 2
+  },
+  {
+   "id": "wk-vKuy4rnxV",
+   "name": "Return the data for a single CustomAction",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single CustomAction",
+   "state": 2
+  },
+  {
+   "id": "lYu3uKbKuXuZ",
+   "name": "Deleting a Damage",
+   "description": "Outlines the parameters, optional and required, used when deleting the record for a single Damage",
+   "state": 2
+  },
+  {
+   "id": "NUtHW_lBB8TX",
+   "name": "Return the data for all FixedFeeCategories",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all FixedFeeCategories",
+   "state": 2
+  },
+  {
+   "id": "Wtbp8VPfwANF",
+   "name": "Return the data for all grants",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all Grants",
+   "state": 2
+  },
+  {
+   "id": "3ObRc21-8MtJ",
+   "name": "Update a single Group",
+   "description": "Outlines the parameters and data fields used when updating a single Group",
+   "state": 2
+  },
+  {
+   "id": "28giUGUlWyCm",
+   "name": "Return the data for a single Group",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single Group",
+   "state": 2
+  },
+  {
+   "id": "4_Ydj8x4ySQC",
+   "name": "Create a communication",
+   "description": "Creates a communication.",
+   "state": 2
+  },
+  {
+   "id": "kn_kDioJJqFN",
+   "name": "Create a new Contact",
+   "description": "Outlines the parameters and data fields used when creating a new Contact",
+   "state": 2
+  },
+  {
+   "id": "LjsLXBXFnFLC",
+   "name": "Delete a single ActivityRate",
+   "description": "Outlines the parameters, optional and required, used when deleting the record for a single ActivityRate",
+   "state": 2
+  },
+  {
+   "id": "V7SWO9rIXNEW",
+   "name": "Return the data for all BankTransactions",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all BankTransactions",
+   "state": 2
+  },
+  {
+   "id": "j4MXoAE99KRa",
+   "name": "Create a new calendar entry event type",
+   "description": "Outlines the parameters and data fields used when creating a new CalendarEntryEventType",
+   "state": 2
+  },
+  {
+   "id": "lSpbL8wWE_GF",
+   "name": "Return the data for a single BankAccount",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single BankAccount",
+   "state": 2
+  },
+  {
+   "id": "jt05X8_4g-jf",
+   "name": "Return the data for all BillableClients",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all BillableClients",
+   "state": 2
+  },
+  {
+   "id": "S1ilh3VxjqY7",
+   "name": "Return the data for a single Allocation",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single Allocation",
+   "state": 2
+  },
+  {
+   "id": "CkVtmkP-4Bru",
+   "name": "Return the data for a single BankTransfer",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single BankTransfer",
+   "state": 2
+  },
+  {
+   "id": "yPOgXj1WCd9z",
+   "name": "Return the data for a single MatterTransfer",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single MatterTransfer",
+   "state": 2
+  },
+  {
+   "id": "ctPQS1SNNRDY",
+   "name": "Update a single MatterTransfer",
+   "description": "Outlines the parameters and data fields used when updating a single MatterTransfer",
+   "state": 2
+  },
+  {
+   "id": "bqB0lY2cJS71",
+   "name": "Create a new CalendarEntry",
+   "description": "Outlines the parameters and data fields used when creating a new CalendarEntry",
+   "state": 2
+  },
+  {
+   "id": "j5E2ycq5id5S",
+   "name": "Returns the pre-rendered html for the Bill",
+   "description": "This endpoint returns a pre-rendered HTML object that you can use to view a preview of your bills. The HTML provided contains all of the CSS rules it requires to show the bill correctly, as well as the DOCTYPE setting it requires. It's best to use an iframe, or similar object, to render the results of this endpoint.",
+   "state": 2
+  },
+  {
+   "id": "lwmHqJ04DuDd",
+   "name": "Delete a single CalendarEntry",
+   "description": "Outlines the parameters, optional and required, used when deleting the record for a single CalendarEntry",
+   "state": 2
+  },
+  {
+   "id": "oGeKxMnGbxBx",
+   "name": "Update a single CalendarEntry",
+   "description": "Outlines the parameters and data fields used when updating a single CalendarEntry",
+   "state": 2
+  },
+  {
+   "id": "ut72OlqfH6P1",
+   "name": "Create a new ClioPaymentsLink",
+   "description": "Outlines the parameters and data fields used when creating a new ClioPaymentsLink",
+   "state": 2
+  },
+  {
+   "id": "9wFW5ZIGUdwe",
+   "name": "Return the data for all ClioPaymentsLinks",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all ClioPaymentsLinks",
+   "state": 2
+  },
+  {
+   "id": "7c-RUSDnpnmh",
+   "name": "Update a single Communication",
+   "description": "Outlines the parameters and data fields used when updating a single Communication",
+   "state": 2
+  },
+  {
+   "id": "7ElWzln-QPK-",
+   "name": "Return the data for all SafeCustodyRecords",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all SafeCustodyRecords",
+   "state": 2
+  },
+  {
+   "id": "NcDbZ-Q8l2qD",
+   "name": "Delete a single Communication",
+   "description": "Outlines the parameters, optional and required, used when deleting the record for a single Communication",
+   "state": 2
+  },
+  {
+   "id": "gT-LCO1-Ar15",
+   "name": "Delete a single Contact",
+   "description": "Outlines the parameters, optional and required, used when deleting the record for a single Contact",
+   "state": 2
+  },
+  {
+   "id": "ebL4EDdgbKOI",
+   "name": "Return the data for all SafeCustodyPackets",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all SafeCustodyPackets",
+   "state": 2
+  },
+  {
+   "id": "HrnkxhwpLpPa",
+   "name": "Return the data for all PhoneNumbers",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all PhoneNumbers",
+   "state": 2
+  },
+  {
+   "id": "NJ4J9wxU4qwK",
+   "name": "Returns the unique identifiers of all BillableMatter",
+   "description": "This data is retrieved asynchronously",
+   "state": 2
+  },
+  {
+   "id": "bLc5wUIw6aBw",
+   "name": "Return the data for all BillableMatters",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all BillableMatters",
+   "state": 2
+  },
+  {
+   "id": "B8UZUj3FP8xf",
+   "name": "Return the data for a single Contact",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single Contact",
+   "state": 2
+  },
+  {
+   "id": "_gh-2F67Pfyi",
+   "name": "Return the data for all ConversationMessages",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all ConversationMessages",
+   "state": 2
+  },
+  {
+   "id": "HIki4UPm4R5u",
+   "name": "Return the data for the jurisdiction",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single Jurisdiction",
+   "state": 2
+  },
+  {
+   "id": "jbOMw37_4axA",
+   "name": "Return the data for all service types",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all ServiceTypes",
+   "state": 2
+  },
+  {
+   "id": "Lz0IXb2b5tbB",
+   "name": "Update a single CustomFieldSet",
+   "description": "Outlines the parameters and data fields used when updating a single CustomFieldSet",
+   "state": 2
+  },
+  {
+   "id": "A9QqvYOsAckY",
+   "name": "Return a specific Damage",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single Damage",
+   "state": 2
+  },
+  {
+   "id": "K7KB1qoXdjdB",
+   "name": "Create a new ConversationMessage",
+   "description": "Outlines the parameters and data fields used when creating a new ConversationMessage",
+   "state": 2
+  },
+  {
+   "id": "gzXyDE5zwFpa",
+   "name": "Return the data for the trigger",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single JurisdictionsToTrigger",
+   "state": 2
+  },
+  {
+   "id": "Aduw7g-GQlrJ",
+   "name": "Deletes the requested matter docket",
+   "description": "Outlines the parameters, optional and required, used when deleting the record for a single MatterDocket",
+   "state": 2
+  },
+  {
+   "id": "SSl3W4i9A2gb",
+   "name": "Return the data for all CustomFields",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all CustomFields",
+   "state": 2
+  },
+  {
+   "id": "txH93_RPifdt",
+   "name": "Delete a single CustomFieldSet",
+   "description": "Outlines the parameters, optional and required, used when deleting the record for a single CustomFieldSet",
+   "state": 2
+  },
+  {
+   "id": "Up_YyDfSG_4X",
+   "name": "Return the data for all Damages",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all Damages",
+   "state": 2
+  },
+  {
+   "id": "39jgCcbAafyb",
+   "name": "Return the data for all matter dockets",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all MatterDockets",
+   "state": 2
+  },
+  {
+   "id": "rz2w2FtV0O8z",
+   "name": "Update a single CustomField",
+   "description": "Outlines the parameters and data fields used when updating a single CustomField",
+   "state": 2
+  },
+  {
+   "id": "mZXF3YLLu9m_",
+   "name": "Return the data for a single CustomFieldSet",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single CustomFieldSet",
+   "state": 2
+  },
+  {
+   "id": "gnzRItMsSALM",
+   "name": "Create a new ExpenseCategory",
+   "description": "Outlines the parameters and data fields used when creating a new ExpenseCategory",
+   "state": 2
+  },
+  {
+   "id": "gV6-MPMp2vQG",
+   "name": "Update a single FixedFeeCategory",
+   "description": "Outlines the parameters and data fields used when updating a single FixedFeeCategory",
+   "state": 2
+  },
+  {
+   "id": "DjBk441xFEhk",
+   "name": "Return the data for all grant funding sources",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all GrantFundingSources",
+   "state": 2
+  },
+  {
+   "id": "n0YX09cKy_-R",
+   "name": "Preview calendar dates for the docket",
+   "description": "Calculates the calendar entries a matter docket would create for the given jurisdiction, trigger and start date, without saving anything. The response is a matter docket containing only calendar_entries, each including summary, description, start_at, end_at and all_day. meta.records is the number of calendar entries. Unknown or mismatched jurisdiction, trigger and service type ids return 422 Unprocessable Entity.",
+   "state": 2
+  },
+  {
+   "id": "GLT6Uwb4P2Zv",
+   "name": "Return the data for a single CustomField",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single CustomField",
+   "state": 2
+  },
+  {
+   "id": "mfSNzFtZB87l",
+   "name": "Return the data for all CustomActions",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all CustomActions",
+   "state": 2
+  },
+  {
+   "id": "XHFMQfVjgbFb",
+   "name": "Delete a single CustomAction",
+   "description": "Outlines the parameters, optional and required, used when deleting the record for a single CustomAction",
+   "state": 2
+  },
+  {
+   "id": "mbPxna5ATH17",
+   "name": "Update a single ExpenseCategory",
+   "description": "Outlines the parameters and data fields used when updating a single ExpenseCategory",
+   "state": 2
+  },
+  {
+   "id": "1gUenfpf-MGX",
+   "name": "Create a new FixedFeeCategory",
+   "description": "Outlines the parameters and data fields used when creating a new FixedFeeCategory",
+   "state": 2
+  },
+  {
+   "id": "3BZ8DmtfDWNz",
+   "name": "Update a single grant",
+   "description": "Outlines the parameters and data fields used when updating a single Grant",
+   "state": 2
+  },
+  {
+   "id": "5kK2K8SecZH4",
+   "name": "Return the data for a single ExpenseCategory",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single ExpenseCategory",
+   "state": 2
+  },
+  {
+   "id": "aDkJK7JxFrzs",
+   "name": "Create a new grant funding source",
+   "description": "Outlines the parameters and data fields used when creating a new GrantFundingSource",
+   "state": 2
+  },
+  {
+   "id": "mub9aErOFycO",
+   "name": "Deletes a single grant",
+   "description": "Outlines the parameters, optional and required, used when deleting the record for a single Grant",
+   "state": 2
+  },
+  {
+   "id": "k4zE_lMh1SEJ",
+   "name": "Return the data for all Currencies",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all Currencies",
+   "state": 2
+  },
+  {
+   "id": "NWAetMKxN9vN",
+   "name": "Return the data for all Conversations",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all Conversations",
+   "state": 2
+  },
+  {
+   "id": "dzwCDFd9_SO1",
+   "name": "Update a single CustomAction",
+   "description": "Outlines the parameters and data fields used when updating a single CustomAction",
+   "state": 2
+  },
+  {
+   "id": "d5T9vN6f96kb",
+   "name": "Download a report",
+   "description": "Downloads a completed report.",
+   "state": 2
+  },
+  {
+   "id": "OL1neACUOsLT",
+   "name": "Creates a matter docket",
+   "description": "Outlines the parameters and data fields used when creating a new MatterDocket",
+   "state": 2
+  },
+  {
+   "id": "t9CMSMh5NB1d",
+   "name": "Return the data for all ExpenseCategories",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for all ExpenseCategories",
+   "state": 2
+  },
+  {
+   "id": "L2ZaRQL0d60P",
+   "name": "Delete a single ExpenseCategory",
+   "description": "Outlines the parameters, optional and required, used when deleting the record for a single ExpenseCategory",
+   "state": 2
+  },
+  {
+   "id": "XDKuwQmYlyPd",
+   "name": "Update a single grant funding source",
+   "description": "Outlines the parameters and data fields used when updating a single GrantFundingSource",
+   "state": 2
+  },
+  {
+   "id": "cKmAvqWQEcnK",
+   "name": "Return the data for a single Conversation",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single Conversation",
+   "state": 2
+  },
+  {
+   "id": "8s64zNLYnw4_",
+   "name": "Return the data for the service type",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single ServiceType",
+   "state": 2
+  },
+  {
+   "id": "mP2r6N_V07aQ",
+   "name": "Return the data for a single CreditMemo",
+   "description": "Outlines the parameters, optional and required, used when requesting the data for a single CreditMemo",
+   "state": 2
+  },
+  {
+   "id": "4mKecjURpjDg",
+   "name": "Create a new CustomFieldSet",
+   "description": "Outlines the parameters and data fields used when creating a new CustomFieldSet",
+   "state": 2
+  },
+  {
+   "id": "Pq3DwuPJ_GwR",
+   "name": "Creating a Damage",
+   "description": "Outlines the parameters and data fields used when creating a new Damage",
+   "state": 2
+  },
+  {
+   "id": "plsDfm5hb6gy",
+   "name": "Delete a single FixedFeeCategory",
+   "description": "Outlines the parameters, optional and required, used when deleting the record for a single FixedFeeCategory",
+   "state": 2
+  },
+  {
+   "id": "INdkymBSIP3w",
+   "name": "Create a new grant",
+   "description": "Outlines the parameters and data fields used when creating a new Grant",
+   "state": 2
+  },
+  {
+   "id": "9Gk4bDZNL7M6",
+   "name": "Delete a single Group",
+   "description": "Outlines the parameters, optional and required, used when deleting the record for a single Group",
+   "state": 2
+  },
+  {
+   "id": "EwarunCCvcp6",
+   "name": "Token endpoint (access token and refresh)",
+   "description": "Requests an access or refresh token.",
+   "state": 2
+  },
+  {
+   "id": "1b_eYoT-Tjoe",
+   "name": "Create a matter",
+   "description": "Creates a matter.",
+   "state": 2
+  },
+  {
+   "id": "RjXusI5VBjkf",
+   "name": "Activate webhook",
+   "description": "Activates a webhook.",
+   "state": 2
+  },
+  {
+   "id": "KB6dqtVgv7ju",
+   "name": "Create a contact",
+   "description": "Creates a contact.",
+   "state": 2
+  },
+  {
+   "id": "WZL3ZRIi7mRv",
+   "name": "Create a calendar entry",
+   "description": "Creates a calendar entry.",
+   "state": 2
+  },
+  {
+   "id": "_Lw-e1oS4o_m",
+   "name": "Update a task",
+   "description": "Updates a task.",
+   "state": 2
+  },
+  {
+   "id": "ij6xXqU2Pukv",
+   "name": "Delete webhook (alternate pattern)",
+   "description": "Deletes a webhook.",
+   "state": 2
+  },
+  {
+   "id": "kPuuAVnjjzBB",
+   "name": "Authorization URL (OAuth 2.0 authorization code)",
+   "description": "Starts the OAuth 2.0 authorization code request.",
+   "state": 2
+  },
+  {
+   "id": "FS-MG7OmQ_GH",
+   "name": "Get a matter by id",
+   "description": "Returns a matter by ID.",
+   "state": 2
+  },
+  {
+   "id": "vH2nsToyBXph",
+   "name": "Update a matter",
+   "description": "Updates a matter.",
+   "state": 2
+  },
+  {
+   "id": "NR7LLPslRaHy",
+   "name": "Get the client of a matter",
+   "description": "Returns the client for a matter.",
+   "state": 2
+  },
+  {
+   "id": "CnV-0Djzdt2c",
+   "name": "List matter stages",
+   "description": "Lists matter stages.",
+   "state": 2
+  },
+  {
+   "id": "of4r4-NWmj5x",
+   "name": "List practice areas",
+   "description": "Lists practice areas.",
+   "state": 2
+  },
+  {
+   "id": "4HEbVvD77Fya",
+   "name": "List or search contacts",
+   "description": "Lists or searches contacts.",
+   "state": 2
+  },
+  {
+   "id": "D5Rn0UAL55lp",
+   "name": "Get a contact by id",
+   "description": "Returns a contact by ID.",
+   "state": 2
+  },
+  {
+   "id": "wMkaM07bnlyE",
+   "name": "List activity rates",
+   "description": "Lists activity rates.",
+   "state": 2
+  },
+  {
+   "id": "jbGLVBEXOT1V",
+   "name": "List expense categories",
+   "description": "Lists expense categories.",
+   "state": 2
+  },
+  {
+   "id": "BJSlQmEl328b",
+   "name": "List or search tasks",
+   "description": "Lists or searches tasks.",
+   "state": 2
+  },
+  {
+   "id": "KHJyy9Fvckir",
+   "name": "Create a task",
+   "description": "Creates a task.",
+   "state": 2
+  },
+  {
+   "id": "YgRG5p4rJavV",
+   "name": "Create a reminder",
+   "description": "Creates a reminder.",
+   "state": 2
+  },
+  {
+   "id": "fqgJ00YBXKdW",
+   "name": "List calendars",
+   "description": "Lists calendars.",
+   "state": 2
+  },
+  {
+   "id": "z-mX0IMzZSIW",
+   "name": "List communications",
+   "description": "Lists communications.",
+   "state": 2
+  },
+  {
+   "id": "YDvB61iPX4h7",
+   "name": "List conversations",
+   "description": "Lists conversations.",
+   "state": 2
+  },
+  {
+   "id": "ruzm0jIzpLIL",
+   "name": "Create a folder",
+   "description": "Creates a folder.",
+   "state": 2
+  },
+  {
+   "id": "Z0NjPfMuSrBd",
+   "name": "List or find bills",
+   "description": "Lists or finds bills.",
+   "state": 2
+  },
+  {
+   "id": "VKDA_fxSMpyJ",
+   "name": "List line items",
+   "description": "Lists line items.",
+   "state": 2
+  },
+  {
+   "id": "Ew2PZ6d8mecL",
+   "name": "List bank accounts",
+   "description": "Lists bank accounts.",
+   "state": 2
+  },
+  {
+   "id": "z902EprlHzDl",
+   "name": "List bank transactions",
+   "description": "Lists bank transactions.",
+   "state": 2
+  },
+  {
+   "id": "clWXVHACjWAh",
+   "name": "Get a report",
+   "description": "Returns a report by ID.",
+   "state": 2
+  },
+  {
+   "id": "udrRp3p2IuMs",
+   "name": "List users",
+   "description": "Lists users.",
+   "state": 2
+  },
+  {
+   "id": "wOQRtmzkGsQ0",
+   "name": "List groups",
+   "description": "Lists groups.",
+   "state": 2
+  },
+  {
+   "id": "PX1q1zc2k0Mp",
+   "name": "List currencies",
+   "description": "Lists currencies.",
+   "state": 2
+  },
+  {
+   "id": "qqcqmisxQVKF",
+   "name": "Subscribe webhook (standard pattern)",
+   "description": "Creates a webhook subscription.",
+   "state": 2
+  },
+  {
+   "id": "rUBy0Kx55boJ",
+   "name": "Delete webhook (standard pattern)",
+   "description": "Deletes a webhook.",
+   "state": 2
+  },
+  {
+   "id": "AA2948ADOzZB",
+   "name": "List or search matters",
+   "description": "Lists or searches matters.",
+   "state": 2
+  },
+  {
+   "id": "dhpHMbwI6NVF",
+   "name": "Create a time or expense entry",
+   "description": "Creates a time or expense activity entry.",
+   "state": 2
+  },
+  {
+   "id": "kuXjcjK3gKfN",
+   "name": "Create a task template list",
+   "description": "Creates a task template list.",
+   "state": 2
+  },
+  {
+   "id": "FhR3XNaov3zP",
+   "name": "List task types",
+   "description": "Lists task types.",
+   "state": 2
+  },
+  {
+   "id": "hmifKzbFpWi0",
+   "name": "Create a matter note",
+   "description": "Creates a matter note.",
+   "state": 2
+  },
+  {
+   "id": "c1VjjyyCYh6l",
+   "name": "List folders",
+   "description": "Lists folders.",
+   "state": 2
+  },
+  {
+   "id": "OBDk-dKm8N70",
+   "name": "List documents",
+   "description": "Lists documents.",
+   "state": 2
+  },
+  {
+   "id": "UF1fzCk2VNSF",
+   "name": "List billable clients",
+   "description": "Lists billable clients.",
+   "state": 2
+  },
+  {
+   "id": "EKsbI81dKNLB",
+   "name": "List interest charges",
+   "description": "Lists interest charges.",
+   "state": 2
+  },
+  {
+   "id": "3R79dgTKa5NJ",
+   "name": "List reports",
+   "description": "Lists reports.",
+   "state": 2
+  },
+  {
+   "id": "Im7kUZmUiqhq",
+   "name": "Update a contact",
+   "description": "Updates a contact.",
+   "state": 2
+  },
+  {
+   "id": "mVkXOb_KcIIV",
+   "name": "List activities",
+   "description": "Lists activities.",
+   "state": 2
+  },
+  {
+   "id": "C-DF51IydWH8",
+   "name": "List document categories",
+   "description": "Lists document categories.",
+   "state": 2
+  }
+ ],
+ "collection": {
+  "id": "WjiWOfpQYirg",
+  "slug": "clio",
+  "description": "Clio provides API endpoints for managing users, matters, contacts, activities, documents, billing records, tasks, reports, and other records. Its API lets developers retrieve, create, update, and delete supported records and manage webhooks and reports."
+ }
+}
