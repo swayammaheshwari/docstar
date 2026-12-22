@@ -1,19 +1,19 @@
 {
   "channelId": "C0CQ99TDQKW",
-  "lastTs": "1797851173.327979",
+  "lastTs": "1797915764.480589",
   "canvasId": "F0CQQEND2AH",
   "canvasHash": "f7b211f495dbeaa68168811ac1eba125dd91f5ee8acd01d0cd65dd4c8e0877b0",
   "extraCanvases": [
     {
       "canvasId": "F0CRM4BFC82",
       "title": "MCP issues by side (11 Dec)",
-      "lastCheckedNote": "checked 2026-12-12; hash not computed, content matches 11 Dec sync"
+      "lastCheckedNote": "checked 2026-12-22: still the 11 Dec content"
     },
     {
       "canvasId": "F0CSLCQAA9L",
       "title": "Production issues",
-      "canvasHash": "74ad327616c22ac0114e653e984ea5721587598a994966c2f693d111f9b0ed7c",
-      "lastCheckedNote": "checked 2026-12-18 10:30: RCS webhook items, Voice webhook marked Fixed; hash not recomputed"
+      "lastCheckedNote": "synced 2026-12-22 13:06: new Gemini-mcp row added; hash is of markdown_content",
+      "canvasHash": "63335ecaa3857c05d20e27f233b77dc45a772d4e7b7897682d03405847160444"
     }
   ]
 }
