@@ -2,6 +2,10 @@
 
 Provider: DocStar. Owner: Swayam. Newest date first.
 
+## 2026-12-22
+
+- **mcp.txt and calling APIs by collection slug and path** (Proposal, no code yet, Claude for Swayam): approach written up for review by Yogesh: [2026-12-22-mcp-txt-slug-call-approach](https://swayammaheshwari.github.io/docstar/mcp-updates/docstar/hitman-api/2026-12-22-mcp-txt-slug-call-approach).
+
 ## 2026-12-19
 
 - **API Hub crawler: review fixes, table clean-up, 7 collections re-run** (Done except Box, Claude for Swayam): reviewed the 3 API Hub flows and the Docstar-apihub DB Dash tables. Enrich `scrilDJieYja` v10.1: webhook key check (in each item's body, `?key=` or `x-apihub-key`; the key is only in the live flow); a step that fails no longer stops silently: gtwy/AI errors are caught, every step returns early when get_endpoints failed (viaSocket keeps running steps after a throw), and the row is saved with `status: error` and the reason in `notes`; no AI call when no provider docs were read (`status: error` instead of guessed text); GitHub repo specs fall back to jsDelivr's file list when the GitHub API is rate-limited, with a visible warning when both fail; note when more than 150 endpoints. New step file [ask_ai.js](api-hub-crawler/ask_ai.js). Publish approved `scrioECNRI5z` v3.1: acts only when the event's `updatedFields` include `approved` (so re-ticking republishes edited text) and never publishes a row with `status: error`. Save enrichment `scri5qSY4hFz` paused (unused, always added rows). Table: Calendly #7 and #8 marked `calendly_duplicate` and the empty test row #30 `junk_test_row` (DB Dash has no delete-rows API: delete these 3 by hand). Re-run: github 1307 ops, stripe 737, pipedrive 212, freshdesk and quickbooks now have docs, sendgrid from llms.txt; Box found its spec (294 ops) and waits for the AI batch (row set to `error` until then). Nothing approved or published. Calls: [2026-12-19-api-hub-crawler-fix-api-calls](https://swayammaheshwari.github.io/docstar/mcp-updates/docstar/hitman-api/2026-12-19-api-hub-crawler-fix-api-calls).
