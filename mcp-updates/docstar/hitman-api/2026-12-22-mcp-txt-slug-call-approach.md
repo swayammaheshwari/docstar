@@ -1,6 +1,6 @@
 # mcp.txt and calling APIs by collection slug and path: proposed approach
 
-Date: 2026-12-22. Owner: Swayam. Status: **proposal, no code written yet**.
+Date: 2026-12-22. Owner: Swayam. Status: **built, PRs open** ([hitman-api#1149](https://github.com/Walkover-Web-Solution/hitman-api/pull/1149), [hitman-ui#3246](https://github.com/Walkover-Web-Solution/hitman-ui/pull/3246)).
 
 ## Goal
 
