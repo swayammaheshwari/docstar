@@ -37,6 +37,15 @@ Provider: DocStar. Owner: Swayam. Newest date first.
     | POST `/ask/ask-a-question`; DELETE `/teams-home-layout/delete-team`, PATCH `/account-companies/update-member-role`, PUT `/teams-home-layout/save-home-sections` with fake ids | HTTP 401, sign-in prompt |
     | the last three without `path_params` | inner 400, names the missing ones |
     | a POST endpoint with the read tool | inner 400, names the right tool |
+  - **Signed-in test 2026-12-23** through the Liliphant connector in Claude (Swayam's own company, id redacted; nothing saved or changed):
+
+    | Call (collection `liliphant`, headers `proxy_auth_token: ""`, `x-company-id: <redacted>`) | Response |
+    | --- | --- |
+    | read `/account-companies/get-me` (no `x-company-id`) | 200, `data.data` `{ user: <redacted>, authenticated: true, companies: [1, role OWNER], hasMeetings: false }` |
+    | read `/meetings/list-meetings`, query `{ limit: 5 }` | 200, `data.data` `{ meetings: [], meetingCount: 0, nextCursor: null }` |
+    | call `/ask/ask-a-question`, body `{ "question": "What did customers say about pricing?" }` | 200, headline "No conversations in this company yet" |
+
+    No API URL in any reply. Not tested: a signed-in call that saves data, and Ask a Question on a company with meetings (28 s limit).
 
   - Limit: calls stop after 28 s (viaSocket MCP waits 30), so a slow Ask a Question can time out.
   - Open: test a signed-in call (read and write); `msg91_whatsapp` not turned on; Help and Blog pages not written.
