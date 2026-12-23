@@ -21,7 +21,19 @@ Provider: DocStar. Owner: Swayam. Newest date first.
     No real host in `tools/list`, the skill, or the API reply. All 127 endpoints' `mcp.txt` are clean.
   - **Gap found:** `search_liliphant_docs` still gives the real base URL (6 of 10 test questions, e.g. "base url", "curl example"): `find-matches` answers from the full docs.
   - **Search gap fix, PR open 2026-12-23**: [hitman-api#1150](https://github.com/Walkover-Web-Solution/hitman-api/pull/1150) (`fix/mcp-search-hide-urls`, base prod): the search tool calls find-matches with `?format=mcp`, which replaces API hosts and routes with `<API URL>`. Build and 26/26 test files pass; checked on live Liliphant passages for 8 questions, nothing left.
-  - Open: merge #1150, then sync Liliphant (`PUT .../mcp` `hideApiRoutes: true` again) and re-test its search; test a signed-in call; `msg91_whatsapp` not turned on; Help and Blog pages not written.
+  - **#1150 merged 2026-12-23 07:31 UTC, live, Liliphant synced 07:37**: the same 10 search questions on mcp.liliphant.com gave no API host or full route (was 6 of 10). One answer still named a route prefix (`/ui/companies...`). Public docs search is unchanged.
+  - Live test of `call_any_api_of_liliphant` as an anonymous client, nothing changed in Liliphant:
+
+    | Call | Answer |
+    |---|---|
+    | POST `/account-companies/sign-in-with-a-product-link`, body `{}` | API's own 400 |
+    | same, `{ "code": "docstar-test-not-a-real-code" }` | API's own 410 (the body arrives) |
+    | POST `/ask/ask-a-question`; DELETE `/teams-home-layout/delete-team`, PATCH `/account-companies/update-member-role`, PUT `/teams-home-layout/save-home-sections` with fake ids | HTTP 401, sign-in prompt |
+    | the last three without `path_params` | inner 400, names the missing ones |
+    | a POST endpoint with the read tool | inner 400, names the right tool |
+
+  - Limit: calls stop after 28 s (viaSocket MCP waits 30), so a slow Ask a Question can time out.
+  - Open: test a signed-in call (read and write); `msg91_whatsapp` not turned on; Help and Blog pages not written.
 
 ## 2026-12-19
 
