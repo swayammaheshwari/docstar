@@ -20,7 +20,8 @@ Provider: DocStar. Owner: Swayam. Newest date first.
 
     No real host in `tools/list`, the skill, or the API reply. All 127 endpoints' `mcp.txt` are clean.
   - **Gap found:** `search_liliphant_docs` still gives the real base URL (6 of 10 test questions, e.g. "base url", "curl example"): `find-matches` answers from the full docs.
-  - Open: fix the search gap; test a signed-in call; `msg91_whatsapp` not turned on; Help and Blog pages not written.
+  - **Search gap fix, PR open 2026-12-23**: [hitman-api#1150](https://github.com/Walkover-Web-Solution/hitman-api/pull/1150) (`fix/mcp-search-hide-urls`, base prod): the search tool calls find-matches with `?format=mcp`, which replaces API hosts and routes with `<API URL>`. Build and 26/26 test files pass; checked on live Liliphant passages for 8 questions, nothing left.
+  - Open: merge #1150, then sync Liliphant (`PUT .../mcp` `hideApiRoutes: true` again) and re-test its search; test a signed-in call; `msg91_whatsapp` not turned on; Help and Blog pages not written.
 
 ## 2026-12-19
 
