@@ -48,7 +48,7 @@ Provider: DocStar. Owner: Swayam. Newest date first.
     No API URL in any reply. Not tested: a signed-in call that saves data, and Ask a Question on a company with meetings (28 s limit).
 
   - Limit: calls stop after 28 s (viaSocket MCP waits 30), so a slow Ask a Question can time out.
-  - Open: test a signed-in call (read and write); `msg91_whatsapp` not turned on; Help and Blog pages not written.
+  - Open: test a signed-in call that saves data; `msg91_whatsapp` not turned on; Help and Blog pages not written.
 
 ## 2026-12-19
 
