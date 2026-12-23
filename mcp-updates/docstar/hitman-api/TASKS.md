@@ -7,7 +7,20 @@ Provider: DocStar. Owner: Swayam. Newest date first.
 - **mcp.txt and calling APIs by collection slug and path** (Proposal, no code yet, Claude for Swayam): approach written up for review by Yogesh: [2026-12-22-mcp-txt-slug-call-approach](https://swayammaheshwari.github.io/docstar/mcp-updates/docstar/hitman-api/2026-12-22-mcp-txt-slug-call-approach).
   - **Built on 2026-12-23** (PRs open, Claude for Swayam): [hitman-api#1149](https://github.com/Walkover-Web-Solution/hitman-api/pull/1149) (`feat/mcp-txt-slug-call`: `mcp.txt`, `POST /p/mcp-call`, `hideApiRoutes` on `PUT .../mcp`, off by default) and [hitman-ui#3246](https://github.com/Walkover-Web-Solution/hitman-ui/pull/3246) (`feat/mcp-txt`: `mcp.txt` URLs, Hide API URLs setting), both base prod. Builds pass, 25/25 unit test files pass; UI URLs checked against a mock API.
   - **Merged 2026-12-23 06:32 UTC and live**: crawled all 81 `mcp.txt` files of msg91-whatsapp.docstar.io (76 endpoints) and compared each with its `.openapi.yml`: all 200, no base URL or route, right path and read/call tool. `POST /p/mcp-call` is live and refuses bad input and a collection without the setting.
-  - Open: turn `hideApiRoutes` on for `msg91_whatsapp` and test a signed-in call and the 401 (not done); rewrite custom skills that send full URLs first; Help and Blog pages not written.
+  - **Turned on for Liliphant 2026-12-23** (org 83071, collection `aD50r9xq3Sz7`), asked by Swayam: `PUT /orgs/83071/collections/aD50r9xq3Sz7/mcp` `{ "hideApiRoutes": true }` → 200 `hideApiRoutes: true`. Its custom skill gave the base URL and three routes, so it was rewritten with `PUT .../mcp/skill` → 200: the base URL line became "pass `collection` and docs `path`", and `GET /ui/me`, `GET /ui/meetings`, `POST /ui/ask` became `/account-companies/get-me`, `/meetings/list-meetings`, `/ask/ask-a-question`.
+  - Live MCP test as an anonymous client on mcp.liliphant.com (read tool unless said):
+
+    | Arguments | Answer |
+    |---|---|
+    | `{ collection: "liliphant", path: "/account-companies/get-sign-in-settings", headers: {} }` | API's own 200, `data.data` `{ referenceId: <redacted>, authRequired: true, canSignIn: true }` |
+    | same, with the write tool | inner 400, "This endpoint only reads (GET)" |
+    | `path: "/account-companies/get-me"`, `proxy_auth_token: ""`, not signed in | HTTP 401 with `www-authenticate` (sign-in prompt) |
+    | `path: "/account-companies/nope"` | inner 404, "No endpoint at ..." |
+    | old style `{ url, headers }` | input validation error |
+
+    No real host in `tools/list`, the skill, or the API reply. All 127 endpoints' `mcp.txt` are clean.
+  - **Gap found:** `search_liliphant_docs` still gives the real base URL (6 of 10 test questions, e.g. "base url", "curl example"): `find-matches` answers from the full docs.
+  - Open: fix the search gap; test a signed-in call; `msg91_whatsapp` not turned on; Help and Blog pages not written.
 
 ## 2026-12-19
 
