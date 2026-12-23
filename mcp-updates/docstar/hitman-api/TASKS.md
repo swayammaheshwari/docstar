@@ -4,7 +4,7 @@ Provider: DocStar. Owner: Swayam. Newest date first.
 
 ## 2026-12-23
 
-- **Bulk publish sent every Hippocampus update at once** (Fixed locally, not committed, Claude for Swayam): the bulk embedding job sent `PUT /resource/{id}` for all pages of a collection in one `Promise.all`; on 2026-12-23 15:08:48 IST a burst of updates failed with `ECONNRESET` / `socket hang up`.
+- **Bulk publish sent every Hippocampus update at once** (PR open, Claude for Swayam): [hitman-api#1151](https://github.com/Walkover-Web-Solution/hitman-api/pull/1151). The bulk embedding job sent `PUT /resource/{id}` for all pages of a collection in one `Promise.all`; on 2026-12-23 15:08:48 IST a burst of updates failed with `ECONNRESET` / `socket hang up`.
   - Change, on hitman-api branch `fix/hippocampus-bulk-batches` (base prod): batches of 5, up to 3 attempts per update on dropped connections and 429/502/503/504, and the job is requeued if such an update still fails.
   - Checked against a local fake server with 23 pages: at most 5 requests at once, a dropped connection recovered on the third attempt, a 404 was not retried. `npm run build` passes. Not tested against the real Hippocampus.
 
