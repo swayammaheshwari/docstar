@@ -6,7 +6,8 @@ Provider: DocStar. Owner: Swayam. Newest date first.
 
 - **mcp.txt and calling APIs by collection slug and path** (Proposal, no code yet, Claude for Swayam): approach written up for review by Yogesh: [2026-12-22-mcp-txt-slug-call-approach](https://swayammaheshwari.github.io/docstar/mcp-updates/docstar/hitman-api/2026-12-22-mcp-txt-slug-call-approach).
   - **Built on 2026-12-23** (PRs open, Claude for Swayam): [hitman-api#1149](https://github.com/Walkover-Web-Solution/hitman-api/pull/1149) (`feat/mcp-txt-slug-call`: `mcp.txt`, `POST /p/mcp-call`, `hideApiRoutes` on `PUT .../mcp`, off by default) and [hitman-ui#3246](https://github.com/Walkover-Web-Solution/hitman-ui/pull/3246) (`feat/mcp-txt`: `mcp.txt` URLs, Hide API URLs setting), both base prod. Builds pass, 25/25 unit test files pass; UI URLs checked against a mock API.
-  - Open: merge hitman-api first; publish the Help and Blog pages before merging; end-to-end test on a deployed environment (sign-in, 401), then turn the setting on for `msg91_whatsapp`; rewrite custom skills that send full URLs first.
+  - **Merged 2026-12-23 06:32 UTC and live**: crawled all 81 `mcp.txt` files of msg91-whatsapp.docstar.io (76 endpoints) and compared each with its `.openapi.yml`: all 200, no base URL or route, right path and read/call tool. `POST /p/mcp-call` is live and refuses bad input and a collection without the setting.
+  - Open: turn `hideApiRoutes` on for `msg91_whatsapp` and test a signed-in call and the 401 (not done); rewrite custom skills that send full URLs first; Help and Blog pages not written.
 
 ## 2026-12-19
 
