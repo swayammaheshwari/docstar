@@ -1,5 +1,6 @@
 const c = context?.res?.check_row || {};
 if (!c?.go) return { skipped: true };
+if (c.dry) return { skipped: true, dry: true };
 try {
   const res = await listEndpoints({ inputData: { collection_id: c.collection_id } });
   const live = res?.data || {};
