@@ -14,6 +14,7 @@ The old `name_batch` flows are deprecated and are not part of this.
 | API Hub · Check collection | Finds the provider's docs once, fingerprints them and queues a changed collection for writing. | [check-collection](refresh-flows/check-collection/) |
 | API Hub · Submit batch | Sends queued rows to GTWY as one batch job. | [submit-batch](refresh-flows/submit-batch/) |
 | API Hub · Collect batch | Saves the answers and ticks each saved row `approved`. | [collect-batch](refresh-flows/collect-batch/) |
+| API Hub · Daily check | Runs each night: picks the collections due, checks them, then sends the changed ones to the writing batch. | [daily-check](refresh-flows/daily-check/) |
 | API Hub · Publish approved | Publishes a ticked row, keeping the old text on the row. | [publish-flow](../hitman-api/api-hub-crawler/publish-flow/) |
 | API Hub · Notify and Deliver | Send webhooks to subscribers. | see [TASKS.md](TASKS.md) |
 
@@ -37,13 +38,13 @@ The code here is a copy. Webhook addresses and agent ids are replaced with place
 
 ## Not done or not verified
 
-- No webhook has been received: the website database migration, the flow key and [hitman-api#1154](https://github.com/Walkover-Web-Solution/hitman-api/pull/1154) with its settings are still needed.
-- The daily check is not turned on (plan: 20 a day, then 135).
+- Update 28 Dec: the first real webhook arrived for a republished 3Scribe endpoint (see [TASKS.md](TASKS.md)).
+- Update 28 Dec: the daily check is on at 20 a day (see [TASKS.md](TASKS.md)); not yet raised to 135.
 - The path from a batch answer to publishing has not run by itself; the publish test ticked the row by hand.
 - No real publish has changed a parameter or body yet (worked out without writing on 100hires and 0codekit).
 - Only JSON specs are read for parameters and bodies.
 - A collection whose batch never answers stays `submitted`; nothing retries it.
-- Sync collections runs only when called.
+- Sync collections is called once a night by Daily check.
 - 36Blocks has no docs that describe it, so no text was kept.
 - Queueing provider endpoints the hub does not have yet still sits in the Enrich flow only.
 - Published endpoint pages can keep internal viaSocket notes in header descriptions.
