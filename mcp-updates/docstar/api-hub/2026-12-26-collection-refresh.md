@@ -40,6 +40,7 @@ The code here is a copy. Webhook addresses and agent ids are replaced with place
 
 - Update 28 Dec: the first real webhook arrived for a republished 3Scribe endpoint (see [TASKS.md](TASKS.md)).
 - Update 28 Dec: the daily check is on at 20 a day (see [TASKS.md](TASKS.md)); not yet raised to 135.
+- Update 29 Dec: a day's share is now the hub total divided by 14 (137 today); the daily check runs every 5 minutes, 1 to 5 AM IST.
 - The path from a batch answer to publishing has not run by itself; the publish test ticked the row by hand.
 - No real publish has changed a parameter or body yet (worked out without writing on 100hires and 0codekit).
 - Only JSON specs are read for parameters and bodies.

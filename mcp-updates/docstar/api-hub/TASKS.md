@@ -2,6 +2,27 @@
 
 Provider: DocStar. Owner: Swayam. Newest date first.
 
+## 2026-12-30
+
+- **First full-volume night checked: 137 a day works** (Done, Claude for Swayam): all 36 check runs succeeded and all 137 collections were checked and saved (114 changed, 23 with no official docs). 114 were sent in 6 batches and all answered by 05:32 IST: 100 published (2,752 endpoints, 0 failures), 14 held back because the docs found do not describe the API. No flow run failed. [API calls](https://swayammaheshwari.github.io/docstar/mcp-updates/docstar/api-hub/2026-12-30-api-hub-api-calls).
+  - Open: collections with more than 150 endpoints are only partly described (`anny`, `arcnm`, `audiopod_ai`, `billingmart`: about 1,110 endpoints left out), because Submit batch sends the first 150.
+  - Open: the published `bigml` description covers only OptiML, 1 of its 42 endpoints.
+  - Open: 37 of 137 collections got no new text (23 no docs, 14 docs that do not match).
+  - Open: the daily check reports a timeout after 45 s although the check goes on and saves (16 that night). The longest check took 57.5 s of the 58 s limit.
+
+## 2026-12-29
+
+- **Webhook now links each changed endpoint's OpenAPI file** (merged and deployed, Claude for Swayam): published and updated endpoints carry `openapiUrl`; the file itself is not sent. [hitman-api#1164](https://github.com/Walkover-Web-Solution/hitman-api/pull/1164) adds it, [docStarWebsite#106](https://github.com/Walkover-Web-Solution/docStarWebsite/pull/106) lets it through. Both merged and deployed by 12:05 IST on 29 Dec. 217 hitman-api unit tests pass and the website type-checks. Confirmed on a real delivery the same day at 13:14 IST: the test receiver got both changed 3Scribe endpoints with `openapiUrl`, and both links answer 200 with the new descriptions. [API calls](https://swayammaheshwari.github.io/docstar/mcp-updates/docstar/api-hub/2026-12-29-api-hub-api-calls).
+  - Open: Help, blog and API hub docs for this are not written or published.
+- **"Refresh now" for up to five collections on /admin** (Merged and live, Claude for Swayam): new flow "API Hub · Refresh now" checks up to five collections at once and sends the changed ones to the writing batch straight away; a card on `/admin` calls it, one request per project every 5 minutes: [docStarWebsite#105](https://github.com/Walkover-Web-Solution/docStarWebsite/pull/105). Calls without the hub key are refused. A signed-in press on 3Scribe worked end to end: pressed 12:32 IST, published and webhook received 13:14 IST (42 minutes). [Code](refresh-flows/refresh-now/).
+  - Open: answers come from the writing batch, so a change is not instant (about 40 minutes here, 2 to 3 hours on earlier runs).
+  - Fixed the same day: the docs reader read only a company's `llms.txt` overview for some collections (seen on `3scribe`, and `ai_quick_transcript` was published that way). It now reads the saved API page first and adds `llms.txt` only where it helps; live in "Check collection", tested on 18 past docs collections. [Code](refresh-flows/check-collection/fetch_docs.js).
+  - Open: pages that load their text with JavaScript still give almost nothing (`aitable_ai`, 890 characters, already published). Collections read the old way are rewritten on their next turn.
+- **Daily check set to cover the whole hub in 14 days** (Done, Claude for Swayam, on Swayam's go-ahead): a day's share is now the hub total divided by 14 (137 today), worked out on each run, so it is no longer a fixed 20. The flow runs every 5 minutes from 1 to 5 AM IST, 3 or 4 checks a run, and waits 45 s for each. Tested with a six-week offline simulation and a live dry run; no night at this volume has run yet (first: 30 Dec). [Code](refresh-flows/daily-check/).
+  - Open: watch the night of 30 Dec. A docs search that runs past the 58 s flow limit saves nothing and the collection is picked again later.
+- **First scheduled night checked, not raised to 135** (Done, Claude for Swayam): the daily check stays at 20 a day. 18 check runs succeeded and checked 20 collections (13 changed, 5 with no official docs, 2 timeouts). 14 were sent to the writing batch at 4 AM IST, all 14 answered, 13 published and 1 failed (`apex27`: its docs do not describe the API). Longest run 50.2 s. Failed checks: two timeouts and runs over 50 s; one sent collection not published. [API calls](https://swayammaheshwari.github.io/docstar/mcp-updates/docstar/api-hub/2026-12-29-api-hub-api-calls).
+  - Open: `alttextlab` and `akurateco` time out at 50 s (flow limit 58 s); decide whether to raise to 135 after this is fixed or accepted.
+
 ## 2026-12-28
 
 - **Explainer of how the refresh works now** (Done, Claude for Swayam): a private Claude artifact with the flow diagram, the night timeline, where to read logs, how to pause, and what is not proven yet: https://claude.ai/artifact/L3K7mghuAGbYW1bqmQEVyW

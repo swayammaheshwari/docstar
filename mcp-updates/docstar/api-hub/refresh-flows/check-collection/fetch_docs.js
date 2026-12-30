@@ -126,23 +126,27 @@ let text = [...matched, ...ops.filter((o) => !matches(o))].map((o) => `${o.m} ${
 // Docs pages are read only when there is no spec, so two sources never disagree.
 const docsUrl = src.docs_url && !/github\.com|githubusercontent\.com/i.test(src.docs_url) ? src.docs_url : '';
 if (!ops.length && docsUrl) {
-  const llmsRaw = await get(`${originOf(docsUrl)}/llms.txt`);
+  // The saved API page is always read first; llms.txt only adds to it. Many llms.txt files are a company overview.
+  const origin = originOf(docsUrl);
+  const [md, html, llmsRaw] = await Promise.all([get(`${docsUrl.replace(/[#?].*$/, '').replace(/\/$/, '')}.md`), get(docsUrl), get(`${origin}/llms.txt`)]);
+  const isMd = !!md && !isHtml(md);
+  const page = (isMd ? md : strip(html)).trim();
   const llms = llmsRaw && !isHtml(llmsRaw) ? llmsRaw : '';
-  if (llms) {
-    const links = [...llms.matchAll(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g)].map((m) => ({ t: m[1], u: m[2], s: apiTokens.filter((w) => `${m[1]} ${m[2]}`.toLowerCase().includes(w)).length + (/reference|api/i.test(m[2]) ? 1 : 0) })).filter((x) => x.s > 1 && isOfficial(x.u) && !/github\.com|githubusercontent\.com/i.test(x.u)).sort((a, b) => b.s - a.s);
-    const top = [...new Map(links.map((x) => [x.u, x])).values()].slice(0, 3);
-    const got = await Promise.all(top.map(async (x) => { const t = await get(x.u); return t ? `## ${x.t} (${x.u})\n${(isHtml(t) ? strip(t) : t).slice(0, 15000)}` : ''; }));
-    const pages = got.filter(Boolean);
-    used = pages.length ? `llms.txt+${pages.length} pages` : 'llms.txt';
-    let extra = '';
-    if (!pages.length && llms.length < 3000) { const md = await get(`${docsUrl.replace(/\/$/, '')}.md`); extra = md && !isHtml(md) ? md : strip(await get(docsUrl)); if (extra) used = `${used}+docs`; }
-    text = [...pages, llms.slice(0, pages.length ? 8000 : 40000), extra].filter(Boolean).join('\n\n');
-  } else {
-    const md = await get(`${docsUrl.replace(/\/$/, '')}.md`);
-    const page = md && !isHtml(md) ? md : strip(await get(docsUrl));
-    if (page.trim()) used = md && !isHtml(md) ? 'docs_md' : 'docs_page';
-    text = page.trim();
-  }
+  // How many of our own endpoint paths a text mentions: the sign that it really documents the API.
+  const words = [...new Set(ourOps.map((x) => x.p.split('/').filter((s) => s.length > 2 && !s.includes('{}') && !/^(api|v\d+)$/.test(s)).pop()).filter(Boolean))];
+  const hits = (t) => { const low = String(t).toLowerCase(); return words.filter((w) => low.includes(`/${w}`)).length; };
+  const links = [...llms.matchAll(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g)].map((m) => ({ t: m[1], u: m[2], s: apiTokens.filter((w) => `${m[1]} ${m[2]}`.toLowerCase().includes(w)).length + (/reference|api/i.test(m[2]) ? 1 : 0) })).filter((x) => x.s > 1 && x.u.replace(/\/$/, '') !== docsUrl.replace(/\/$/, '') && isOfficial(x.u) && !/github\.com|githubusercontent\.com/i.test(x.u)).sort((a, b) => b.s - a.s);
+  const top = [...new Map(links.map((x) => [x.u, x])).values()].slice(0, 3);
+  const got = await Promise.all(top.map(async (x) => { const t = await get(x.u); return t ? `## ${x.t} (${x.u})\n${(isHtml(t) ? strip(t) : t).slice(0, 15000)}` : ''; }));
+  const pages = got.filter(Boolean);
+  // llms.txt itself is kept only when it documents our endpoints (a full-text llms.txt).
+  const keepLlms = llms && hits(llms) > 0;
+  const full = keepLlms ? llms.slice(0, 40000) : '';
+  const main = page.slice(0, pages.length || full ? 30000 : 60000);
+  // the source that documents more of our endpoints goes first, so the length cap never cuts it
+  const parts = (full && hits(full) > hits(main) ? [full, main, ...pages] : [main, ...pages, full]).filter(Boolean);
+  used = [page ? (isMd ? 'docs_md' : 'docs_page') : '', pages.length ? `llms.txt ${pages.length} pages` : '', keepLlms ? 'llms.txt' : ''].filter(Boolean).join('+');
+  text = parts.join('\n\n');
 }
 text = text.slice(0, 60000);
 const endpointHashes = Object.fromEntries(ops.map((o) => [`${o.m} ${o.p}`, o.h]));
