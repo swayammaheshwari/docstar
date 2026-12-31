@@ -70,3 +70,58 @@ Request:
 Response: **200**, the endpoint with all three params, `"state": 1` (draft).
 
 Verdict: pass.
+
+## Publishing the two drafts
+
+### 6. First publish of both endpoints
+`PATCH https://api.docstar.io/orgs/<orgId>/endpoints/<endpointId>/state` (once per endpoint)
+
+Request:
+```json
+{ "state": 2 }
+```
+Response: **200** `{ "isPublished": true, "state": 2 }` for both.
+
+Verdict: mismatch. The published OpenAPI files listed no query params, because the params were saved with `"checked": "false"`.
+
+### 7. Switch the params on
+`PUT https://api.docstar.io/orgs/<orgId>/endpoints/<endpointId>`
+
+Get app logs:
+```json
+{ "params": {
+  "stream": { "checked": "true", "value": "stderr", "description": "Output stream to read: stdout or stderr. A crashing app often writes only to stderr." },
+  "source": { "checked": "true", "value": "runtime", "description": "Overrides the default choice: runtime (the app's own output) or build (the latest build's output)." }
+} }
+```
+List public gallery apps:
+```json
+{ "params": {
+  "limit": { "checked": "true", "value": "20", "description": "1-200, default 60." },
+  "offset": { "checked": "true", "value": "0", "description": "Apps to skip, for the next page: 0-10000, default 0." },
+  "sort": { "checked": "true", "value": "featured", "description": "featured (featured apps first, then newest; default) or liked (most liked first)." }
+} }
+```
+Response: **200** for both, `"state": 1` (draft).
+
+Verdict: pass.
+
+### 8. Publish again
+Same `PATCH .../state` as call 6, for both endpoints.
+
+Response: **200** `{ "isPublished": true, "state": 2 }` for both.
+
+Verdict: pass.
+
+### 9. Check the live docs
+- `GET https://embarko-internal.docstar.io/deploy-service/get-app-logs.openapi.yml`: **200**, query params `stream`, `source`.
+- `GET https://embarko-internal.docstar.io/public-showcase/list-public-gallery-apps.openapi.yml`: **200**, query params `limit`, `offset`, `sort`.
+
+Verdict: pass.
+
+### 10. Same check on three endpoints of the Embarko collection
+`GET https://embarko.docstar.io/app-management-agent-api/<name>.openapi.yml` for `read-app-files`, `download-app-code`, `list-app-feedback`
+
+Response: **200**, no query params listed, although each has one saved and switched off.
+
+Verdict: mismatch.

@@ -4,8 +4,10 @@ Provider: Embarko. Newest date first.
 
 ## 2026-12-31
 
-- **Missing query params in the Embarko Internal docs** (Partly done, Claude for Swayam): added `stream` and `source` to Get app logs, and `offset` and `sort` to List public gallery apps. Saved as drafts; the live docs are unchanged. Files: [API calls](2026-12-31-general-api-calls.md).
-  - Open: publish the two drafts.
+- **Missing query params in the Embarko Internal docs** (Done, Claude for Swayam): published `stream` and `source` on Get app logs, and `limit`, `offset` and `sort` on List public gallery apps. The live OpenAPI files list all five. Files: [API calls](2026-12-31-general-api-calls.md).
+  - Cause found: a query param that is switched off (`checked: "false"`) is saved in DocStar but left out of the published docs. The first publish changed nothing visible until the params were switched on.
+  - Open: 17 more Embarko Internal endpoints have switched-off query params, so their live docs hide them.
+  - Open: 5 endpoints in the Embarko collection do the same: Read App Files, Download App Code, List App Feedback, Get App Brief, Remove Preview Env Var Override.
   - Open: 70 endpoints in the Embarko collection are not in Embarko Internal (newest Internal endpoint edit 12 Dec, Embarko 29 Dec). Nine of them take query params.
   - Open: not checked whether a sync from code would overwrite the drafts.
 - **Sent the findings to Parakh** (Done, Claude for Swayam): Slack DM with the query param gap and one security issue (details kept in Slack).
