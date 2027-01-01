@@ -2,7 +2,7 @@
 
 Tested through the msg9-test connector (MSG91 dev, `mcp.docstar.io/connector/msg91_dev`), tool `call_any_read_api_of_msg91_dev`. Base URL `https://test.msg91.com/api/v5/campaign/api`. Every call sent `Authorization: Bearer <token>` (token filled in by the connector) and `accept: application/json`. No request body on any call (all GET). Run by Claude for Swayam.
 
-Report: [2026-12-10-campaign-read-test-report.md](2026-12-10-campaign-read-test-report.md). OneAPI calls from the same round: [../one-api/2026-12-10-one-api-api-calls.md](../one-api/2026-12-10-one-api-api-calls.md).
+Report: [2026-12-10-campaign-read-test-report.md](2026-12-10-campaign-read-test-report.md). OneAPI calls from the same round: [../one-api/2026-12-10-one-api-read-round-api-calls.md](../one-api/2026-12-10-one-api-read-round-api-calls.md).
 
 Redacted: emails, user ids, company ids, IP addresses, request ids, contact ids, template ids, phone-shaped values and the connector's function URL. Campaign, run, node and request-log ids are kept so the calls can be repeated. Long lists are trimmed and say how many items were left out.
 

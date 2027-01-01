@@ -14,12 +14,12 @@ Dynamic multi-channel messaging: switch channels, update templates and set fallb
 
 ## Testing so far
 
-Rashi tested One API on 7 Dec (not in her list); no test logged in this repo.
+Rashi tested One API from 8 to 10 Dec: every endpoint, multi-step flows and the 35 failed suite cases (25 now pass). 12 MSG91 bugs remain. See the [bug check](2026-12-10-one-api-bug-check.md) and [API calls](2026-12-10-one-api-api-calls.md).
 
 ## Still to test
 
-- Test the OneAPI module, including "Check the result of a OneAPI run".
-- Decide whether OneAPI gets its own quickstart page (today it shares the Campaign one).
+- Push and Apps flows (OA-PRE-04), attachment size limit, and the Create One API Export call.
+- Re-test the MSG91 bugs when MSG91 says they are fixed.
 
 ## How to test
 
